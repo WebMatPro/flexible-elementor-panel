@@ -34,6 +34,40 @@ var fepDomCache = {
     modeSwitcher: null
 };
 
+function fepIsYes(key) {
+    return window.fepConfig && window.fepConfig[key] === 'yes';
+}
+
+function fepVerticalCollapseEnabled() {
+    return fepIsYes('display_vertical_collaspe_icon') || fepIsYes('display_vertical_collapse_icon');
+}
+
+function invalidateFepDomCache() {
+    fepDomCache.panel = null;
+    fepDomCache.preview = null;
+    fepDomCache.responsiveBar = null;
+    fepDomCache.headerTitle = null;
+    fepDomCache.panelContent = null;
+    fepDomCache.panelFooter = null;
+    fepDomCache.modeSwitcher = null;
+}
+
+function isPanelDockedRightByStorage(panelPosLeft, panelSizeWidth) {
+    var dockedSide = localStorage.getItem('fep-docked-side');
+    if (dockedSide === 'right') {
+        return true;
+    }
+    if (dockedSide === 'left') {
+        return false;
+    }
+    var left = parseInt(panelPosLeft, 10);
+    var width = parseInt(panelSizeWidth, 10);
+    if (isNaN(left) || isNaN(width)) {
+        return false;
+    }
+    return left + width >= window.innerWidth - 5;
+}
+
 function getPanel() {
     if (!fepDomCache.panel || !fepDomCache.panel.length) {
         fepDomCache.panel = $("#elementor-panel");
@@ -147,67 +181,586 @@ function isPanelDockedRight() {
     return $("#elementor-panel").css('right') === '0px' && isPanelDockedTop();
 }
 
-function getHistoryInsertTarget() {
-    var $header = $("header.MuiAppBar-root").first();
-    if ($header.length) {
-        var $toolbar = $header.find(".MuiToolbar-root").first();
-        var $leftGrid = $toolbar.find(".MuiGrid-root.MuiGrid-container").first();
-        var $leftStacks = $leftGrid.find(".MuiStack-root");
-        var $toggleStack = $leftStacks.filter(function () {
-            var $stack = $(this);
-            return $stack.find("button.MuiToggleButton-root").length > 1
-                || $stack.find("button.MuiToggleButton-sizeSmall").length > 0;
-        }).first();
+window.fepAppBarNative = false;
 
-        if ($toggleStack.length) {
-            var $lastToggleWrapper = $toggleStack.find("button").last().closest(".MuiBox-root");
-            if ($lastToggleWrapper.length) {
-                return $lastToggleWrapper;
-            }
+function isHeaderToggleControl($el) {
+    return $el.is('.MuiToggleButton-root')
+        || $el.closest('.MuiToggleButtonGroup-root').length > 0;
+}
 
-            return $toggleStack;
+function isFepHeaderNode($el) {
+    return $el.closest('.fep-header-group, .fep-header-item, .fep-header-divider').length > 0
+        || !!($el.attr('id') && String($el.attr('id')).indexOf('fep-') === 0);
+}
+
+function removeFepHeaderDom() {
+    $('.fep-header-divider').remove();
+    $('.fep-header-group').remove();
+    $('.fep-header-item').remove();
+}
+
+/**
+ * Prefer Elementor's native top-bar API (tools menu = left cluster).
+ * Gives real MUI tooltips + Elementor icons, same as Finder / History.
+ */
+function fepIsAppBarApiReady() {
+    return !!(
+        window.elementorV2
+        && window.elementorV2.editorAppBar
+        && window.elementorV2.editorAppBar.toolsMenu
+        && typeof window.elementorV2.editorAppBar.toolsMenu.registerAction === 'function'
+        && window.elementorV2.icons
+    );
+}
+
+function getFepExitHref() {
+    var point = (window.fepConfig && window.fepConfig.exit_link_point) || 'front';
+    var baseAdmin = window.location.href.split('wp-admin')[0] + 'wp-admin/';
+
+    if (point === 'edit') {
+        return window.location.href.replace('&action=elementor', '&action=edit');
+    }
+    if (point === 'list' && window.FEP && window.FEP.PostType) {
+        return baseAdmin + 'edit.php?post_type=' + window.FEP.PostType;
+    }
+    if (point === 'elementor_library') {
+        return baseAdmin + 'edit.php?post_type=elementor_library';
+    }
+    if (point === 'admin_dashboard') {
+        return baseAdmin;
+    }
+    return (window.FEP && window.FEP.Permalink) || '/';
+}
+
+function setFepExitLoading(isLoading) {
+    var $btn = $('#fep-exit-link');
+    if (!$btn.length) {
+        return;
+    }
+    $btn.toggleClass('is-loading', !!isLoading);
+    $btn.attr('aria-busy', isLoading ? 'true' : 'false');
+    if (isLoading) {
+        $btn.attr('disabled', 'disabled');
+    } else {
+        $btn.removeAttr('disabled');
+    }
+}
+
+function handleFepExitClick(event) {
+    if (event && event.preventDefault) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+
+    var $btn = $('#fep-exit-link');
+    if ($btn.hasClass('is-loading')) {
+        return;
+    }
+
+    var shouldSave = window.fepConfig && window.fepConfig.exit_save === 'yes';
+    var href = getFepExitHref();
+    var openBlank = !window.fepConfig
+        || window.fepConfig.exit_link_new_tab === 'yes'
+        || !window.fepConfig.exit_link_new_tab;
+
+    function redirect() {
+        setFepExitLoading(false);
+        if (!href) {
+            return;
         }
-
-        var $stacks = $toolbar.find(".MuiStack-root");
-        var $actionStack = $stacks.filter(function () {
-            return $(this).find("button").length > 0;
-        }).last();
-
-        if ($actionStack.length) {
-            var $buttonWrapper = $actionStack.find("button").last().closest(".MuiBox-root");
-            if ($buttonWrapper.length) {
-                return $buttonWrapper;
-            }
-
-            var $fallbackChild = $actionStack.children().last();
-            if ($fallbackChild.length) {
-                return $fallbackChild;
-            }
-        }
-
-        var $anyButtonWrapper = $header.find("button").last().closest(".MuiBox-root");
-        if ($anyButtonWrapper.length) {
-            return $anyButtonWrapper;
+        if (openBlank) {
+            window.open(href, '_blank');
+        } else {
+            window.location.href = href;
         }
     }
 
-    return $("button[value=Notes]").parent();
+    if (shouldSave && typeof window.$e !== 'undefined' && window.$e.run) {
+        setFepExitLoading(true);
+        window.$e.run('document/save/update').then(redirect).catch(function () {
+            redirect();
+        });
+        return;
+    }
+
+    redirect();
+}
+
+function hideFepResetConfirm() {
+    $(document).off('mousedown.fepResetConfirm keydown.fepResetConfirm');
+    $('.fep-reset-confirm').remove();
+    $('#fep-reset-panel').removeClass('is-confirming');
+}
+
+function showFepResetConfirm($anchor) {
+    hideFepResetConfirm();
+
+    if (!$anchor || !$anchor.length) {
+        return;
+    }
+
+    var message = (window.fep && window.fep.reset_confirm) || 'Reset panel position?';
+    var confirmLabel = (window.fep && window.fep.reset_confirm_ok) || 'Reset';
+    var cancelLabel = (window.fep && window.fep.reset_confirm_cancel) || 'Cancel';
+
+    var $tip = $(
+        '<div class="fep-reset-confirm" role="dialog" aria-live="polite">' +
+            '<span class="fep-reset-confirm__text"></span>' +
+            '<span class="fep-reset-confirm__actions">' +
+                '<button type="button" class="fep-reset-confirm__cancel"></button>' +
+                '<button type="button" class="fep-reset-confirm__ok"></button>' +
+            '</span>' +
+            '<span class="fep-reset-confirm__arrow" aria-hidden="true"></span>' +
+        '</div>'
+    );
+
+    $tip.find('.fep-reset-confirm__text').text(message);
+    $tip.find('.fep-reset-confirm__ok').text(confirmLabel);
+    $tip.find('.fep-reset-confirm__cancel').text(cancelLabel);
+    $('body').append($tip);
+    $anchor.addClass('is-confirming');
+
+    var offset = $anchor.offset() || { top: 0, left: 0 };
+    var tipWidth = $tip.outerWidth();
+    var left = offset.left + ($anchor.outerWidth() / 2) - (tipWidth / 2);
+    left = Math.max(8, Math.min(left, $(window).width() - tipWidth - 8));
+
+    $tip.css({
+        top: offset.top + $anchor.outerHeight() + 10,
+        left: left
+    });
+
+    $tip.find('.fep-reset-confirm__ok').on('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        hideFepResetConfirm();
+        if (typeof window.reset_fep_panel === 'function') {
+            window.reset_fep_panel();
+        }
+    });
+
+    $tip.find('.fep-reset-confirm__cancel').on('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        hideFepResetConfirm();
+    });
+
+    window.setTimeout(function () {
+        $(document).on('mousedown.fepResetConfirm', function (event) {
+            if ($(event.target).closest('.fep-reset-confirm, #fep-reset-panel').length) {
+                return;
+            }
+            hideFepResetConfirm();
+        });
+        $(document).on('keydown.fepResetConfirm', function (event) {
+            if (event.key === 'Escape' || event.keyCode === 27) {
+                hideFepResetConfirm();
+            }
+        });
+    }, 0);
+}
+
+function handleFepResetClick(event) {
+    if (event && event.preventDefault) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+
+    var $btn = $(event && event.currentTarget ? event.currentTarget : '#fep-reset-panel');
+    if (!$btn.length) {
+        $btn = $('#fep-reset-panel');
+    }
+
+    if ($('.fep-reset-confirm').length) {
+        hideFepResetConfirm();
+        return;
+    }
+
+    showFepResetConfirm($btn);
+}
+
+/**
+ * Custom app-bar icons — classic FEP metaphors:
+ * reset ≈ eicon-undo (circular undo), collapse ≈ eicon-v-align-middle.
+ */
+function createFepStrokeIcon(pathSpecs) {
+    var React = window.React;
+    if (!React || !React.createElement) {
+        return function EmptyIcon() {
+            return null;
+        };
+    }
+
+    return React.forwardRef(function FepStrokeIcon(props, ref) {
+        return React.createElement(
+            'svg',
+            Object.assign({}, props, {
+                ref: ref,
+                viewBox: '0 0 24 24',
+                width: '1em',
+                height: '1em',
+                focusable: 'false',
+                'aria-hidden': 'true',
+                fill: 'none',
+                stroke: 'currentColor',
+                strokeWidth: 1.6,
+                strokeLinecap: 'round',
+                strokeLinejoin: 'round'
+            }),
+            pathSpecs.map(function (spec, index) {
+                return React.createElement('path', Object.assign({ key: index }, spec));
+            })
+        );
+    });
+}
+
+var FepResetIcon = null;
+var FepCollapseIcon = null;
+
+function getFepResetIcon() {
+    if (!FepResetIcon) {
+        FepResetIcon = createFepStrokeIcon([
+            { d: 'M7.25 8.1A6.25 6.25 0 1 1 6 12' },
+            { d: 'M7.25 5.1v3.4h3.4' }
+        ]);
+    }
+    return FepResetIcon;
+}
+
+function getFepCollapseIcon() {
+    if (!FepCollapseIcon) {
+        FepCollapseIcon = createFepStrokeIcon([
+            { d: 'M8 8.25 12 5l4 3.25' },
+            { d: 'M8 15.75 12 19l4-3.25' },
+            { d: 'M7 12h10' }
+        ]);
+    }
+    return FepCollapseIcon;
+}
+
+var FEP_PREFERENCES_SECTION = 'fep_settings_panel';
+var FEP_PREFERENCES_PAGE = 'editorPreferences_settings';
+var fepPreferencesActivateTimer = null;
+
+function getFepPreferencesScrollContainer() {
+    var $scroll = $('#elementor-panel-content-wrapper');
+    if ($scroll.length) {
+        return $scroll;
+    }
+    return $('#elementor-panel .elementor-panel-box').first();
+}
+
+function scrollFepPanelToSection($section) {
+    var $scroll = getFepPreferencesScrollContainer();
+    if (!$scroll.length || !$section.length) {
+        return;
+    }
+
+    var scrollEl = $scroll.get(0);
+    var sectionEl = $section.get(0);
+    var offset = sectionEl.getBoundingClientRect().top
+        - scrollEl.getBoundingClientRect().top
+        + scrollEl.scrollTop
+        - 8;
+
+    offset = Math.max(0, Math.round(offset));
+
+    if (typeof scrollEl.scrollTo === 'function') {
+        scrollEl.scrollTo({ top: offset, behavior: 'smooth' });
+    } else {
+        scrollEl.scrollTop = offset;
+    }
+}
+
+function getFepPreferencesPageView() {
+    if (!window.elementor || typeof window.elementor.getPanelView !== 'function') {
+        return null;
+    }
+
+    var panelView = window.elementor.getPanelView();
+    if (!panelView) {
+        return null;
+    }
+
+    if (typeof panelView.getCurrentPageName === 'function'
+        && panelView.getCurrentPageName() !== FEP_PREFERENCES_PAGE) {
+        return null;
+    }
+
+    if (typeof panelView.getCurrentPageView === 'function') {
+        return panelView.getCurrentPageView() || null;
+    }
+
+    return panelView.currentPageView || null;
+}
+
+function highlightFepPanelSettingsSection() {
+    var $section = $('#elementor-panel .elementor-control-' + FEP_PREFERENCES_SECTION);
+    if (!$section.length) {
+        return;
+    }
+
+    scrollFepPanelToSection($section);
+    $section.addClass('fep-section-focus');
+    window.setTimeout(function () {
+        $section.removeClass('fep-section-focus');
+    }, 1100);
+}
+
+/**
+ * Use Elementor's ControlsStack API (activateSection + re-render).
+ * DOM clicks / .elementor-open are unreliable — Elementor uses .e-open
+ * and filters controls by activeSection.
+ */
+function activateFepPanelSettingsSection() {
+    var pageView = getFepPreferencesPageView();
+    if (!pageView || typeof pageView.activateSection !== 'function') {
+        return false;
+    }
+
+    if (typeof pageView.getControlModel === 'function'
+        && !pageView.getControlModel(FEP_PREFERENCES_SECTION)) {
+        return false;
+    }
+
+    pageView.activateSection(FEP_PREFERENCES_SECTION);
+
+    if (typeof pageView._renderChildren === 'function') {
+        pageView._renderChildren();
+    } else if (typeof pageView.render === 'function') {
+        pageView.render();
+    }
+
+    window.setTimeout(highlightFepPanelSettingsSection, 40);
+    return true;
+}
+
+function openFepPanelSettingsSection(attempt) {
+    attempt = attempt || 0;
+
+    if (activateFepPanelSettingsSection()) {
+        return;
+    }
+
+    if (attempt < 30) {
+        fepPreferencesActivateTimer = window.setTimeout(function () {
+            openFepPanelSettingsSection(attempt + 1);
+        }, 100);
+    }
+}
+
+function openFepUserPreferences() {
+    if (fepPreferencesActivateTimer) {
+        window.clearTimeout(fepPreferencesActivateTimer);
+        fepPreferencesActivateTimer = null;
+    }
+
+    try {
+        if (window.$e && typeof window.$e.route === 'function') {
+            window.$e.route('panel/editor-preferences');
+        }
+    } catch (err) {
+        // no-op
+    }
+
+    // After Elementor finishes the route (setPage + activateTab → first section),
+    // switch activeSection to FEP Panel Settings.
+    try {
+        if (window.$e && window.$e.routes && typeof window.$e.routes.on === 'function') {
+            var onPreferencesRoute = function (component, route) {
+                if (!route || String(route).indexOf('editor-preferences') === -1) {
+                    return;
+                }
+                window.$e.routes.off('run:after', onPreferencesRoute);
+                fepPreferencesActivateTimer = window.setTimeout(function () {
+                    openFepPanelSettingsSection(0);
+                }, 30);
+            };
+            window.$e.routes.on('run:after', onPreferencesRoute);
+            // Safety: don't leave the listener hanging.
+            window.setTimeout(function () {
+                try {
+                    window.$e.routes.off('run:after', onPreferencesRoute);
+                } catch (errOff) {
+                    // no-op
+                }
+            }, 4000);
+        }
+    } catch (err) {
+        // no-op
+    }
+
+    // Fallback polling (covers already-on-route + sync route).
+    fepPreferencesActivateTimer = window.setTimeout(function () {
+        openFepPanelSettingsSection(0);
+    }, 200);
+}
+
+function registerFepAppBarActions() {
+    if (!fepIsAppBarApiReady()) {
+        return false;
+    }
+
+    var menu = window.elementorV2.editorAppBar.toolsMenu;
+    var icons = window.elementorV2.icons;
+
+    // Priority 3.x = just after History, so Reset / Collapse / Exit stay in the
+    // visible tools row and the "⋯ More" menu appears right after Exit.
+    menu.registerAction({
+        id: 'fep-action-reset',
+        priority: 3.5,
+        overwrite: true,
+        useProps: function () {
+            return {
+                id: 'fep-reset-panel',
+                className: 'fep-app-bar-btn',
+                title: (window.fep && window.fep.reset_panel) || 'Reset Panel',
+                icon: getFepResetIcon(),
+                visible: fepIsYes('display_reset_icon'),
+                onClick: handleFepResetClick
+            };
+        }
+    });
+
+    menu.registerAction({
+        id: 'fep-action-collapse',
+        priority: 3.6,
+        overwrite: true,
+        useProps: function () {
+            return {
+                id: 'fep-collapse-vertical',
+                className: 'fep-app-bar-btn',
+                title: (window.fep && window.fep.collapse_vertical) || 'Collapse Vertical',
+                icon: getFepCollapseIcon(),
+                visible: fepVerticalCollapseEnabled(),
+                onClick: function () {}
+            };
+        }
+    });
+
+    menu.registerAction({
+        id: 'fep-action-exit',
+        priority: 3.7,
+        overwrite: true,
+        useProps: function () {
+            return {
+                id: 'fep-exit-link',
+                className: 'fep-app-bar-btn',
+                title: (window.fep && window.fep.exit_tooltip) || 'Exit',
+                icon: icons.ExternalLinkIcon,
+                visible: fepIsYes('display_exit_icon'),
+                onClick: handleFepExitClick
+            };
+        }
+    });
+
+    // Lands in the "⋯" overflow menu — direct jump to FEP User Preferences.
+    menu.registerAction({
+        id: 'fep-action-preferences',
+        priority: 50,
+        overwrite: true,
+        useProps: function () {
+            return {
+                id: 'fep-open-preferences',
+                className: 'fep-app-bar-btn fep-app-bar-btn--menu',
+                title: (window.fep && window.fep.open_preferences) || 'FEP Settings',
+                icon: icons.AdjustmentsIcon || icons.SettingsIcon,
+                visible: true,
+                onClick: function (event) {
+                    if (event && event.preventDefault) {
+                        event.preventDefault();
+                    }
+                    openFepUserPreferences();
+                }
+            };
+        }
+    });
+
+    window.fepAppBarNative = true;
+    removeFepHeaderDom();
+    return true;
+}
+
+/**
+ * DOM fallback — left History button, never clone multi-button stacks.
+ */
+function getHeaderActionButtonRef() {
+    var $header = $("header.MuiAppBar-root").first();
+    if (!$header.length) {
+        return $();
+    }
+
+    var selectors = [
+        'button[value="History"]',
+        'button[aria-label="History"]',
+        'button[aria-label="Historique"]',
+        'button[value="Structure"]',
+        'button[aria-label="Structure"]',
+        '#elementor-editor-wrapper-v2 button[aria-label="History"]'
+    ];
+
+    var i;
+    for (i = 0; i < selectors.length; i++) {
+        var $match = $header.find(selectors[i]).filter(function () {
+            return !isFepHeaderNode($(this)) && !isHeaderToggleControl($(this));
+        }).first();
+        if ($match.length) {
+            return $match;
+        }
+    }
+
+    var $toolbar = $header.find(".MuiToolbar-root").first();
+    var $leftGrid = $toolbar.find(".MuiGrid-root.MuiGrid-container").first();
+    var $scope = $leftGrid.length ? $leftGrid : $toolbar;
+    return $scope.find("button").filter(function () {
+        var $btn = $(this);
+        return !isFepHeaderNode($btn)
+            && !isHeaderToggleControl($btn)
+            && !$btn.closest('.MuiButtonGroup-root').length;
+    }).eq(2);
+}
+
+function getHistoryInsertTarget() {
+    var $btn = getHeaderActionButtonRef();
+    if (!$btn.length) {
+        return $();
+    }
+
+    var $parent = $btn.parent();
+    if ($parent.length && $parent.find('button').length === 1) {
+        return $parent;
+    }
+
+    var $box = $btn.closest('.MuiBox-root').filter(function () {
+        return $(this).find('button').length === 1;
+    }).first();
+
+    return $box.length ? $box : $btn;
 }
 
 function getDividerTemplate() {
-    var $header = $("header.MuiAppBar-root");
-    var $divider = $header.find("hr.MuiDivider-root.MuiDivider-vertical").first();
+    var $divider = $("header.MuiAppBar-root")
+        .find("hr.MuiDivider-root.MuiDivider-vertical")
+        .not('.fep-header-divider')
+        .first();
+
     if ($divider.length) {
-        return $divider;
+        return $divider.clone(false, false).empty();
     }
 
-    return $('<hr class="MuiDivider-root MuiDivider-fullWidth MuiDivider-vertical">');
+    return $('<hr class="MuiDivider-root MuiDivider-fullWidth MuiDivider-vertical" aria-hidden="true">');
 }
 
 function getFepHeaderGroup() {
     var $group = $('.fep-header-group').first();
     if ($group.length) {
-        return $group;
+        if ($group.closest('.MuiToggleButtonGroup-root').length
+            || $group.find('button').not('.fep-header-button').length) {
+            removeFepHeaderDom();
+            $group = $();
+        } else {
+            return $group;
+        }
     }
 
     var $anchor = getHistoryInsertTarget();
@@ -215,12 +768,12 @@ function getFepHeaderGroup() {
         return $();
     }
 
-    var $dividerBefore = getDividerTemplate().clone(false, false)
+    var $dividerBefore = getDividerTemplate()
         .addClass('fep-header-divider fep-header-divider-before');
-    var $dividerAfter = getDividerTemplate().clone(false, false)
+    var $dividerAfter = getDividerTemplate()
         .addClass('fep-header-divider fep-header-divider-after');
 
-    $group = $('<span class="MuiBox-root eui-0 fep-header-group"></span>');
+    $group = $('<span class="MuiBox-root eui-0 fep-header-group" role="presentation"></span>');
 
     $anchor.after($dividerBefore);
     $dividerBefore.after($group);
@@ -231,11 +784,7 @@ function getFepHeaderGroup() {
 
 function cleanupFepHeaderGroup() {
     var $group = $('.fep-header-group').first();
-    if (!$group.length) {
-        return;
-    }
-
-    if ($group.find('.fep-header-item').length) {
+    if (!$group.length || $group.find('.fep-header-item').length) {
         return;
     }
 
@@ -246,10 +795,6 @@ function cleanupFepHeaderGroup() {
 
 function ensureExitLast() {
     var $group = $('.fep-header-group').first();
-    if (!$group.length) {
-        return;
-    }
-
     var $exit = $group.find('#fep-exit-link').closest('.fep-header-item');
     if ($exit.length) {
         $group.append($exit);
@@ -258,38 +803,45 @@ function ensureExitLast() {
 
 function addHeaderButton($button) {
     var $group = getFepHeaderGroup();
-    if (!$group.length) {
-        return;
+    if ($group.length) {
+        $group.append($button);
     }
-
-    $group.append($button);
 }
 
-function buildHeaderButton(id, title, iconClass, extraAttrs) {
-    var $template = getHistoryInsertTarget();
-    var $wrapper = $template.length
-        ? $template.clone(false, false)
-        : $('<span class="MuiBox-root eui-0"></span>');
+function buildHeaderIcon(iconName) {
+    var paths = {
+        reset: '<path d="M7.25 8.1A6.25 6.25 0 1 1 6 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M7.25 5.1v3.4h3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+        collapse: '<path d="M8 8.25 12 5l4 3.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 15.75 12 19l4-3.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 12h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+        exit: '<path d="M10.5 7.5H8.75A2.25 2.25 0 0 0 6.5 9.75v6.5A2.25 2.25 0 0 0 8.75 18.5h6.5a2.25 2.25 0 0 0 2.25-2.25V14.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 6.5H18v4.5M18 6.5l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+    };
 
-    $wrapper.addClass('fep-header-item');
+    return $(
+        '<svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium fep-header-icon" focusable="false" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">'
+        + (paths[iconName] || '')
+        + '</svg>'
+    );
+}
 
-    var $button = $wrapper.find('button').first();
-    if (!$button.length) {
-        $button = $('<button type="button"></button>');
-        $wrapper.empty().append($button);
+function buildHeaderButton(id, title, iconName, extraAttrs) {
+    var $refBtn = getHeaderActionButtonRef();
+    var $wrapper = $('<span class="MuiBox-root eui-0 fep-header-item"></span>');
+    var $button = $('<button type="button" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium fep-header-button"></button>');
+
+    if ($refBtn.length) {
+        $button.attr('class', ($refBtn.attr('class') || '') + ' fep-header-button');
+        $button
+            .removeClass('Mui-selected MuiToggleButton-root MuiToggleButton-sizeSmall MuiToggleButton-sizeMedium')
+            .removeAttr('value')
+            .removeAttr('aria-pressed');
     }
-
-    var tooltipPlacement = $button.attr('data-tooltip-placement') || 'bottom';
 
     $button
         .attr('id', id)
         .attr('type', 'button')
-        .attr('title', title)
         .attr('aria-label', title)
-        .attr('aria-pressed', 'false')
         .attr('data-tooltip', title)
-        .attr('data-tooltip-placement', tooltipPlacement)
-        .addClass('fep-header-button')
+        .attr('data-tooltip-placement', 'bottom')
+        .removeAttr('title')
         .removeAttr('value');
 
     if (extraAttrs) {
@@ -298,15 +850,99 @@ function buildHeaderButton(id, title, iconClass, extraAttrs) {
         });
     }
 
-    $button.empty().append(
-        $('<i>')
-            .addClass('MuiSvgIcon-root')
-            .addClass('MuiSvgIcon-fontSizeMedium')
-            .addClass('fep-header-icon')
-            .addClass(iconClass)
-    );
-
+    $button.empty().append(buildHeaderIcon(iconName));
+    $wrapper.append($button);
     return $wrapper;
+}
+
+/** Elementor tipsy tooltips for DOM-injected buttons (same stack as panel tooltips). */
+function bindFepHeaderTooltips() {
+    if (window.fepAppBarNative || typeof $.fn.tipsy !== 'function') {
+        return;
+    }
+
+    $('.fep-header-button').each(function () {
+        var $btn = $(this);
+        if ($btn.data('fepTipsyBound')) {
+            return;
+        }
+        $btn.data('fepTipsyBound', true);
+        $btn.tipsy({
+            gravity: 'n',
+            offset: 12,
+            delayIn: 200,
+            delayOut: 0,
+            fade: false,
+            title: function () {
+                return this.getAttribute('data-tooltip')
+                    || this.getAttribute('aria-label')
+                    || '';
+            }
+        });
+    });
+}
+
+function injectFepHeaderButtonsDom() {
+    function removeFepHeaderButton(id) {
+        var $btn = $('#' + id);
+        if (!$btn.length) {
+            return;
+        }
+        var $item = $btn.closest('.fep-header-item');
+        ($item.length ? $item : $btn).remove();
+        cleanupFepHeaderGroup();
+    }
+
+    if (fepIsYes('display_reset_icon')) {
+        if ($('#fep-reset-panel').length === 0) {
+            addHeaderButton(buildHeaderButton('fep-reset-panel', fep.reset_panel, 'reset'));
+        }
+    } else {
+        removeFepHeaderButton('fep-reset-panel');
+    }
+
+    if (fepVerticalCollapseEnabled()) {
+        if ($('#fep-collapse-vertical').length === 0) {
+            addHeaderButton(buildHeaderButton('fep-collapse-vertical', fep.collapse_vertical, 'collapse'));
+        }
+    } else {
+        removeFepHeaderButton('fep-collapse-vertical');
+    }
+
+    if (fepIsYes('display_exit_icon')) {
+        if ($('#fep-exit-link').length === 0) {
+            addHeaderButton(buildHeaderButton('fep-exit-link', fep.exit_tooltip, 'exit', { 'data-save': 'no' }));
+        }
+    } else {
+        removeFepHeaderButton('fep-exit-link');
+    }
+
+    ensureExitLast();
+    bindFepHeaderTooltips();
+}
+
+/**
+ * Try native app-bar registration, retry briefly, DOM fallback meanwhile.
+ */
+function ensureFepHeaderActions(attempt) {
+    attempt = attempt || 0;
+
+    if (registerFepAppBarActions()) {
+        return;
+    }
+
+    if (attempt === 0) {
+        injectFepHeaderButtonsDom();
+    }
+
+    if (attempt < 20 && !window.fepAppBarNative) {
+        window.setTimeout(function () {
+            if (registerFepAppBarActions()) {
+                return;
+            }
+            ensureFepHeaderActions(attempt + 1);
+        }, 250);
+    }
 }
 
 
@@ -335,6 +971,7 @@ function LoadPanelPosition() {
         localStorage.removeItem('elementor-panel-pos-left'); //remove
         localStorage.removeItem('elementor-panel-pos-right'); //remove
         localStorage.removeItem('in-move'); //remove
+        localStorage.removeItem('fep-docked-side');
 
         // then return for stop function
         return false;
@@ -402,7 +1039,7 @@ function LoadPanelPosition() {
         $("#elementor-panel").css('width', panel_size_width + 'px'); //set the width of panel editor
 
         //check if the panel is in the corner left side to load
-        if (panel_pos_left == 0) {
+        if (panel_pos_left == 0 || localStorage.getItem('fep-docked-side') === 'left') {
             var dockedTop = getDockedTop();
 
             //console.log('left side')
@@ -426,8 +1063,8 @@ function LoadPanelPosition() {
             }); // move the panel at the save position
 
 
-            // like 1920 === 1920, this is right side
-        } else if (panel_pos_right == window.innerWidth) {
+            // right side dock
+        } else if (isPanelDockedRightByStorage(panel_pos_left, panel_size_width)) {
             var dockedTop = getDockedTop();
 
             //console.log('right side')
@@ -471,89 +1108,36 @@ function LoadFepSettings() {
 
     //console.log(fepConfig); // for debugging
 
-    //add exit icon
-    if (fepConfig.display_exit_icon == 'yes' || !fepConfig.display_exit_icon) {
-        if ($("#fep-exit-link").length == 0) {
-            exit_panel_new = buildHeaderButton(
-                'fep-exit-link',
-                fep.exit_tooltip,
-                'eicon-editor-external-link',
-                {
-                    'data-save': 'no'
-                }
-            );
-            addHeaderButton(exit_panel_new);
-        }
+    // Native Elementor top-bar actions (left tools + MUI tooltips). Fallback to DOM inject.
+    ensureFepHeaderActions(0);
 
-        // add attr save when use the exit button
-        if (fepConfig.exit_save === 'yes') {
-            $("#fep-exit-link").attr("data-save", "yes");
-        } else {
-            $("#fep-exit-link").attr("data-save", "no");
-        }
-    }
-    if (fepConfig.display_exit_icon == 'no' || fepConfig.display_exit_icon == '') {
-        $("#fep-exit-link").remove();
-        cleanupFepHeaderGroup();
-    }
-
-
-    //add collapse icon
-    if (fepConfig.display_vertical_collaspe_icon == 'yes' || !fepConfig.display_vertical_collaspe_icon) {
-        if ($("#fep-collapse-vertical").length == 0) {
-            collapse_vertical_panel_new = buildHeaderButton(
-                'fep-collapse-vertical',
-                fep.collapse_vertical,
-                'eicon-v-align-middle'
-            );
-            addHeaderButton(collapse_vertical_panel_new);
-        }
-    }
-    if (fepConfig.display_vertical_collaspe_icon == 'no' || fepConfig.display_vertical_collaspe_icon == '') {
-        $("#fep-collapse-vertical").remove();
-        cleanupFepHeaderGroup();
-    }
-
-
-    //add reset panel icon
-    if (fepConfig.display_reset_icon == 'yes' || !fepConfig.display_reset_icon) {
-        if ($("#fep-reset-panel").length == 0) {
-            fep_reset_panel_new = buildHeaderButton(
-                'fep-reset-panel',
-                fep.reset_panel,
-                'eicon-undo'
-            );
-            addHeaderButton(fep_reset_panel_new);
-        }
-    }
-    if (fepConfig.display_reset_icon == 'no' || fepConfig.display_reset_icon == '') {
-        $("#fep-reset-panel").remove();
-        cleanupFepHeaderGroup();
-    }
-
-
-    if (fepConfig.draggable_panel == 'yes' || !fepConfig.draggable_panel) {
+    if (fepIsYes('draggable_panel')) {
         getPanel().draggable("enable");
-        getPanelHeaderTitle().on('touchstart mousedown', mousedownHeaderTitle);
-        $(document).on('touchend mouseup', mouseupHeaderTitle);
-        getPanelHeaderTitle().css("cursor", "move"); // add cursor to the title editor panel
+        getPanelHeaderTitle()
+            .off('touchstart.fep-drag mousedown.fep-drag')
+            .on('touchstart.fep-drag mousedown.fep-drag', mousedownHeaderTitle);
+        $(document)
+            .off('touchend.fep-drag mouseup.fep-drag')
+            .on('touchend.fep-drag mouseup.fep-drag', mouseupHeaderTitle);
+        getPanelHeaderTitle().css("cursor", "move");
     }
-    if (fepConfig.draggable_panel == 'no' || fepConfig.draggable_panel == '') {
+    if (fepConfig.draggable_panel === 'no' || fepConfig.draggable_panel === '') {
         getPanel().draggable("disable");
-        getPanelHeaderTitle().off('touchstart mousedown', mousedownHeaderTitle);
-        //$("#elementor-panel-header-title").off('touchend mouseup', mouseupHeaderTitle); //useless
-        getPanelHeaderTitle().css("cursor", ""); // remove special cursor to the title editor panel
+        getPanelHeaderTitle().off('touchstart.fep-drag mousedown.fep-drag');
+        $(document).off('touchend.fep-drag mouseup.fep-drag');
+        getPanelHeaderTitle().css("cursor", "");
     }
-    if (fepConfig.minimize_category_space == 'yes' || !fepConfig.minimize_category_space) {
-        $('body').addClass("fep-minimize-category");
+    if (fepIsYes('minimize_category_space')) {
+        if (typeof window.collapseCategories === 'function') {
+            window.collapseCategories();
+        }
+    } else {
+        $('.fep-categories-toggle').remove();
     }
-    if (fepConfig.minimize_category_space == 'no' || fepConfig.minimize_category_space == '') {
-        $('body').removeClass("fep-minimize-category");
-    }
-    if (fepConfig.use_grid_ruler == 'yes' || !fepConfig.use_grid_ruler) {
+    if (fepIsYes('use_grid_ruler')) {
         $('body').addClass("fep-elementor-grid-ruler");
     }
-    if (fepConfig.use_grid_ruler == 'no' || fepConfig.use_grid_ruler == '') {
+    if (fepConfig.use_grid_ruler === 'no' || fepConfig.use_grid_ruler === '') {
         $('body').removeClass("fep-elementor-grid-ruler");
     }
     if (fepConfig.editor_skin == 'dark_pink') {
@@ -595,8 +1179,6 @@ function LoadFepSettings() {
     if (fepConfig.exit_save === 'yes') {
         $("#fep-exit-link").attr("data-save", "yes");
     }
-
-    ensureExitLast();
 
     var $previewContents = getPreviewContents();
     var $previewBody = getPreviewBody();
@@ -763,7 +1345,7 @@ function DraggablePanel() {
             //check if the panel is in the corner left / top
             if (isPanelDockedLeft()) {
 
-                // remove class "in-move" when panel back in origine position
+                localStorage.setItem('fep-docked-side', 'left');
                 getPanel().removeClass("in-move"); // remove
                 localStorage.setItem('in-move', 0); //save
 
@@ -775,7 +1357,7 @@ function DraggablePanel() {
 
             } else if (isPanelDockedRight()) {
 
-                // remove class "in-move" when panel back in origine position
+                localStorage.setItem('fep-docked-side', 'right');
                 getPanel().removeClass("in-move"); // remove
                 localStorage.setItem('in-move', 0); //save
 
@@ -787,7 +1369,7 @@ function DraggablePanel() {
 
             } else {
 
-                // add class "in-move" when panel is in move
+                localStorage.removeItem('fep-docked-side');
                 getPanel().addClass("in-move");
                 localStorage.setItem('in-move', 1);
 
@@ -1038,46 +1620,139 @@ function vertical_elementor_panel_toggle() {
 4 - Collaspe Categories
 
 --------------------------------------------------------------------------------------*/
-// Toggle all categories with a dedicated button (no right-click conflict)
-function collapseCategories() {
-    var $categories = $("#elementor-panel-categories").first();
-    if (!$categories.length) {
+function getCategoriesToggleLabels() {
+    return {
+        collapse: (window.fep && window.fep.collapse_categories) ? window.fep.collapse_categories : 'Collapse categories',
+        expand: (window.fep && window.fep.expand_categories) ? window.fep.expand_categories : 'Expand categories'
+    };
+}
+
+function getCategoriesToggleIconSvg() {
+    return (
+        '<svg class="fep-categories-toggle-icon" viewBox="0 0 24 24" width="18" height="18" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M8 8.25 12 5l4 3.25"></path>' +
+            '<path d="M8 15.75 12 19l4-3.25"></path>' +
+            '<path d="M7 12h10"></path>' +
+        '</svg>'
+    );
+}
+
+function bindCategoriesToggleTooltip($button) {
+    if (!$button || !$button.length || typeof $.fn.tipsy !== 'function') {
         return;
     }
 
-    var labelText = (window.fep && fep.collapse_categories) ? fep.collapse_categories : 'Collapse categories';
-    var $toggle = $('.fep-categories-toggle').first();
-
-    if (!$toggle.length) {
-        var $button = $('<button type="button" class="fep-categories-toggle-button elementor-button elementor-button-default" aria-pressed="false"></button>');
-        $button.append(
-            $('<span class="fep-categories-toggle-text"></span>').text(labelText)
-        );
-
-        $toggle = $('<div class="fep-categories-toggle"></div>').append($button);
-        $categories.before($toggle);
-    } else {
-        $toggle.find('.fep-categories-toggle-text').text(labelText);
+    if ($button.data('fepTipsyBound')) {
+        return;
     }
 
+    $button.data('fepTipsyBound', true);
+    $button.tipsy({
+        gravity: 'n',
+        offset: 8,
+        delayIn: 180,
+        delayOut: 0,
+        fade: false,
+        title: function () {
+            return this.getAttribute('data-tooltip')
+                || this.getAttribute('aria-label')
+                || '';
+        }
+    });
+}
+
+function placeCategoriesToggleButton($button) {
+    var $searchWrapper = $('#elementor-panel-elements-search-wrapper').first();
+    var $searchArea = $('#elementor-panel-elements-search-area').first();
+    var $categories = $('#elementor-panel-categories').first();
+
+    if ($searchWrapper.length) {
+        $searchArea.addClass('fep-has-categories-toggle');
+        if (!$button.parent().is($searchArea)) {
+            $searchArea.append($button);
+        }
+        return true;
+    }
+
+    if ($categories.length) {
+        if (!$button.parent().hasClass('fep-categories-toggle')) {
+            var $wrap = $('<div class="fep-categories-toggle"></div>').append($button);
+            $categories.before($wrap);
+        }
+        return true;
+    }
+
+    return false;
+}
+
+// Icon-only toggle to the right of the widgets search field.
+function collapseCategories(attempt) {
+    attempt = attempt || 0;
+
+    var $searchWrapper = $('#elementor-panel-elements-search-wrapper').first();
+    var $categories = $('#elementor-panel-categories').first();
+
+    if (!$searchWrapper.length && !$categories.length) {
+        if (attempt < 20) {
+            window.setTimeout(function () {
+                collapseCategories(attempt + 1);
+            }, 150);
+        }
+        return;
+    }
+
+    var labels = getCategoriesToggleLabels();
+    var $button = $('.fep-categories-toggle-button').first();
+
+    if (!$button.length) {
+        $button = $(
+            '<button type="button" class="fep-categories-toggle-button" aria-pressed="false">' +
+                getCategoriesToggleIconSvg() +
+            '</button>'
+        );
+    } else {
+        // Upgrade legacy text button to icon-only.
+        $button.find('.fep-categories-toggle-text').remove();
+        if (!$button.find('.fep-categories-toggle-icon').length) {
+            $button.prepend(getCategoriesToggleIconSvg());
+        }
+        $button.removeClass('elementor-button elementor-button-default');
+    }
+
+    if (!placeCategoriesToggleButton($button)) {
+        return;
+    }
+
+    // Remove leftover wrapper from older versions if the button moved into search area.
+    $('.fep-categories-toggle').each(function () {
+        if (!$(this).find('.fep-categories-toggle-button').length) {
+            $(this).remove();
+        }
+    });
+
     function applyCategoriesState(isCollapsed) {
-        var $items = $(".elementor-panel-category-items");
-        var $categories = $(".elementor-panel-category");
+        var $items = $('.elementor-panel-category-items');
+        var $cats = $('.elementor-panel-category');
+        var label = isCollapsed ? labels.expand : labels.collapse;
 
         if (isCollapsed) {
             $items.stop(true, true).slideUp(280);
-            $categories.removeClass("elementor-active");
+            $cats.removeClass('elementor-active');
             localStorage.setItem('cat-closed', '1');
         } else {
-            $categories.addClass("elementor-active");
+            $cats.addClass('elementor-active');
             $items.stop(true, true).slideDown(280);
             localStorage.setItem('cat-closed', '0');
         }
 
-        var $button = $('.fep-categories-toggle-button');
         $button
             .toggleClass('is-collapsed', isCollapsed)
-            .attr('aria-pressed', isCollapsed ? 'true' : 'false');
+            .attr('aria-pressed', isCollapsed ? 'true' : 'false')
+            .attr('aria-label', label)
+            .attr('data-tooltip', label)
+            .attr('title', label);
+
+        bindCategoriesToggleTooltip($button);
     }
 
     applyCategoriesState(localStorage.getItem('cat-closed') === '1');
@@ -1089,7 +1764,6 @@ function collapseCategories() {
             var shouldCollapse = localStorage.getItem('cat-closed') !== '1';
             applyCategoriesState(shouldCollapse);
         });
-
 }
 
 
@@ -1101,7 +1775,16 @@ function collapseCategories() {
 // Make Categories in elementor panel draggable
 function draggableCategories() {
 
-    $("#elementor-panel-categories").sortable({
+    var $categories = $("#elementor-panel-categories").first();
+    if (!$categories.length) {
+        return;
+    }
+
+    if ($categories.hasClass('ui-sortable')) {
+        $categories.sortable('destroy');
+    }
+
+    $categories.sortable({
         cursor: "move",
         axis: "y",
         opacity: 0.5,
@@ -1330,6 +2013,7 @@ function reset_fep_panel() {
     localStorage.removeItem('elementor-panel-pos-left'); //remove
     localStorage.removeItem('elementor-panel-pos-right'); //remove
     localStorage.removeItem('in-move'); //remove
+    localStorage.removeItem('fep-docked-side');
 
 }
 

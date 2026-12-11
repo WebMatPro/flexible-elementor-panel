@@ -1,8 +1,21 @@
 /* ==========================================================================
    Flexible Editor Panel — Editor Stylesheet
    Merged: Editor V2 & Night Skins
-   Version: 2.6.0
+   Version: 3.0.0
    ========================================================================== */
+
+:root {
+    --fep-brand-pink: #ec008c;
+    --fep-brand-violet: #8b2bb8;
+    --fep-brand-blue: #303891;
+    --fep-brand-gradient: linear-gradient(135deg, #ec008c 0%, #8b2bb8 48%, #303891 100%);
+    --fep-brand-gradient-soft: linear-gradient(135deg, rgba(236, 0, 140, 0.18) 0%, rgba(139, 43, 184, 0.14) 48%, rgba(48, 56, 145, 0.18) 100%);
+    --fep-skin-pink: #ec008c;
+    --fep-skin-orange: #ff7800;
+    --fep-skin-panel-bg: #383838;
+    --fep-skin-panel-border: #535353;
+}
+
 
 /*-----------------------------------------------------------------------------------
 1 - Panel
@@ -163,9 +176,20 @@ body:not(.e-routes-has-history) #elementor-panel-header-kit-back {
 
 /*--------------------------------------------------------------------------------------
 
-2.5 - Collapse Categories Button
+2.5 - Collapse Categories Button (icon beside widgets search)
 
 --------------------------------------------------------------------------------------*/
+
+#elementor-panel-elements-search-area.fep-has-categories-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#elementor-panel-elements-search-area.fep-has-categories-toggle #elementor-panel-elements-search-wrapper {
+    flex: 1 1 auto;
+    min-width: 0;
+}
 
 .fep-categories-toggle {
     display: flex;
@@ -175,14 +199,47 @@ body:not(.e-routes-has-history) #elementor-panel-header-kit-back {
     border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
-.fep-categories-toggle-button:hover {
+.fep-categories-toggle-button {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: var(--fep-brand-gradient);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: none;
+    -webkit-transition: filter .2s ease, transform .2s ease;
+    -o-transition: filter .2s ease, transform .2s ease;
+    transition: filter .2s ease, transform .2s ease;
+}
+
+.fep-categories-toggle-button:hover,
+.fep-categories-toggle-button:focus {
+    filter: brightness(1.08);
+    color: #fff;
     text-decoration: none;
+    outline: none;
+}
+
+.fep-categories-toggle-button.is-collapsed {
+    transform: rotate(180deg);
+}
+
+.fep-categories-toggle-icon {
+    display: block;
+    pointer-events: none;
 }
 
 
 /*--------------------------------------------------------------------------------------
 
-3 - Vertical toggle
+3 - Vertical toggle + V2 header actions
 
 --------------------------------------------------------------------------------------*/
 
@@ -191,36 +248,263 @@ body:not(.e-routes-has-history) #elementor-panel-header-kit-back {
     z-index: 1;
 }
 
-#fep-collapse-vertical,
-#fep-reset-panel {
-    position: relative;
-    -webkit-transition: all .5s;
-    -o-transition: all .5s;
-    transition: all .5s;
-
-    font-size: 16px;
-    height: unset;
-    width: 34px;
-    text-align: center;
+/* Keep FEP actions on one row — prevents the "triple bar" wrap/stack bug */
+header.MuiAppBar-root .fep-header-group {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    align-self: center;
+    gap: 0;
+    max-height: 48px;
+    min-height: 0;
+    overflow: visible;
 }
 
-
-#fep-collapse-vertical {
-    order: 2;
+header.MuiAppBar-root .fep-header-item {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    max-height: 48px;
 }
 
-#fep-reset-panel {
-    order: 1;
+header.MuiAppBar-root .fep-header-divider {
+    align-self: center;
+    flex-shrink: 0;
+    height: 24px !important;
+    margin: 0 4px;
 }
 
-#fep-collapse-vertical:hover,
-#fep-reset-panel:hover {
-    color: #d5dadf;
+header.MuiAppBar-root .fep-header-button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    margin: 0;
     cursor: pointer;
+    color: #fff;
+    background: var(--fep-brand-gradient);
+    border: 0;
+    border-radius: 8px;
+    box-shadow: none;
+    -webkit-transition: filter .2s ease, opacity .2s ease;
+    -o-transition: filter .2s ease, opacity .2s ease;
+    transition: filter .2s ease, opacity .2s ease;
 }
 
-#fep-collapse-vertical .fep-toggle-panel-icon {
-    font-size: 18px;
+header.MuiAppBar-root .fep-header-button:hover {
+    color: #fff;
+    filter: brightness(1.08);
+}
+
+header.MuiAppBar-root .fep-header-icon {
+    width: 22px !important;
+    height: 22px !important;
+    font-size: 22px !important;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    color: currentColor;
+    pointer-events: none;
+}
+
+/* Native Elementor app-bar FEP actions — brand gradient */
+header.MuiAppBar-root button#fep-reset-panel,
+header.MuiAppBar-root button#fep-collapse-vertical,
+header.MuiAppBar-root button#fep-exit-link,
+header.MuiAppBar-root .fep-app-bar-btn {
+    background: var(--fep-brand-gradient) !important;
+    color: #fff !important;
+    border-radius: 8px;
+}
+
+header.MuiAppBar-root button#fep-reset-panel:hover,
+header.MuiAppBar-root button#fep-collapse-vertical:hover,
+header.MuiAppBar-root button#fep-exit-link:hover,
+header.MuiAppBar-root .fep-app-bar-btn:hover {
+    filter: brightness(1.08);
+    color: #fff !important;
+}
+
+header.MuiAppBar-root button#fep-reset-panel svg,
+header.MuiAppBar-root button#fep-collapse-vertical svg,
+header.MuiAppBar-root button#fep-exit-link svg,
+header.MuiAppBar-root .fep-app-bar-btn svg {
+    color: #fff !important;
+}
+
+header.MuiAppBar-root button#fep-reset-panel svg,
+header.MuiAppBar-root button#fep-collapse-vertical svg {
+    fill: none !important;
+    stroke: currentColor !important;
+}
+
+header.MuiAppBar-root button#fep-exit-link svg,
+header.MuiAppBar-root button#fep-open-preferences svg {
+    fill: currentColor !important;
+    stroke: none !important;
+}
+
+/* Exit save loader */
+header.MuiAppBar-root button#fep-exit-link.is-loading {
+    pointer-events: none;
+    position: relative;
+}
+
+header.MuiAppBar-root button#fep-exit-link.is-loading svg {
+    opacity: 0;
+}
+
+header.MuiAppBar-root button#fep-exit-link.is-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    -webkit-animation: fep-spin 0.7s linear infinite;
+    animation: fep-spin 0.7s linear infinite;
+}
+
+@-webkit-keyframes fep-spin {
+    to {
+        -webkit-transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes fep-spin {
+    to {
+        -webkit-transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+}
+
+/* Light reset confirmation tip (tooltip-like) */
+.fep-reset-confirm {
+    position: absolute;
+    z-index: 100000;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: min(320px, calc(100vw - 16px));
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #2b2c31;
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.35;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.fep-reset-confirm__text {
+    white-space: nowrap;
+}
+
+.fep-reset-confirm__actions {
+    display: inline-flex;
+    gap: 6px;
+}
+
+.fep-reset-confirm__cancel,
+.fep-reset-confirm__ok {
+    appearance: none;
+    border: 0;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    line-height: 1.2;
+}
+
+.fep-reset-confirm__cancel {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+.fep-reset-confirm__ok {
+    background: var(--fep-brand-gradient);
+    color: #fff;
+}
+
+.fep-reset-confirm__arrow {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    background: #2b2c31;
+    transform: rotate(45deg);
+}
+
+header.MuiAppBar-root button#fep-reset-panel.is-confirming {
+    filter: brightness(1.12);
+    outline: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* User Preferences — FEP sections */
+#elementor-panel .elementor-control-fep_settings_panel > .elementor-panel-heading,
+#elementor-panel .elementor-control-fep_settings_exit > .elementor-panel-heading,
+#elementor-panel .elementor-control-fep_settings_responsive > .elementor-panel-heading {
+    background: var(--fep-brand-gradient) !important;
+    color: #fff !important;
+    border-radius: 4px;
+}
+
+#elementor-panel .elementor-control-fep_settings_panel > .elementor-panel-heading .elementor-panel-heading-title,
+#elementor-panel .elementor-control-fep_settings_exit > .elementor-panel-heading .elementor-panel-heading-title,
+#elementor-panel .elementor-control-fep_settings_responsive > .elementor-panel-heading .elementor-panel-heading-title,
+#elementor-panel .elementor-control-fep_settings_panel > .elementor-panel-heading .elementor-panel-heading-toggle,
+#elementor-panel .elementor-control-fep_settings_exit > .elementor-panel-heading .elementor-panel-heading-toggle,
+#elementor-panel .elementor-control-fep_settings_responsive > .elementor-panel-heading .elementor-panel-heading-toggle {
+    color: #fff !important;
+}
+
+#elementor-panel .elementor-control-fep_settings_panel.elementor-open,
+#elementor-panel .elementor-control-fep_settings_panel.e-open,
+#elementor-panel .elementor-control-fep_settings_exit.elementor-open,
+#elementor-panel .elementor-control-fep_settings_exit.e-open,
+#elementor-panel .elementor-control-fep_settings_responsive.elementor-open,
+#elementor-panel .elementor-control-fep_settings_responsive.e-open {
+    box-shadow: inset 3px 0 0 var(--fep-brand-pink);
+}
+
+#elementor-panel .elementor-control-fep_settings_panel.fep-section-focus > .elementor-panel-heading {
+    animation: fep-section-focus-pulse 1.1s ease;
+}
+
+@keyframes fep-section-focus-pulse {
+    0%,
+    100% {
+        filter: brightness(1);
+        box-shadow: none;
+    }
+    35% {
+        filter: brightness(1.12);
+        box-shadow: 0 0 0 2px rgba(236, 0, 140, 0.45);
+    }
+}
+
+/* Match Elementor / tipsy tooltip look under the top bar */
+.tipsy.fep-tipsy,
+body > .tipsy {
+    font-size: 11px;
+}
+
+#fep-collapse-vertical,
+#fep-reset-panel,
+#fep-exit-link {
+    order: unset;
 }
 
 .elementor-editor-preview .elementor-panel.vertical_elementor_panel_toggle-on {
@@ -232,28 +516,11 @@ body:not(.e-routes-has-history) #elementor-panel-header-kit-back {
     display: none !important;
 }
 
-/* new editor */
-#elementor-panel-footer {
-    display: none !important;
-}
-
-
 /*--------------------------------------------------------------------------------------
 
 4 - Exit button
 
 --------------------------------------------------------------------------------------*/
-
-
-#fep-exit-link {
-    font-size: 25px;
-    height: unset;
-    width: 34px;
-    text-align: center;
-    color: white;
-    order: 3;
-    cursor: pointer;
-}
 
 
 /* Normal override */
@@ -320,7 +587,7 @@ fep-t {
 10 - Finder
 11 - Popup options
 -----------------------------------------------------------------------------------*/
-/* color purple : #d30c5c (main) for .nightmode-pink */
+/* brand pink : #ec008c (main) for .nightmode-pink */
 /* color orange : #ff7800 (main) for .nightmode-orange */
 /* dark color : #313131 */
 /* soft dark color : #383838 */
@@ -387,7 +654,7 @@ fep-t {
 
 .nightmode.nightmode-pink .elementor-panel .elementor-panel-navigation .elementor-panel-navigation-tab.elementor-active {
     background: #212121;
-    border-bottom: 3px solid #d30c5c;
+    border-bottom: 3px solid var(--fep-brand-pink);
 }
 
 .nightmode.nightmode-orange .elementor-panel .elementor-panel-navigation .elementor-panel-navigation-tab.elementor-active {
@@ -411,7 +678,7 @@ fep-t {
 }
 
 .nightmode.nightmode-pink .elementor-control-type-switcher .elementor-switch-input:checked~.elementor-switch-label {
-    background: #d30c5c;
+    background: var(--fep-brand-pink);
 }
 
 .nightmode.nightmode-orange .elementor-control-type-switcher .elementor-switch-input:checked~.elementor-switch-label {
@@ -454,7 +721,7 @@ fep-t {
 }
 
 .nightmode.nightmode-pink .elementor-panel #elementor-mode-switcher:hover {
-    background-color: #d30c5c;
+    background-color: var(--fep-brand-pink);
 }
 
 .nightmode.nightmode-orange .elementor-panel #elementor-mode-switcher:hover {
@@ -472,7 +739,7 @@ fep-t {
 }
 
 .nightmode.nightmode-pink .elementor-control-responsive-switchers .elementor-responsive-switcher:hover {
-    background: #d30c5c;
+    background: var(--fep-brand-pink);
 }
 
 .nightmode.nightmode-orange .elementor-control-responsive-switchers .elementor-responsive-switcher:hover {
@@ -500,7 +767,7 @@ fep-t {
 }
 
 .nightmode.nightmode-pink .elementor-control-type-popover_toggle .elementor-control-popover-toggle-toggle:checked+.elementor-control-popover-toggle-toggle-label {
-    color: #d30c5c;
+    color: var(--fep-brand-pink);
 }
 
 .nightmode.nightmode-orange .elementor-control-type-popover_toggle .elementor-control-popover-toggle-toggle:checked+.elementor-control-popover-toggle-toggle-label {
@@ -549,7 +816,7 @@ fep-t {
 }
 
 .nightmode.nightmode-pink .elementor-panel .elementor-panel-menu-item:hover {
-    background-color: #d30c5c;
+    background-color: var(--fep-brand-pink);
     color: #f4f4f4;
 }
 
@@ -621,7 +888,7 @@ fep-t {
 }
 
 .nightmode.nightmode-pink #elementor-navigator .elementor-navigator__element:not(.elementor-navigator__element--hidden)>.elementor-navigator__item.elementor-editing {
-    background-color: #d30c5c;
+    background-color: var(--fep-brand-pink);
 }
 
 .nightmode.nightmode-orange #elementor-navigator .elementor-navigator__element:not(.elementor-navigator__element--hidden)>.elementor-navigator__item.elementor-editing {

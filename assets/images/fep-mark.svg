@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FEP">
+  <defs>
+    <linearGradient id="fepMarkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ec008c"/>
+      <stop offset="48%" stop-color="#8b2bb8"/>
+      <stop offset="100%" stop-color="#303891"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#fepMarkGrad)"/>
+  <g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 22 L15 15"/>
+    <path d="M15 20 L15 15 L20 15"/>
+    <path d="M42 22 L49 15"/>
+    <path d="M44 15 L49 15 L49 20"/>
+    <path d="M22 42 L15 49"/>
+    <path d="M15 44 L15 49 L20 49"/>
+    <path d="M42 42 L49 49"/>
+    <path d="M44 49 L49 49 L49 44"/>
+  </g>
+</svg>

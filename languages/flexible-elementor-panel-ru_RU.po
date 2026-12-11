@@ -1,0 +1,646 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Flexible Editor Panel for Elementor 3.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexible-elementor-panel/\n"
+"POT-Creation-Date: 2026-12-11 12:23+0000\n"
+"PO-Revision-Date: 2026-12-11 12:27+0000\n"
+"Last-Translator: WebMat <contact@webmat.pro>\n"
+"Language-Team: Russian <contact@webmat.pro>\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: FEP generate-translations.mjs\n"
+"X-Domain: flexible-elementor-panel\n"
+
+#. Plugin Name of the plugin
+#: flexible-elementor-panel.php
+msgid "Flexible Editor Panel for Elementor"
+msgstr "Flexible Editor Panel for Elementor"
+
+#. Plugin URI of the plugin
+#: flexible-elementor-panel.php
+msgid "https://wordpress.org/plugins/flexible-elementor-panel/"
+msgstr "https://wordpress.org/plugins/flexible-elementor-panel/"
+
+#. Description of the plugin
+#: flexible-elementor-panel.php
+msgid ""
+"An add-on for the Elementor page builder. Makes the editor panel "
+"flexible, draggable, resizable, foldable and adds many productivity "
+"features."
+msgstr ""
+"Дополнение для конструктора страниц Elementor. Делает панель редактора "
+"гибкой, перетаскиваемой, изменяемой по размеру, сворачиваемой и "
+"добавляет множество функций для продуктивности."
+
+#. Author of the plugin
+#: flexible-elementor-panel.php
+msgid "WebMat"
+msgstr "WebMat"
+
+#. Author URI of the plugin
+#: flexible-elementor-panel.php
+msgid "https://webmat.pro"
+msgstr "https://webmat.pro"
+
+#: includes/Admin/DebugAjax.php:25
+msgid "Insufficient permissions."
+msgstr "Недостаточно прав."
+
+#: includes/Admin/DebugAjax.php:73
+msgid "FEP user preferences were reset."
+msgstr "Пользовательские настройки FEP сброшены."
+
+#: includes/Admin/Page.php:32
+msgid "Settings"
+msgstr "Настройки"
+
+#: includes/Admin/Page.php:42
+#: includes/Admin/Page.php:43
+#: includes/Admin/Page.php:143
+#: includes/Notices.php:26
+#: includes/Requirements.php:47
+#: includes/Requirements.php:64
+#: includes/Requirements.php:82
+msgid "Flexible Editor Panel"
+msgstr "Flexible Editor Panel"
+
+#: includes/Admin/Page.php:80
+msgid "Confirm action"
+msgstr "Подтвердите действие"
+
+#: includes/Admin/Page.php:81
+msgid "Clear panel position and size stored in this browser?"
+msgstr ""
+"Очистить сохранённые в этом браузере позицию и размер панели?"
+
+#: includes/Admin/Page.php:82
+msgid "Remove FEP keys from your Elementor user preferences?"
+msgstr ""
+"Удалить ключи FEP из пользовательских настроек Elementor?"
+
+#: includes/Admin/Page.php:83
+#: includes/Admin/Page.php:220
+msgid "Confirm"
+msgstr "Подтвердить"
+
+#: includes/Admin/Page.php:84
+#: includes/Admin/Page.php:217
+#: includes/Assets.php:86
+msgid "Cancel"
+msgstr "Отмена"
+
+#: includes/Admin/Page.php:85
+#: includes/Admin/Page.php:223
+msgid "Close"
+msgstr "Закрыть"
+
+#: includes/Admin/Page.php:86
+msgid "Done"
+msgstr "Готово"
+
+#: includes/Admin/Page.php:87
+msgid "Panel position and size were reset in this browser."
+msgstr ""
+"Позиция и размер панели сброшены в этом браузере."
+
+#: includes/Admin/Page.php:88
+msgid "FEP options were removed from your user preferences."
+msgstr ""
+"Параметры FEP удалены из ваших пользовательских настроек."
+
+#: includes/Admin/Page.php:89
+msgid "(empty)"
+msgstr "(пусто)"
+
+#: includes/Admin/Page.php:90
+msgid "User preferences (FEP)"
+msgstr "Пользовательские настройки (FEP)"
+
+#: includes/Admin/Page.php:91
+msgid "Browser local storage"
+msgstr "Локальное хранилище браузера"
+
+#: includes/Admin/Page.php:92
+msgid "Something went wrong"
+msgstr "Что-то пошло не так"
+
+#: includes/Admin/Page.php:93
+msgid "Please try again."
+msgstr "Пожалуйста, попробуйте снова."
+
+#: includes/Admin/Page.php:94
+msgid "Copied to clipboard."
+msgstr "Скопировано в буфер обмена."
+
+#: includes/Admin/Page.php:95
+msgid "Could not copy. Please select the text manually."
+msgstr ""
+"Не удалось скопировать. Выделите текст вручную."
+
+#: includes/Admin/Page.php:96
+msgid "fep-debug-options.txt"
+msgstr "fep-debug-options.txt"
+
+#: includes/Admin/Page.php:109
+msgid "About"
+msgstr "О плагине"
+
+#: includes/Admin/Page.php:114
+msgid "How to configure"
+msgstr "Как настроить"
+
+#: includes/Admin/Page.php:119
+msgid "Debug"
+msgstr "Отладка"
+
+#: includes/Admin/Page.php:142
+msgid "Elementor add-on"
+msgstr "Дополнение для Elementor"
+
+#: includes/Admin/Page.php:145
+msgid ""
+"Make the Elementor editor panel flexible, draggable, resizable and "
+"foldable — with productivity extras."
+msgstr ""
+"Сделайте панель редактора Elementor гибкой, перетаскиваемой, "
+"изменяемой по размеру и сворачиваемой — с дополнительными функциями "
+"продуктивности."
+
+#: includes/Admin/Page.php:154
+msgid "FEP settings tabs"
+msgstr "Вкладки настроек FEP"
+
+#: includes/Admin/Page.php:236
+msgid "Pro active"
+msgstr "Pro активен"
+
+#: includes/Admin/Page.php:237
+msgid "Flexible Editor Panel Pro is active on this site."
+msgstr "Flexible Editor Panel Pro активен на этом сайте."
+
+#: includes/Admin/Page.php:245
+msgid "Go Pro"
+msgstr "Перейти на Pro"
+
+#: includes/Admin/Page.php:246
+msgid "Unlock more editor productivity features with Flexible Editor Panel Pro."
+msgstr ""
+"Откройте больше функций продуктивности с Flexible Editor Panel Pro."
+
+#: includes/Admin/Page.php:248
+msgid "Learn more"
+msgstr "Узнать больше"
+
+#: includes/Admin/Page.php:259
+msgid "Thanks for using FEP"
+msgstr "Спасибо за использование FEP"
+
+#: includes/Admin/Page.php:260
+msgid ""
+"Flexible Editor Panel is free for every WordPress and Elementor user. "
+"A quick review helps the project grow."
+msgstr ""
+"Flexible Editor Panel бесплатен для всех пользователей WordPress и "
+"Elementor. Короткий отзыв помогает проекту расти."
+
+#: includes/Admin/Page.php:262
+msgid "Leave a 5-star review"
+msgstr "Оставить отзыв на 5 звёзд"
+
+#: includes/Admin/Page.php:267
+msgid "Need help?"
+msgstr "Нужна помощь?"
+
+#: includes/Admin/Page.php:268
+msgid "Questions, bugs or ideas — the support forum is open."
+msgstr ""
+"Вопросы, ошибки или идеи — форум поддержки открыт."
+
+#: includes/Admin/Page.php:270
+msgid "Open support forum"
+msgstr "Открыть форум поддержки"
+
+#: includes/Admin/Page.php:275
+msgid "What you get"
+msgstr "Что вы получаете"
+
+#: includes/Admin/Page.php:277
+msgid "Draggable & resizable panel with saved position"
+msgstr ""
+"Перетаскиваемая и масштабируемая панель с сохранением позиции"
+
+#: includes/Admin/Page.php:278
+msgid "Dock left or right with RTL support"
+msgstr ""
+"Закрепление слева или справа с поддержкой RTL"
+
+#: includes/Admin/Page.php:279
+msgid "Vertical collapse & exit button"
+msgstr ""
+"Вертикальное сворачивание и кнопка выхода"
+
+#: includes/Admin/Page.php:280
+msgid "Dark skins, compact widget grid, category tools"
+msgstr ""
+"Тёмные темы, компактная сетка виджетов, инструменты категорий"
+
+#: includes/Admin/Page.php:281
+msgid "Responsive editing helpers"
+msgstr "Помощники адаптивного редактирования"
+
+#: includes/Admin/Page.php:295
+msgid "Open Elementor"
+msgstr "Открыть Elementor"
+
+#: includes/Admin/Page.php:296
+msgid "Edit any page or template with Elementor."
+msgstr ""
+"Редактируйте любую страницу или шаблон в Elementor."
+
+#: includes/Admin/Page.php:300
+msgid "Open the editor menu"
+msgstr "Открыть меню редактора"
+
+#: includes/Admin/Page.php:301
+msgid "Click the hamburger menu (☰) in the top-left of the editor."
+msgstr ""
+"Нажмите меню-гамбургер (☰) в левом верхнем углу редактора."
+
+#: includes/Admin/Page.php:305
+msgid "User Preferences"
+msgstr "Пользовательские настройки"
+
+#: includes/Admin/Page.php:306
+msgid "Choose User Preferences from the menu."
+msgstr ""
+"Выберите «Пользовательские настройки» в меню."
+
+#: includes/Admin/Page.php:310
+msgid "Find FEP sections"
+msgstr "Найти разделы FEP"
+
+#: includes/Admin/Page.php:311
+msgid "Scroll to “FEP - Panel Settings”, Exit Button and Responsive Options."
+msgstr ""
+"Прокрутите до «FEP - Настройки панели», кнопки выхода и адаптивных "
+"параметров."
+
+#: includes/Admin/Page.php:317
+msgid "Settings live inside Elementor"
+msgstr "Настройки находятся в Elementor"
+
+#: includes/Admin/Page.php:318
+msgid ""
+"There is nothing to save on this admin page. All FEP options are "
+"stored per user in Elementor → User Preferences, so each editor can "
+"configure their own panel."
+msgstr ""
+"На этой странице админки нечего сохранять. Все параметры FEP хранятся "
+"для каждого пользователя в Elementor → Пользовательские настройки, "
+"чтобы каждый редактор настраивал свою панель."
+
+#: includes/Admin/Page.php:321
+msgid ""
+"All options are enabled by default — open User Preferences only if you "
+"want to tweak them."
+msgstr ""
+"Все параметры включены по умолчанию — открывайте пользовательские "
+"настройки только если хотите их изменить."
+
+#: includes/Admin/Page.php:340
+msgid "Quick reset tip"
+msgstr "Совет по быстрому сбросу"
+
+#: includes/Admin/Page.php:341
+msgid ""
+"Dock the panel to the top-left corner and click the panel title, or "
+"use the Reset Panel icon in the Elementor header. The Debug tab can "
+"also clear browser storage."
+msgstr ""
+"Закрепите панель в левом верхнем углу и нажмите на заголовок панели "
+"или используйте значок «Сбросить панель» в шапке Elementor. Вкладка "
+"«Отладка» также может очистить хранилище браузера."
+
+#: includes/Admin/Page.php:356
+msgid "Inspect current options"
+msgstr "Проверить текущие параметры"
+
+#: includes/Admin/Page.php:357
+msgid ""
+"Compare FEP keys saved in your WordPress user meta with values stored "
+"in this browser."
+msgstr ""
+"Сравните ключи FEP, сохранённые в user meta WordPress, со значениями в "
+"этом браузере."
+
+#: includes/Admin/Page.php:363
+msgid "Check options"
+msgstr "Проверить параметры"
+
+#: includes/Admin/Page.php:370
+msgid "Copy"
+msgstr "Копировать"
+
+#: includes/Admin/Page.php:374
+msgid "Save to .txt"
+msgstr "Сохранить в .txt"
+
+#: includes/Admin/Page.php:386
+msgid "Reset panel layout"
+msgstr "Сбросить расположение панели"
+
+#: includes/Admin/Page.php:387
+msgid "Clears position and size from this browser’s local storage only."
+msgstr ""
+"Очищает только позицию и размер из локального хранилища этого "
+"браузера."
+
+#: includes/Admin/Page.php:392
+msgid "Reset position / size"
+msgstr "Сбросить позицию / размер"
+
+#: includes/Admin/Page.php:400
+#: includes/Admin/Page.php:406
+msgid "Reset FEP preferences"
+msgstr "Сбросить настройки FEP"
+
+#: includes/Admin/Page.php:401
+msgid ""
+"Removes only FEP keys from Elementor user preferences. Other Elementor "
+"settings stay intact."
+msgstr ""
+"Удаляет только ключи FEP из пользовательских настроек Elementor. "
+"Остальные настройки Elementor остаются без изменений."
+
+#: includes/Assets.php:82
+msgid "Exit"
+msgstr "Выход"
+
+#: includes/Assets.php:83
+msgid "Reset Panel"
+msgstr "Сбросить панель"
+
+#: includes/Assets.php:84
+msgid "Reset panel position and size?"
+msgstr "Сбросить позицию и размер панели?"
+
+#: includes/Assets.php:85
+msgid "Reset"
+msgstr "Сбросить"
+
+#: includes/Assets.php:87
+msgid "Collapse Vertical"
+msgstr "Свернуть по вертикали"
+
+#: includes/Assets.php:88
+msgid "Collapse categories"
+msgstr "Свернуть категории"
+
+#: includes/Assets.php:89
+msgid "Expand categories"
+msgstr "Развернуть категории"
+
+#: includes/Assets.php:90
+msgid "FEP Settings"
+msgstr "Настройки FEP"
+
+#. translators: 1: plugin name, 2: settings link
+#: includes/Notices.php:25
+#, php-format
+msgid "Thank you for using %1$s! %2$s"
+msgstr "Спасибо за использование %1$s! %2$s"
+
+#: includes/Notices.php:28
+msgid "Visit the settings page to learn how to configure it."
+msgstr ""
+"Посетите страницу настроек, чтобы узнать, как его настроить."
+
+#: includes/Notices.php:38
+msgid "FEP settings have been migrated to Elementor User Preferences."
+msgstr ""
+"Настройки FEP перенесены в пользовательские настройки Elementor."
+
+#. translators: 1: plugin name, 2: Elementor
+#: includes/Requirements.php:46
+#, php-format
+msgid "\"%1$s\" requires \"%2$s\" to be installed and activated."
+msgstr ""
+"«%1$s» требует, чтобы «%2$s» был установлен и активирован."
+
+#. translators: 1: plugin name, 2: Elementor, 3: version
+#. translators: 1: plugin name, 2: PHP, 3: version
+#: includes/Requirements.php:63
+#: includes/Requirements.php:81
+#, php-format
+msgid "\"%1$s\" requires \"%2$s\" version %3$s or greater."
+msgstr "«%1$s» требует «%2$s» версии %3$s или выше."
+
+#: includes/Settings/Controls.php:31
+msgid ""
+"Note: if you disable this option in RTL mode, it will set LTR mode "
+"when the editor is on the right side."
+msgstr ""
+"Примечание: если отключить этот параметр в режиме RTL, будет "
+"установлен режим LTR, когда редактор справа."
+
+#: includes/Settings/Controls.php:40
+msgid "FEP - Panel Settings"
+msgstr "FEP - Настройки панели"
+
+#: includes/Settings/Controls.php:43
+msgid "Draggable Panel"
+msgstr "Перетаскиваемая панель"
+
+#: includes/Settings/Controls.php:44
+msgid ""
+"Hold left click on the panel title bar to move it. Place it in a "
+"corner and click the title to snap it back."
+msgstr ""
+"Удерживайте левую кнопку мыши на заголовке панели, чтобы переместить "
+"её. Поместите в угол и нажмите на заголовок, чтобы закрепить."
+
+#: includes/Settings/Controls.php:49
+#: includes/Settings/Controls.php:61
+#: includes/Settings/Controls.php:73
+#: includes/Settings/Controls.php:91
+#: includes/Settings/Controls.php:99
+#: includes/Settings/Controls.php:108
+#: includes/Settings/Controls.php:121
+#: includes/Settings/Controls.php:141
+#: includes/Settings/Controls.php:149
+#: includes/Settings/Controls.php:174
+#: includes/Settings/Controls.php:186
+#: includes/Settings/Controls.php:198
+#: includes/Settings/Controls.php:210
+msgid "On"
+msgstr "Вкл."
+
+#: includes/Settings/Controls.php:50
+#: includes/Settings/Controls.php:62
+#: includes/Settings/Controls.php:74
+#: includes/Settings/Controls.php:92
+#: includes/Settings/Controls.php:100
+#: includes/Settings/Controls.php:109
+#: includes/Settings/Controls.php:122
+#: includes/Settings/Controls.php:142
+#: includes/Settings/Controls.php:150
+#: includes/Settings/Controls.php:175
+#: includes/Settings/Controls.php:187
+#: includes/Settings/Controls.php:199
+#: includes/Settings/Controls.php:211
+msgid "Off"
+msgstr "Выкл."
+
+#: includes/Settings/Controls.php:55
+msgid "Compact Widget Grid"
+msgstr "Компактная сетка виджетов"
+
+#: includes/Settings/Controls.php:56
+msgid "Reduces the size of widgets in the panel and displays them in a grid layout."
+msgstr ""
+"Уменьшает размер виджетов на панели и отображает их сеткой."
+
+#: includes/Settings/Controls.php:67
+msgid "Collapse All Categories Button"
+msgstr "Кнопка свернуть все категории"
+
+#: includes/Settings/Controls.php:68
+msgid ""
+"Adds a button above the category list to toggle all widget categories "
+"open/ closed."
+msgstr ""
+"Добавляет кнопку над списком категорий для открытия/закрытия всех "
+"категорий виджетов."
+
+#: includes/Settings/Controls.php:79
+msgid "Editor Skin"
+msgstr "Тема редактора"
+
+#: includes/Settings/Controls.php:82
+msgid "Default"
+msgstr "По умолчанию"
+
+#: includes/Settings/Controls.php:83
+msgid "Dark Pink"
+msgstr "Тёмно-розовая"
+
+#: includes/Settings/Controls.php:84
+msgid "Dark Orange"
+msgstr "Тёмно-оранжевая"
+
+#: includes/Settings/Controls.php:89
+msgid "Show Vertical Collapse Icon"
+msgstr ""
+"Показать значок вертикального сворачивания"
+
+#: includes/Settings/Controls.php:97
+msgid "Show Reset Panel Icon"
+msgstr "Показать значок сброса панели"
+
+#: includes/Settings/Controls.php:105
+msgid "Force RTL Mode"
+msgstr "Принудительный режим RTL"
+
+#: includes/Settings/Controls.php:106
+msgid "Forces RTL mode when the editor panel is on the right side."
+msgstr ""
+"Принудительно включает режим RTL, когда панель редактора справа."
+
+#: includes/Settings/Controls.php:116
+msgid "FEP - Exit Button"
+msgstr "FEP - Кнопка выхода"
+
+#: includes/Settings/Controls.php:119
+msgid "Show Exit Icon"
+msgstr "Показать значок выхода"
+
+#: includes/Settings/Controls.php:127
+msgid "Exit Destination"
+msgstr "Куда выходить"
+
+#: includes/Settings/Controls.php:130
+msgid "View Page"
+msgstr "Просмотр страницы"
+
+#: includes/Settings/Controls.php:131
+msgid "Edit Page (WP)"
+msgstr "Редактировать страницу (WP)"
+
+#: includes/Settings/Controls.php:132
+msgid "Post / Page List"
+msgstr "Список записей / страниц"
+
+#: includes/Settings/Controls.php:133
+msgid "Admin Dashboard"
+msgstr "Консоль администратора"
+
+#: includes/Settings/Controls.php:134
+msgid "Elementor Library"
+msgstr "Библиотека Elementor"
+
+#: includes/Settings/Controls.php:139
+msgid "Open in New Tab"
+msgstr "Открыть в новой вкладке"
+
+#: includes/Settings/Controls.php:147
+msgid "Save Before Exit"
+msgstr "Сохранить перед выходом"
+
+#: includes/Settings/Controls.php:157
+msgid "FEP - Responsive Options"
+msgstr "FEP - Адаптивные параметры"
+
+#: includes/Settings/Controls.php:161
+msgid ""
+"These options control how responsive-hidden elements appear inside the "
+"Elementor editor for each device mode. Use them carefully."
+msgstr ""
+"Эти параметры управляют отображением скрытых в адаптивном режиме "
+"элементов в редакторе Elementor для каждого режима устройства. "
+"Используйте осторожно."
+
+#: includes/Settings/Controls.php:168
+msgid "Hide Responsive Elements"
+msgstr "Скрыть адаптивные элементы"
+
+#: includes/Settings/Controls.php:169
+msgid ""
+"Completely hides elements that are set to hide in the current "
+"responsive mode."
+msgstr ""
+"Полностью скрывает элементы, настроенные на скрытие в текущем "
+"адаптивном режиме."
+
+#: includes/Settings/Controls.php:180
+msgid "Allow Editing Hidden Sections"
+msgstr "Разрешить редактирование скрытых секций"
+
+#: includes/Settings/Controls.php:181
+msgid ""
+"Allow editing of elements inside responsive-hidden Sections without "
+"using the Navigator."
+msgstr ""
+"Разрешает редактировать элементы внутри адаптивно скрытых секций без "
+"Навигатора."
+
+#: includes/Settings/Controls.php:192
+msgid "Disable Responsive Overlays"
+msgstr "Отключить адаптивные наложения"
+
+#: includes/Settings/Controls.php:193
+msgid "Remove the grayed-out overlay from responsive-hidden elements."
+msgstr ""
+"Убирает серое наложение с адаптивно скрытых элементов."
+
+#: includes/Settings/Controls.php:204
+msgid "Alternative Responsive Indicator"
+msgstr "Альтернативный адаптивный индикатор"
+
+#: includes/Settings/Controls.php:205
+msgid "Use coloured handles instead of overlays to indicate hidden elements."
+msgstr ""
+"Использует цветные маркеры вместо наложений для обозначения скрытых "
+"элементов."

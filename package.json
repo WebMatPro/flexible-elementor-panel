@@ -1,0 +1,14 @@
+{
+  "name": "flexible-elementor-panel",
+  "private": true,
+  "version": "3.0.0",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:watch": "node scripts/build.mjs --watch",
+    "i18n": "node scripts/generate-translations.mjs",
+    "i18n:pot": "wp i18n make-pot . languages/flexible-elementor-panel.pot --domain=flexible-elementor-panel --exclude=node_modules,vendor,src,scripts"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

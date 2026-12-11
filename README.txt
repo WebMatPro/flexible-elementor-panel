@@ -4,8 +4,8 @@ Donate link: https://www.paypal.me/webmatpro
 Tags: elementor, elementor addon, elementor editor, elementor panel, editor
 Requires at least: 5.9
 Tested up to: 6.9.1
-Requires PHP: 7.4
-Stable tag: 2.6.1
+Requires PHP: 8.1
+Stable tag: 3.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,10 +16,10 @@ The plugin "Flexible Editor Panel" makes the Elementor editor panel flexible, dr
 The plugin "Flexible Editor Panel" makes the Elementor editor panel flexible, draggable, resizable, foldable and adds many productivity features.
 
 = Requirements =
-* PHP 7.4 or higher
+* PHP 8.1 or higher
 * WordPress 5.9 or higher
 * Elementor 3.21.0 or higher (tested up to 3.50.0)
-* Elementor Pro (optional — tested up to 3.50.0)
+* Elementor Pro (optional — tested up to 4.4.3)
 
 = Features =
 * Draggable Elementor panel with saved position
@@ -27,7 +27,7 @@ The plugin "Flexible Editor Panel" makes the Elementor editor panel flexible, dr
 * Vertical collapsible Elementor panel
 * Resizable Elementor panel with saved size
 * Multiple dark skins for the editor (Pink / Orange)
-* Collapsible all widget categories (right-click)
+* Collapsible all widget categories (toggle button)
 * Sortable widget categories with saved order
 * Configurable exit button in the panel header
 * Additional options for responsive editing mode
@@ -51,22 +51,30 @@ Manually via FTP:
 
 == Frequently Asked Questions ==
 
-= How i cant get back the origin style of panel? =
+= How do I restore the original panel layout? =
 
-It easy, you need just to move it in the left top corner then click on the title of panel
-
-AND/OR
-
-You can reset position / size in the settings FEP, side editor Elementor and in the FEP admin settings.
-
+Move the panel to the top-left corner and click the panel title bar, or use the Reset Panel icon in the Elementor header. You can also reset position and size from Elementor User Preferences or the FEP admin Debug tab.
 
 == Changelog ==
+
+= 3.0.0 =
+* Requires PHP 8.1 and Elementor 3.21 or newer
+* Compatibility: Tested with Elementor Pro 4.4.3
+* Fresh rewrite for a faster and more stable editor experience
+* New settings page design with clearer tabs and setup guide
+* Safer debug tools: admin-only AJAX with nonce checks, and reset only removes FEP options
+* Better panel drag, resize, dock, and collapse behavior
+* Panel position and size are saved more reliably
+* Settings migration is done per user and no longer overwrites Elementor preferences
+* Legacy settings stay available so every user can migrate
+* Fixes duplicated Elementor top bar with recent Elementor versions
+* Display name is "Flexible Editor Panel"; WordPress.org slug/text-domain stay `flexible-elementor-panel`
 
 = 2.6.1 =
 * Fix: Corrected FEP header icon injection placement across Elementor header variants
 
 = 2.6.0 =
-* Major: Renamed plugin from "Flexible Elementor Panel" to "Flexible Editor Panel"
+* Major: Renamed plugin display name from "Flexible Elementor Panel" to "Flexible Editor Panel" (slug unchanged)
 * Major: Dropped support for Elementor < 3.0 — minimum version is now 3.21.0
 * Major: Minimum PHP version raised to 7.4 (typed properties, return types, arrow functions)
 * Major: Removed all legacy editor v1 code and assets
@@ -76,7 +84,6 @@ You can reset position / size in the settings FEP, side editor Elementor and in 
 * Improve: Fixed deprecated `create_function()` call in Settings API (PHP 8.0+ compatible)
 * Improve: Cleaner Elementor controls registration with typed methods
 * Improve: Simplified admin settings tab (removed old editor detection logic)
-* Improve: Updated text-domain to `flexible-editor-panel`
 * Improve: Removed accordion first-tab option (now native in Elementor)
 * Improve: Replaced right-click collapse with a centered "Collapse categories" button to avoid Elementor favorites conflict
 * Fix: Docked panel height now accounts for the Elementor header when snapped to top corners

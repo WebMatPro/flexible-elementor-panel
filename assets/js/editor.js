@@ -4,6 +4,13 @@
     window.fepConfig = window.fepConfig || {};
     window.fep = window.fep || {};
 
+    function applyConfigFilter(config) {
+        if (typeof elementor !== 'undefined' && elementor.hooks && elementor.hooks.applyFilters) {
+            return elementor.hooks.applyFilters('fep/config', config);
+        }
+        return config;
+    }
+
     function getPreviewDocument() {
         var iframe = document.getElementById('elementor-preview-iframe');
         return iframe && iframe.contentWindow ? iframe.contentWindow.document : null;
@@ -16,7 +23,7 @@
     }
 
     function onCtrlP(event) {
-        if (event.ctrlKey && event.which === 80) {
+        if ((event.ctrlKey || event.metaKey) && (event.key === 'p' || event.which === 80)) {
             event.preventDefault();
             event.stopPropagation();
             if (typeof window.elementor_horizontal_panel_key === 'function') {
@@ -34,19 +41,18 @@
     }
 
     function initEditorActions() {
+        window.fepConfig = applyConfigFilter(window.fepConfig);
+
         safeCall('LoadPanelPosition');
         safeCall('DraggablePanel');
         safeCall('LoadFepSettings');
-
-        if ($.fn.tipsy) {
-            $('.fep-tooltip').tipsy({
-                className: 'fep-content-tooltip',
-                gravity: $.fn.tipsy.autoNS,
-                html: true,
-            });
-        }
-
         bindPreviewKeydown();
+
+        $(window).trigger('fep:ready', [window.fepConfig]);
+    }
+
+    function fepSettingEnabled(key) {
+        return window.fepConfig && window.fepConfig[key] === 'yes';
     }
 
     $(window).on('elementor:init', function () {
@@ -57,12 +63,10 @@
         elementor.on('document:loaded', initEditorActions);
 
         $(document)
-            .off('click.fep touchstart.fep', '#fep-collapse-vertical')
-            .on('click.fep touchstart.fep', '#fep-collapse-vertical', function (event) {
+            .off('click.fep', '#fep-collapse-vertical')
+            .on('click.fep', '#fep-collapse-vertical', function (event) {
                 event.preventDefault();
-                if (typeof window.vertical_elementor_panel_toggle === 'function') {
-                    window.vertical_elementor_panel_toggle();
-                }
+                safeCall('vertical_elementor_panel_toggle');
             });
 
         $(document)
@@ -70,159 +74,86 @@
             .on('keydown.fep', onCtrlP);
 
         $(document)
-            .off('click.fep touchstart.fep', '#elementor-mode-switcher')
-            .on('click.fep touchstart.fep', '#elementor-mode-switcher', function (event) {
+            .off('click.fep', '#elementor-mode-switcher')
+            .on('click.fep', '#elementor-mode-switcher', function (event) {
                 event.preventDefault();
-                if (typeof window.elementor_horizontal_panel === 'function') {
-                    window.elementor_horizontal_panel();
-                }
+                safeCall('elementor_horizontal_panel');
             });
 
         $(document)
-            .off('click.fep touchstart.fep', '#fep-reset-panel')
-            .on('click.fep touchstart.fep', '#fep-reset-panel', function (event) {
-                event.preventDefault();
-                if (typeof window.reset_fep_panel === 'function') {
-                    window.reset_fep_panel();
+            .off('click.fep', '#fep-reset-panel')
+            .on('click.fep', '#fep-reset-panel', function (event) {
+                if (typeof window.handleFepResetClick === 'function') {
+                    window.handleFepResetClick(event);
+                    return;
                 }
+                event.preventDefault();
+                safeCall('reset_fep_panel');
             });
 
         $(document)
-            .off('click.fep touchstart.fep', '#fep-exit-link')
-            .on('click.fep touchstart.fep', '#fep-exit-link', function (event) {
+            .off('click.fep', '#fep-exit-link')
+            .on('click.fep', '#fep-exit-link', function (event) {
+                if (typeof window.handleFepExitClick === 'function') {
+                    window.handleFepExitClick(event);
+                    return;
+                }
                 event.preventDefault();
-
-                var $link = $(this);
-                var shouldSave = $link.attr('data-save') === 'yes';
-                var href = $link.attr('href') || $link.data('href');
-                var target = $link.attr('target') || $link.data('target') || '_self';
-
-                function redirect() {
-                    if (!href) {
-                        return;
-                    }
-                    if (target === '_blank') {
-                        window.open(href, '_blank');
-                    } else {
-                        window.location.href = href;
-                    }
-                }
-
-                if (shouldSave && typeof $e !== 'undefined') {
-                    $e.run('document/save/update').then(function () {
-                        redirect();
-                    }).catch(function (err) {
-                        console.error('Save failed:', err);
-                        redirect();
-                    });
-                } else {
-                    redirect();
-                }
             });
 
         elementor.hooks.addFilter('panel/elements/regionViews', function (regionViews) {
             setTimeout(function () {
-                if (window.fepConfig.minimize_category_space === 'yes' || !window.fepConfig.minimize_category_space) {
-                    if (typeof window.collapseCategories === 'function') {
-                        window.collapseCategories();
-                    }
+                if (fepSettingEnabled('minimize_category_space')) {
+                    safeCall('collapseCategories');
                 }
-                if (typeof window.draggableCategories === 'function') {
-                    window.draggableCategories();
-                }
+                safeCall('draggableCategories');
             }, 100);
 
             return regionViews;
         });
 
-        $(document)
-            .off('change.fep', "input[data-setting='draggable_panel']")
-            .on('change.fep', "input[data-setting='draggable_panel']", function () {
-                window.fepConfig.draggable_panel = $(this).is(':checked') ? 'yes' : 'no';
-                safeCall('LoadFepSettings');
-            });
-        $(document)
-            .off('change.fep', "input[data-setting='use_grid_ruler']")
-            .on('change.fep', "input[data-setting='use_grid_ruler']", function () {
-                window.fepConfig.use_grid_ruler = $(this).is(':checked') ? 'yes' : 'no';
-                safeCall('LoadFepSettings');
-            });
-        $(document)
-            .off('change.fep', "input[data-setting='minimize_category_space']")
-            .on('change.fep', "input[data-setting='minimize_category_space']", function () {
-                window.fepConfig.minimize_category_space = $(this).is(':checked') ? 'yes' : 'no';
-                safeCall('LoadFepSettings');
-            });
+        var settingInputs = [
+            'draggable_panel',
+            'use_grid_ruler',
+            'minimize_category_space',
+            'display_vertical_collaspe_icon',
+            'display_reset_icon',
+            'rtl_force_mode',
+            'display_exit_icon',
+            'exit_link_new_tab',
+            'exit_save',
+            'hide_elements_responsive',
+            'disable_obscured_elements_responsive',
+            'maintain_obscured_elements_responsive',
+            'alternative_responsive_indicator',
+        ];
+
+        settingInputs.forEach(function (settingKey) {
+            $(document)
+                .off('change.fep', "input[data-setting='" + settingKey + "']")
+                .on('change.fep', "input[data-setting='" + settingKey + "']", function () {
+                    window.fepConfig[settingKey] = $(this).is(':checked') ? 'yes' : 'no';
+                    if (settingKey === 'display_vertical_collaspe_icon') {
+                        window.fepConfig.display_vertical_collapse_icon = window.fepConfig[settingKey];
+                    }
+                    window.fepConfig = applyConfigFilter(window.fepConfig);
+                    safeCall('LoadFepSettings');
+                });
+        });
+
         $(document)
             .off('change.fep', "select[data-setting='editor_skin']")
             .on('change.fep', "select[data-setting='editor_skin']", function () {
                 window.fepConfig.editor_skin = this.value;
+                window.fepConfig = applyConfigFilter(window.fepConfig);
                 safeCall('LoadFepSettings');
             });
-        $(document)
-            .off('change.fep', "input[data-setting='display_vertical_collaspe_icon']")
-            .on('change.fep', "input[data-setting='display_vertical_collaspe_icon']", function () {
-                window.fepConfig.display_vertical_collaspe_icon = $(this).is(':checked') ? 'yes' : 'no';
-                safeCall('LoadFepSettings');
-            });
-        $(document)
-            .off('change.fep', "input[data-setting='display_reset_icon']")
-            .on('change.fep', "input[data-setting='display_reset_icon']", function () {
-                window.fepConfig.display_reset_icon = $(this).is(':checked') ? 'yes' : 'no';
-                safeCall('LoadFepSettings');
-            });
-        $(document)
-            .off('change.fep', "input[data-setting='rtl_force_mode']")
-            .on('change.fep', "input[data-setting='rtl_force_mode']", function () {
-                window.fepConfig.rtl_force_mode = $(this).is(':checked') ? 'yes' : 'no';
-                safeCall('LoadFepSettings');
-            });
-        $(document)
-            .off('change.fep', "input[data-setting='display_exit_icon']")
-            .on('change.fep', "input[data-setting='display_exit_icon']", function () {
-                window.fepConfig.display_exit_icon = $(this).is(':checked') ? 'yes' : 'no';
-                safeCall('LoadFepSettings');
-            });
+
         $(document)
             .off('change.fep', "select[data-setting='exit_link_point']")
             .on('change.fep', "select[data-setting='exit_link_point']", function () {
                 window.fepConfig.exit_link_point = this.value;
-                safeCall('LoadFepSettings');
-            });
-        $(document)
-            .off('change.fep', "input[data-setting='exit_link_new_tab']")
-            .on('change.fep', "input[data-setting='exit_link_new_tab']", function () {
-                window.fepConfig.exit_link_new_tab = $(this).is(':checked') ? 'yes' : 'no';
-                safeCall('LoadFepSettings');
-            });
-        $(document)
-            .off('change.fep', "input[data-setting='exit_save']")
-            .on('change.fep', "input[data-setting='exit_save']", function () {
-                window.fepConfig.exit_save = $(this).is(':checked') ? 'yes' : 'no';
-                safeCall('LoadFepSettings');
-            });
-        $(document)
-            .off('change.fep', "input[data-setting='hide_elements_responsive']")
-            .on('change.fep', "input[data-setting='hide_elements_responsive']", function () {
-                window.fepConfig.hide_elements_responsive = $(this).is(':checked') ? 'yes' : 'no';
-                safeCall('LoadFepSettings');
-            });
-        $(document)
-            .off('change.fep', "input[data-setting='disable_obscured_elements_responsive']")
-            .on('change.fep', "input[data-setting='disable_obscured_elements_responsive']", function () {
-                window.fepConfig.disable_obscured_elements_responsive = $(this).is(':checked') ? 'yes' : 'no';
-                safeCall('LoadFepSettings');
-            });
-        $(document)
-            .off('change.fep', "input[data-setting='maintain_obscured_elements_responsive']")
-            .on('change.fep', "input[data-setting='maintain_obscured_elements_responsive']", function () {
-                window.fepConfig.maintain_obscured_elements_responsive = $(this).is(':checked') ? 'yes' : 'no';
-                safeCall('LoadFepSettings');
-            });
-        $(document)
-            .off('change.fep', "input[data-setting='alternative_responsive_indicator']")
-            .on('change.fep', "input[data-setting='alternative_responsive_indicator']", function () {
-                window.fepConfig.alternative_responsive_indicator = $(this).is(':checked') ? 'yes' : 'no';
+                window.fepConfig = applyConfigFilter(window.fepConfig);
                 safeCall('LoadFepSettings');
             });
     });

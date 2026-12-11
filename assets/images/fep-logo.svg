@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 140" role="img" aria-label="FEP — Flexible Editor Panel">
+  <defs>
+    <linearGradient id="fepBrand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ec008c"/>
+      <stop offset="48%" stop-color="#8b2bb8"/>
+      <stop offset="100%" stop-color="#303891"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Mark -->
+  <circle cx="70" cy="70" r="58" fill="url(#fepBrand)"/>
+  <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M46 46 L34 34"/>
+    <path d="M34 42 L34 34 L42 34"/>
+    <path d="M94 46 L106 34"/>
+    <path d="M98 34 L106 34 L106 42"/>
+    <path d="M46 94 L34 106"/>
+    <path d="M34 98 L34 106 L42 106"/>
+    <path d="M94 94 L106 106"/>
+    <path d="M98 106 L106 106 L106 98"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="150" y="78" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="-2" fill="url(#fepBrand)">FEP</text>
+  <text x="152" y="112" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3.2" fill="url(#fepBrand)">FLEXIBLE EDITOR PANEL</text>
+</svg>
