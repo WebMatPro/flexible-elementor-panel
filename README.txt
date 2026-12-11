@@ -68,7 +68,7 @@ Move the panel to the top-left corner and click the panel title bar, or use the 
 * Settings migration is done per user and no longer overwrites Elementor preferences
 * Legacy settings stay available so every user can migrate
 * Fixes duplicated Elementor top bar with recent Elementor versions
-* Display name is "Flexible Editor Panel"; WordPress.org slug/text-domain stay `flexible-elementor-panel`
+* Editor skins: Dark Pink / Dark Orange renamed to Pink / Orange (accents only — Light/Dark stays in Elementor), plus new Flexible Panel Editor gradient skin
 
 = 2.6.1 =
 * Fix: Corrected FEP header icon injection placement across Elementor header variants
