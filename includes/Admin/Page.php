@@ -87,13 +87,17 @@ final class Page
 				'resetPanelDone'     => __('Panel position and size were reset in this browser.', 'flexible-elementor-panel'),
 				'resetPrefsDone'     => __('FEP options were removed from your user preferences.', 'flexible-elementor-panel'),
 				'checkEmpty'         => __('(empty)', 'flexible-elementor-panel'),
+				'checkLoading'       => __('Checking…', 'flexible-elementor-panel'),
+				'envTitle'           => __('Environment', 'flexible-elementor-panel'),
+				'browserTitle'       => __('Browser', 'flexible-elementor-panel'),
 				'prefsTitle'         => __('User preferences (FEP)', 'flexible-elementor-panel'),
 				'storageTitle'       => __('Browser local storage', 'flexible-elementor-panel'),
 				'errorTitle'         => __('Something went wrong', 'flexible-elementor-panel'),
 				'errorGeneric'       => __('Please try again.', 'flexible-elementor-panel'),
 				'copied'             => __('Copied to clipboard.', 'flexible-elementor-panel'),
 				'copyFailed'         => __('Could not copy. Please select the text manually.', 'flexible-elementor-panel'),
-				'downloadName'       => __('fep-debug-options.txt', 'flexible-elementor-panel'),
+				'downloadName'       => __('fep-debug-report.txt', 'flexible-elementor-panel'),
+				'readmeTitle'        => __('Plugin information', 'flexible-elementor-panel'),
 			],
 		]);
 	}
@@ -133,6 +137,10 @@ final class Page
 		$tabs = $this->get_tabs();
 		?>
 		<div class="wrap fep-admin" id="fep-admin">
+			<?php /* Forces WP admin notices above the custom hero instead of after the first h1. */ ?>
+			<h1 class="screen-reader-text"><?php esc_html_e('Flexible Editor Panel', 'flexible-elementor-panel'); ?></h1>
+			<hr class="wp-header-end" />
+
 			<header class="fep-admin__hero">
 				<div class="fep-admin__brand">
 					<span class="fep-admin__logo" aria-hidden="true">
@@ -140,14 +148,23 @@ final class Page
 					</span>
 					<div class="fep-admin__hero-text">
 						<p class="fep-admin__eyebrow"><?php esc_html_e('Elementor add-on', 'flexible-elementor-panel'); ?></p>
-						<h1 class="fep-admin__title"><?php esc_html_e('Flexible Editor Panel', 'flexible-elementor-panel'); ?></h1>
+						<p class="fep-admin__title"><?php esc_html_e('Flexible Editor Panel', 'flexible-elementor-panel'); ?></p>
 						<p class="fep-admin__subtitle">
 							<?php esc_html_e('Make the Elementor editor panel flexible, draggable, resizable and foldable — with productivity extras.', 'flexible-elementor-panel'); ?>
 						</p>
 					</div>
 				</div>
 				<div class="fep-admin__hero-meta">
-					<span class="fep-admin__badge"><?php echo esc_html(sprintf('v%s', FEP_VERSION)); ?></span>
+					<button
+						type="button"
+						class="fep-admin__badge"
+						data-fep-readme-open
+						aria-haspopup="dialog"
+						aria-controls="fep-readme-modal"
+						title="<?php esc_attr_e('View plugin information', 'flexible-elementor-panel'); ?>"
+					>
+						<?php echo esc_html(sprintf('v%s', FEP_VERSION)); ?>
+					</button>
 				</div>
 			</header>
 
@@ -197,6 +214,7 @@ final class Page
 			</div>
 
 			<?php $this->render_modal(); ?>
+			<?php $this->render_readme_modal(); ?>
 		</div>
 		<?php
 	}
@@ -226,6 +244,150 @@ final class Page
 			</div>
 		</div>
 		<?php
+	}
+
+	private function render_readme_modal(): void
+	{
+		?>
+		<div class="fep-modal fep-modal--readme" id="fep-readme-modal" hidden>
+			<div class="fep-modal__backdrop" data-fep-readme-close></div>
+			<div
+				class="fep-modal__dialog fep-modal__dialog--readme"
+				role="dialog"
+				aria-modal="true"
+				aria-labelledby="fep-readme-modal-title"
+			>
+				<header class="fep-readme__header">
+					<div>
+						<p class="fep-readme__eyebrow"><?php echo esc_html(sprintf('v%s', FEP_VERSION)); ?></p>
+						<h2 class="fep-modal__title" id="fep-readme-modal-title">
+							<?php esc_html_e('Plugin information', 'flexible-elementor-panel'); ?>
+						</h2>
+					</div>
+					<button
+						type="button"
+						class="fep-readme__close"
+						data-fep-readme-close
+						aria-label="<?php esc_attr_e('Close', 'flexible-elementor-panel'); ?>"
+					>
+						<span class="dashicons dashicons-no-alt" aria-hidden="true"></span>
+					</button>
+				</header>
+				<div class="fep-readme__body">
+					<?php echo wp_kses_post($this->get_readme_html()); ?>
+				</div>
+				<div class="fep-modal__actions">
+					<button type="button" class="fep-btn fep-btn--primary" data-fep-readme-close>
+						<?php esc_html_e('Close', 'flexible-elementor-panel'); ?>
+					</button>
+				</div>
+			</div>
+		</div>
+		<?php
+	}
+
+	private function get_readme_html(): string
+	{
+		$path = FEP_PATH . 'README.txt';
+
+		if (! is_readable($path)) {
+			return '<p>' . esc_html__('README file could not be loaded.', 'flexible-elementor-panel') . '</p>';
+		}
+
+		$raw = file_get_contents($path);
+
+		if ($raw === false || $raw === '') {
+			return '<p>' . esc_html__('README file could not be loaded.', 'flexible-elementor-panel') . '</p>';
+		}
+
+		return $this->parse_readme_to_html($raw);
+	}
+
+	private function parse_readme_to_html(string $raw): string
+	{
+		$lines = preg_split('/\r\n|\r|\n/', $raw) ?: [];
+		$html  = [];
+		$list  = null; // 'ul' | 'ol' | null
+
+		$close_list = static function () use (&$html, &$list): void {
+			if ($list !== null) {
+				$html[] = '</' . $list . '>';
+				$list   = null;
+			}
+		};
+
+		$open_list = static function (string $type) use (&$html, &$list, $close_list): void {
+			if ($list !== $type) {
+				$close_list();
+				$html[] = '<' . $type . '>';
+				$list   = $type;
+			}
+		};
+
+		foreach ($lines as $line) {
+			$trimmed = trim($line);
+
+			if ($trimmed === '') {
+				$close_list();
+				continue;
+			}
+
+			if (preg_match('/^===\s*(.+?)\s*===$/', $trimmed, $m)) {
+				$close_list();
+				$html[] = '<h1>' . esc_html($m[1]) . '</h1>';
+				continue;
+			}
+
+			if (preg_match('/^==\s*(.+?)\s*==$/', $trimmed, $m)) {
+				$close_list();
+				$html[] = '<h2>' . esc_html($m[1]) . '</h2>';
+				continue;
+			}
+
+			if (preg_match('/^=\s*(.+?)\s*=$/', $trimmed, $m)) {
+				$close_list();
+				$html[] = '<h3>' . esc_html($m[1]) . '</h3>';
+				continue;
+			}
+
+			// Skip WordPress.org header metadata keys.
+			if (preg_match('/^(Contributors|Donate link|Tags|Requires at least|Tested up to|Requires PHP|Stable tag|License|License URI)\s*:/i', $trimmed)) {
+				continue;
+			}
+
+			if (preg_match('/^\*\s+(.+)$/', $trimmed, $m)) {
+				$open_list('ul');
+				$html[] = '<li>' . $this->format_readme_inline($m[1]) . '</li>';
+				continue;
+			}
+
+			if (preg_match('/^\d+\.\s+(.+)$/', $trimmed, $m)) {
+				$open_list('ol');
+				$html[] = '<li>' . $this->format_readme_inline($m[1]) . '</li>';
+				continue;
+			}
+
+			$close_list();
+			$html[] = '<p>' . $this->format_readme_inline($trimmed) . '</p>';
+		}
+
+		$close_list();
+
+		return implode("\n", $html);
+	}
+
+	private function format_readme_inline(string $text): string
+	{
+		$escaped = esc_html($text);
+
+		// `code`
+		$escaped = (string) preg_replace('/`([^`]+)`/', '<code>$1</code>', $escaped);
+
+		// **bold** or *italic* (simple cases)
+		$escaped = (string) preg_replace('/\*\*([^*]+)\*\*/', '<strong>$1</strong>', $escaped);
+		$escaped = (string) preg_replace('/(?<!\*)\*([^*]+)\*(?!\*)/', '<em>$1</em>', $escaped);
+
+		return $escaped;
 	}
 
 	private function render_pro_card(): void
@@ -354,13 +516,14 @@ final class Page
 					<span class="dashicons dashicons-search" aria-hidden="true"></span>
 					<div>
 						<h2><?php esc_html_e('Inspect current options', 'flexible-elementor-panel'); ?></h2>
-						<p><?php esc_html_e('Compare FEP keys saved in your WordPress user meta with values stored in this browser.', 'flexible-elementor-panel'); ?></p>
+						<p><?php esc_html_e('Collect environment details plus FEP keys from user meta and this browser. Share the exported file when reporting a serious issue.', 'flexible-elementor-panel'); ?></p>
 					</div>
 				</div>
 				<div class="fep-debug__actions">
 					<button type="button" class="fep-btn fep-btn--primary fep-check-options">
 						<span class="dashicons dashicons-search" aria-hidden="true"></span>
-						<?php esc_html_e('Check options', 'flexible-elementor-panel'); ?>
+						<span class="fep-btn__spinner" aria-hidden="true"></span>
+						<span class="fep-btn__label"><?php esc_html_e('Check options', 'flexible-elementor-panel'); ?></span>
 					</button>
 				</div>
 				<div class="fep-check-options-result" hidden>

@@ -76,14 +76,19 @@ final class Controls
 							'default'      => 'yes',
 						],
 						'editor_skin' => [
-							'label'   => __('Editor Skin', 'flexible-elementor-panel'),
-							'type'    => Controls_Manager::SELECT,
-							'options' => [
-								'default'     => __('Default', 'flexible-elementor-panel'),
-								'dark_pink'   => __('Dark Pink', 'flexible-elementor-panel'),
-								'dark_orange' => __('Dark Orange', 'flexible-elementor-panel'),
+							'label'       => __('Editor Skin', 'flexible-elementor-panel'),
+							'description' => __(
+								'Accent colors for FEP UI. Light / Dark still comes from Elementor User Preferences.',
+								'flexible-elementor-panel'
+							),
+							'type'        => Controls_Manager::SELECT,
+							'options'     => [
+								'default'   => __('Default', 'flexible-elementor-panel'),
+								'pink'      => __('Pink', 'flexible-elementor-panel'),
+								'orange'    => __('Orange', 'flexible-elementor-panel'),
+								'flexible'  => __('Flexible Panel Editor', 'flexible-elementor-panel'),
 							],
-							'default' => 'default',
+							'default'     => 'default',
 						],
 						'display_vertical_collaspe_icon' => [
 							'label'        => __('Show Vertical Collapse Icon', 'flexible-elementor-panel'),

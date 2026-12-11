@@ -88,6 +88,20 @@ final class Defaults
 			$settings['display_vertical_collaspe_icon'] = $settings['display_vertical_collapse_icon'];
 		}
 
+		// Accents only: map legacy night skins to accent keys (Elementor owns Light/Dark).
+		if (isset($settings['editor_skin'])) {
+			$map = [
+				'dark_pink'   => 'pink',
+				'dark_orange' => 'orange',
+			];
+			$skin = (string) $settings['editor_skin'];
+			if (isset($map[$skin])) {
+				$settings['editor_skin'] = $map[$skin];
+			} elseif ($skin === '') {
+				$settings['editor_skin'] = 'default';
+			}
+		}
+
 		return $settings;
 	}
 }

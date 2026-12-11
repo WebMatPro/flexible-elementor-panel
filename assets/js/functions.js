@@ -1140,17 +1140,46 @@ function LoadFepSettings() {
     if (fepConfig.use_grid_ruler === 'no' || fepConfig.use_grid_ruler === '') {
         $('body').removeClass("fep-elementor-grid-ruler");
     }
-    if (fepConfig.editor_skin == 'dark_pink') {
-        $('body').removeClass("nightmode nightmode-orange");
-        $('body').addClass("nightmode nightmode-pink");
-    }
-    if (fepConfig.editor_skin == 'dark_orange') {
-        $('body').removeClass("nightmode nightmode-pink");
-        $('body').addClass("nightmode nightmode-orange");
-    }
-    if (fepConfig.editor_skin == 'default' || !fepConfig.editor_skin) {
-        $('body').removeClass("nightmode nightmode-pink nightmode-orange");
-    }
+    // Accent skins only — Elementor owns Light/Dark. Default stays "default" unless chosen.
+    (function applyFepEditorSkin() {
+        var allowed = {
+            default: true,
+            pink: true,
+            orange: true,
+            flexible: true
+        };
+        var skin = fepConfig.editor_skin || 'default';
+        if (skin === 'dark_pink') {
+            skin = 'pink';
+        } else if (skin === 'dark_orange') {
+            skin = 'orange';
+        }
+        if (!allowed[skin]) {
+            skin = 'default';
+        }
+
+        var $skinSelect = $("select[data-setting='editor_skin']");
+        if ($skinSelect.length) {
+            var current = $skinSelect.val();
+            if (current === 'dark_pink' || current === 'dark_orange' || !allowed[current]) {
+                $skinSelect.val(skin === 'default' ? 'default' : skin);
+            }
+        }
+
+        $('body').removeClass(
+            'nightmode nightmode-pink nightmode-orange ' +
+            'fep-skin-pink fep-skin-orange fep-skin-flexible'
+        );
+        if (skin === 'pink') {
+            $('body').addClass('fep-skin-pink');
+        } else if (skin === 'orange') {
+            $('body').addClass('fep-skin-orange');
+        } else if (skin === 'flexible') {
+            $('body').addClass('fep-skin-flexible');
+        }
+        // Never coerce unset users onto "flexible" — only persist mapped legacy/default.
+        fepConfig.editor_skin = skin;
+    })();
     if (fepConfig.exit_link_new_tab == 'yes' || !fepConfig.exit_link_new_tab) {
         $("#fep-exit-link").attr("target", "_blank").attr("data-target", "_blank");
     }

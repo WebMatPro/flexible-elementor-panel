@@ -206,25 +206,118 @@
 		});
 
 		$(document).on('keydown.fepModal', function (event) {
-			if (event.key === 'Escape' && !$modal.prop('hidden')) {
+			if (event.key !== 'Escape') {
+				return;
+			}
+			if (!$('#fep-readme-modal').prop('hidden')) {
+				closeReadmeModal();
+				return;
+			}
+			if (!$modal.prop('hidden')) {
 				closeModal();
 			}
 		});
 	}
 
+	function getReadmeModal() {
+		return $('#fep-readme-modal');
+	}
+
+	function openReadmeModal() {
+		var $modal = getReadmeModal();
+		if (!$modal.length) {
+			return;
+		}
+		$modal.prop('hidden', false);
+		$('body').addClass('fep-modal-open');
+		window.setTimeout(function () {
+			$modal.find('.fep-readme__close').trigger('focus');
+		}, 10);
+	}
+
+	function closeReadmeModal() {
+		var $modal = getReadmeModal();
+		$modal.prop('hidden', true);
+		if ($('#fep-modal').prop('hidden')) {
+			$('body').removeClass('fep-modal-open');
+		}
+	}
+
+	function bindReadmeModal() {
+		var $modal = getReadmeModal();
+		if (!$modal.length) {
+			return;
+		}
+
+		$(document).on('click', '[data-fep-readme-open]', function (event) {
+			event.preventDefault();
+			openReadmeModal();
+		});
+
+		$modal.on('click', '[data-fep-readme-close]', function (event) {
+			event.preventDefault();
+			closeReadmeModal();
+		});
+
+		$modal.on('click', '.fep-modal__dialog', function (event) {
+			event.stopPropagation();
+		});
+	}
+
+	function formatDebugValue(value, empty) {
+		if (value === '' || value === null || typeof value === 'undefined') {
+			return empty;
+		}
+		return value;
+	}
+
+	function appendDebugSection(lines, title, data, empty) {
+		lines.push('=== ' + title + ' ===');
+		if (!data || typeof data !== 'object') {
+			lines.push('(unavailable)');
+			lines.push('');
+			return;
+		}
+		$.each(data, function (key, value) {
+			lines.push(key + ': ' + formatDebugValue(value, empty));
+		});
+		lines.push('');
+	}
+
+	function readBrowserInfo() {
+		return {
+			user_agent: navigator.userAgent || '',
+			language: navigator.language || '',
+			screen_width: String(window.screen && screen.width ? screen.width : ''),
+			screen_height: String(window.screen && screen.height ? screen.height : ''),
+			device_pixel_ratio: String(window.devicePixelRatio || ''),
+		};
+	}
+
 	function buildDebugText(response) {
 		var empty = i18n('checkEmpty', '(empty)');
 		var lines = [];
-		lines.push('=== ' + i18n('prefsTitle', 'User preferences (FEP)') + ' ===');
-		$.each(response.data.user_preferences, function (key, value) {
-			lines.push(key + ': ' + (value === '' || value === null || typeof value === 'undefined' ? empty : value));
-		});
-		lines.push('');
-		lines.push('=== ' + i18n('storageTitle', 'Browser local storage') + ' ===');
-		$.each(response.data.local_storage, function (key, value) {
-			lines.push(key + ': ' + (value || empty));
-		});
+		var data = (response && response.data) || {};
+
+		appendDebugSection(lines, i18n('envTitle', 'Environment'), data.environment, empty);
+		appendDebugSection(lines, i18n('browserTitle', 'Browser'), data.browser, empty);
+		appendDebugSection(lines, i18n('prefsTitle', 'User preferences (FEP)'), data.user_preferences, empty);
+		appendDebugSection(lines, i18n('storageTitle', 'Browser local storage'), data.local_storage, empty);
+
+		if (lines.length && lines[lines.length - 1] === '') {
+			lines.pop();
+		}
+
 		return lines.join('\n');
+	}
+
+	function setCheckButtonLoading($btn, loading) {
+		var $label = $btn.find('.fep-btn__label');
+		if (!$btn.data('fepLabel')) {
+			$btn.data('fepLabel', $label.text());
+		}
+		$btn.toggleClass('is-loading', loading).prop('disabled', loading);
+		$label.text(loading ? i18n('checkLoading', 'Checking…') : $btn.data('fepLabel'));
 	}
 
 	function copyText(text) {
@@ -271,6 +364,7 @@
 
 		bindTabs();
 		bindModal();
+		bindReadmeModal();
 
 		$('.fep-reset-panel').on('click', function () {
 			showConfirm(
@@ -312,9 +406,16 @@
 			var $btn = $(this);
 			var $result = $('.fep-check-options-result');
 			var $out = $('.fep-check-options-notice');
-			$btn.prop('disabled', true);
+			setCheckButtonLoading($btn, true);
 
-			$.post(fepAdmin.ajaxUrl, $.extend({ action: 'fep_get_options', nonce: fepAdmin.nonce }, readStorage()))
+			$.post(
+				fepAdmin.ajaxUrl,
+				$.extend(
+					{ action: 'fep_get_options', nonce: fepAdmin.nonce },
+					readStorage(),
+					readBrowserInfo()
+				)
+			)
 				.done(function (response) {
 					if (!response || !response.success) {
 						showError();
@@ -329,7 +430,7 @@
 					showError();
 				})
 				.always(function () {
-					$btn.prop('disabled', false);
+					setCheckButtonLoading($btn, false);
 				});
 		});
 

@@ -12,8 +12,10 @@
     --fep-brand-gradient-soft: linear-gradient(135deg, rgba(236, 0, 140, 0.18) 0%, rgba(139, 43, 184, 0.14) 48%, rgba(48, 56, 145, 0.18) 100%);
     --fep-skin-pink: #ec008c;
     --fep-skin-orange: #ff7800;
-    --fep-skin-panel-bg: #383838;
-    --fep-skin-panel-border: #535353;
+    --fep-skin-accent: var(--fep-brand-pink);
+    --fep-skin-accent-hover: #ff2ea6;
+    --fep-skin-accent-soft: rgba(236, 0, 140, 0.16);
+    --fep-skin-accent-gradient: linear-gradient(135deg, #ec008c 0%, #ff4db8 100%);
 }
 
 
@@ -107,16 +109,46 @@ body:not(.e-routes-has-history) #elementor-panel-header-kit-back {
 
 .elementor-panel .ui-resizable-all {
     position: relative;
-    height: 20px;
-    width: 20px;
+    height: 32px;
+    width: 32px;
     right: 0;
     left: 100%;
     cursor: nwse-resize;
     background-color: transparent;
-    border-right: 2px solid deeppink;
-    border-bottom: 2px solid deeppink;
-    margin-left: -20px;
-    margin-top: -20px;
+    border: 0;
+    margin-left: -32px;
+    margin-top: -32px;
+    z-index: 2;
+}
+
+/* L-shaped corner: two arms with brand gradient (larger + thicker, stays subtle) */
+.elementor-panel .ui-resizable-all::before,
+.elementor-panel .ui-resizable-all::after {
+    content: '';
+    position: absolute;
+    right: 1px;
+    bottom: 1px;
+    pointer-events: none;
+    background: var(--fep-skin-accent-gradient, var(--fep-brand-gradient));
+    border-radius: 1px;
+    opacity: 0.95;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.elementor-panel .ui-resizable-all::before {
+    width: 22px;
+    height: 4px;
+}
+
+.elementor-panel .ui-resizable-all::after {
+    width: 4px;
+    height: 22px;
+}
+
+.elementor-panel .ui-resizable-all:hover::before,
+.elementor-panel .ui-resizable-all:hover::after {
+    opacity: 1;
+    transform: scale(1.03);
 }
 
 #elementor-panel-saver-button-save-options {
@@ -452,34 +484,68 @@ header.MuiAppBar-root button#fep-reset-panel.is-confirming {
     outline: 1px solid rgba(255, 255, 255, 0.35);
 }
 
-/* User Preferences — FEP sections */
-#elementor-panel .elementor-control-fep_settings_panel > .elementor-panel-heading,
-#elementor-panel .elementor-control-fep_settings_exit > .elementor-panel-heading,
-#elementor-panel .elementor-control-fep_settings_responsive > .elementor-panel-heading {
-    background: var(--fep-brand-gradient) !important;
-    color: #fff !important;
-    border-radius: 4px;
+/* User Preferences — FEP sections: gradient title (heading is inside .elementor-control-content) */
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_panel .elementor-panel-heading-title,
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_exit .elementor-panel-heading-title,
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_responsive .elementor-panel-heading-title,
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_panel .elementor-section-title,
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_exit .elementor-section-title,
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_responsive .elementor-section-title {
+    display: inline-block;
+    /* Brighter horizontal brand gradient for readability on light & dark UI */
+    background-image: linear-gradient(90deg, #ff2ea6 0%, #c44dff 48%, #5b6bff 100%);
+    background-color: transparent;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
 }
 
-#elementor-panel .elementor-control-fep_settings_panel > .elementor-panel-heading .elementor-panel-heading-title,
-#elementor-panel .elementor-control-fep_settings_exit > .elementor-panel-heading .elementor-panel-heading-title,
-#elementor-panel .elementor-control-fep_settings_responsive > .elementor-panel-heading .elementor-panel-heading-title,
-#elementor-panel .elementor-control-fep_settings_panel > .elementor-panel-heading .elementor-panel-heading-toggle,
-#elementor-panel .elementor-control-fep_settings_exit > .elementor-panel-heading .elementor-panel-heading-toggle,
-#elementor-panel .elementor-control-fep_settings_responsive > .elementor-panel-heading .elementor-panel-heading-toggle {
-    color: #fff !important;
+.fep-skin-pink #elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_panel .elementor-panel-heading-title,
+.fep-skin-pink #elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_exit .elementor-panel-heading-title,
+.fep-skin-pink #elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_responsive .elementor-panel-heading-title,
+.fep-skin-pink #elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_panel .elementor-section-title,
+.fep-skin-pink #elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_exit .elementor-section-title,
+.fep-skin-pink #elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_responsive .elementor-section-title {
+    background-image: linear-gradient(90deg, #ff2ea6 0%, #ec008c 55%, #c4006f 100%);
 }
 
-#elementor-panel .elementor-control-fep_settings_panel.elementor-open,
-#elementor-panel .elementor-control-fep_settings_panel.e-open,
-#elementor-panel .elementor-control-fep_settings_exit.elementor-open,
-#elementor-panel .elementor-control-fep_settings_exit.e-open,
-#elementor-panel .elementor-control-fep_settings_responsive.elementor-open,
-#elementor-panel .elementor-control-fep_settings_responsive.e-open {
-    box-shadow: inset 3px 0 0 var(--fep-brand-pink);
+.fep-skin-orange #elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_panel .elementor-panel-heading-title,
+.fep-skin-orange #elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_exit .elementor-panel-heading-title,
+.fep-skin-orange #elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_responsive .elementor-panel-heading-title,
+.fep-skin-orange #elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_panel .elementor-section-title,
+.fep-skin-orange #elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_exit .elementor-section-title,
+.fep-skin-orange #elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_responsive .elementor-section-title {
+    background-image: linear-gradient(90deg, #ff9a3c 0%, #ff7800 50%, #e65c00 100%);
 }
 
-#elementor-panel .elementor-control-fep_settings_panel.fep-section-focus > .elementor-panel-heading {
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_panel .elementor-panel-heading,
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_exit .elementor-panel-heading,
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_responsive .elementor-panel-heading {
+    background: transparent !important;
+}
+
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_panel.e-open,
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_panel.elementor-open,
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_exit.e-open,
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_exit.elementor-open,
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_responsive.e-open,
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_responsive.elementor-open {
+    box-shadow: none;
+}
+
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_panel.elementor-open .elementor-panel-heading-toggle,
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_panel.e-open .elementor-panel-heading-toggle,
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_exit.elementor-open .elementor-panel-heading-toggle,
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_exit.e-open .elementor-panel-heading-toggle,
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_responsive.elementor-open .elementor-panel-heading-toggle,
+#elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-control-fep_settings_responsive.e-open .elementor-panel-heading-toggle {
+    color: var(--fep-brand-pink);
+}
+
+#elementor-panel .elementor-control-fep_settings_panel.fep-section-focus .elementor-panel-heading {
     animation: fep-section-focus-pulse 1.1s ease;
 }
 
@@ -490,8 +556,8 @@ header.MuiAppBar-root button#fep-reset-panel.is-confirming {
         box-shadow: none;
     }
     35% {
-        filter: brightness(1.12);
-        box-shadow: 0 0 0 2px rgba(236, 0, 140, 0.45);
+        filter: brightness(1.08);
+        box-shadow: 0 0 0 2px rgba(236, 0, 140, 0.35);
     }
 }
 
@@ -575,357 +641,163 @@ fep-t {
 
 
 /*-----------------------------------------------------------------------------------
-1 - Panel
-2 - Header
-3 - Switcher / Input / textarea / label
-4 - Elements
-5 - Search
-6 - Options menu panel
-7 - Options
-8 - History / Revision
-9 - Navigator
-10 - Finder
-11 - Popup options
+FEP accent skins (Pink / Orange / Flexible Panel Editor)
+Elementor owns Light/Dark — these classes only tint accents.
 -----------------------------------------------------------------------------------*/
-/* brand pink : #ec008c (main) for .nightmode-pink */
-/* color orange : #ff7800 (main) for .nightmode-orange */
-/* dark color : #313131 */
-/* soft dark color : #383838 */
-/* grey color : #535353 */
-/* text color : #e4e4e4 */
-/* other text color : #a4afb7 */
-/*--------------------------------------------------------------------------------------
-1 - Panel
---------------------------------------------------------------------------------------*/
-.nightmode .elementor-panel#elementor-panel,
-.nightmode .elementor-panel .elementor-control {
-    background: #535353;
-    color: #e4e4e4;
-}
-
-.nightmode.nightmode-orange .elementor-panel .ui-resizable-all {
-    border-color: #ff7800;
-}
-
-.nightmode .elementor-panel a {
-    color: #a4afb7;
-}
-
-.nightmode .elementor-panel .fep-exit-wrapper a,
-.nightmode .elementor-panel .fep-exit-wrapper a:hover {
-    color: inherit;
-}
-
-.nightmode .elementor-panel-heading {
-    border-bottom: 1px solid #e6e9ec33;
-}
-
-.nightmode .elementor-control.elementor-control-separator-before:before {
-    background-color: #d5dadf33;
-}
-
-.nightmode .elementor-panel-heading-title {
-    font-weight: 400;
-}
-
-.nightmode .elementor-control.elementor-control-type-heading .elementor-control-title {
-    font-weight: 500;
-}
-
-.nightmode .elementor-panel .elementor-panel-alert {
-    background-color: #383838;
-    color: white;
-}
-
-.nightmode #elementor-panel-elements-search-area {
-    background-color: #535353;
-}
-
-/*--------------------------------------------------------------------------------------
-2 - Header
---------------------------------------------------------------------------------------*/
-.nightmode #elementor-panel-header {
-    background-color: #484848;
-}
-
-.nightmode .elementor-panel .elementor-panel-navigation {
-    background-color: #383838;
-}
-
-.nightmode.nightmode-pink .elementor-panel .elementor-panel-navigation .elementor-panel-navigation-tab.elementor-active {
-    background: #212121;
-    border-bottom: 3px solid var(--fep-brand-pink);
-}
-
-.nightmode.nightmode-orange .elementor-panel .elementor-panel-navigation .elementor-panel-navigation-tab.elementor-active {
-    background: #212121;
-    border-bottom: 3px solid #ff7800;
-}
-
-.nightmode .elementor-panel .elementor-panel-navigation .elementor-panel-navigation-tab a {
-    color: #e4e4e4;
-}
-
-/*--------------------------------------------------------------------------------------
-3 - Switcher / Input / textarea / label
---------------------------------------------------------------------------------------*/
-.nightmode .elementor-control-type-switcher .elementor-switch {
-    background-color: transparent;
-}
-
-.nightmode .elementor-control-type-switcher .elementor-switch-label {
-    background: #383838;
-}
-
-.nightmode.nightmode-pink .elementor-control-type-switcher .elementor-switch-input:checked~.elementor-switch-label {
-    background: var(--fep-brand-pink);
-}
-
-.nightmode.nightmode-orange .elementor-control-type-switcher .elementor-switch-input:checked~.elementor-switch-label {
-    background: #ff7800;
-}
-
-.nightmode .elementor-control.elementor-control-type-select .elementor-control-input-wrapper select,
-.nightmode .select2-container--default .select2-selection--single,
-.nightmode .select2-dropdown,
-.nightmode .select2-container--default .select2-selection--single .select2-selection__rendered {
-    color: #e4e4e4;
-    background-color: #383838;
-}
-
-.nightmode .select2-container--default .select2-selection--single .select2-selection__rendered {
-    line-height: 25px;
-}
-
-.nightmode .elementor-input-style,
-.nightmode input,
-.nightmode select,
-.nightmode textarea,
-.media-frame .search,
-.media-frame input[readonly] {
-    color: #ffffff;
-    background-color: #383838;
-}
-
-.nightmode .elementor-panel .elementor-choices input:checked+.elementor-choices-label {
-    background: #212121;
-}
 
-.nightmode .elementor-panel .elementor-choices input:not(:checked)+.elementor-choices-label {
-    background-color: #383838;
-    color: #e4e4e4;
+body.fep-skin-pink {
+	--fep-skin-accent: #ec008c;
+	--fep-skin-accent-hover: #ff2ea6;
+	--fep-skin-accent-soft: rgba(236, 0, 140, 0.16);
+	--fep-skin-accent-gradient: linear-gradient(135deg, #ff2ea6 0%, #ec008c 48%, #c4006f 100%);
 }
 
-.nightmode .elementor-panel #elementor-mode-switcher {
-    background-color: #383838;
+body.fep-skin-orange {
+	--fep-skin-accent: #ff7800;
+	--fep-skin-accent-hover: #ff9a3c;
+	--fep-skin-accent-soft: rgba(255, 120, 0, 0.16);
+	--fep-skin-accent-gradient: linear-gradient(135deg, #ffb366 0%, #ff7800 48%, #e65c00 100%);
 }
 
-.nightmode.nightmode-pink .elementor-panel #elementor-mode-switcher:hover {
-    background-color: var(--fep-brand-pink);
+body.fep-skin-flexible {
+	--fep-skin-accent: #ec008c;
+	--fep-skin-accent-hover: #8b2bb8;
+	--fep-skin-accent-soft: rgba(139, 43, 184, 0.16);
+	--fep-skin-accent-gradient: var(--fep-brand-gradient);
 }
 
-.nightmode.nightmode-orange .elementor-panel #elementor-mode-switcher:hover {
-    background-color: #ff7800;
+/* Shared accent targets */
+body.fep-skin-pink .elementor-control-type-switcher .elementor-switch-input:checked ~ .elementor-switch-label,
+body.fep-skin-orange .elementor-control-type-switcher .elementor-switch-input:checked ~ .elementor-switch-label,
+body.fep-skin-flexible .elementor-control-type-switcher .elementor-switch-input:checked ~ .elementor-switch-label {
+	background: var(--fep-skin-accent-gradient);
+	border-color: transparent;
 }
 
-.nightmode .elementor-control-responsive-switchers .elementor-responsive-switcher,
-.nightmode.elementor-device-desktop #elementor-panel .elementor-controls-stack:not(.elementor-responsive-switchers-open) .elementor-responsive-switcher {
-    background: #383838;
+body.fep-skin-pink .elementor-panel .elementor-panel-navigation .elementor-panel-navigation-tab.elementor-active,
+body.fep-skin-orange .elementor-panel .elementor-panel-navigation .elementor-panel-navigation-tab.elementor-active {
+	box-shadow: inset 0 -3px 0 var(--fep-skin-accent);
 }
 
-.nightmode .elementor-control-responsive-switchers__holder,
-.nightmode .elementor-control-dynamic-switcher {
-    background-color: transparent;
+body.fep-skin-flexible .elementor-panel .elementor-panel-navigation .elementor-panel-navigation-tab.elementor-active {
+	position: relative;
+	box-shadow: none;
 }
 
-.nightmode.nightmode-pink .elementor-control-responsive-switchers .elementor-responsive-switcher:hover {
-    background: var(--fep-brand-pink);
+body.fep-skin-flexible .elementor-panel .elementor-panel-navigation .elementor-panel-navigation-tab.elementor-active::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 3px;
+	background: var(--fep-brand-gradient);
+	pointer-events: none;
 }
 
-.nightmode.nightmode-orange .elementor-control-responsive-switchers .elementor-responsive-switcher:hover {
-    background: #ff7800;
+body.fep-skin-pink .elementor-panel #elementor-mode-switcher:hover,
+body.fep-skin-orange .elementor-panel #elementor-mode-switcher:hover,
+body.fep-skin-flexible .elementor-panel #elementor-mode-switcher:hover {
+	background: var(--fep-skin-accent-gradient);
+	color: #fff;
 }
 
-
-.nightmode .wp-picker-container.wp-picker-active,
-.nightmode .wp-picker-container .iris-picker {
-    background-color: #383838;
-    border-color: #383838;
-}
-
-.nightmode .select2-selection__rendered li {
-    list-style: none;
-    color: #535353;
-}
-
-.nightmode .select2-container--default .select2-results__option[aria-selected=true] {
-    background-color: #212121;
-}
-
-.nightmode .ace-tm .ace_constant {
-    color: rgb(241, 148, 148);
-}
-
-.nightmode.nightmode-pink .elementor-control-type-popover_toggle .elementor-control-popover-toggle-toggle:checked+.elementor-control-popover-toggle-toggle-label {
-    color: var(--fep-brand-pink);
-}
-
-.nightmode.nightmode-orange .elementor-control-type-popover_toggle .elementor-control-popover-toggle-toggle:checked+.elementor-control-popover-toggle-toggle-label {
-    color: #ff7800;
-}
-
-.nightmode .elementor-control.elementor-control-type-divider .elementor-control-content {
-    background-color: unset;
-}
-
-
-/*--------------------------------------------------------------------------------------
-4 - Elements
---------------------------------------------------------------------------------------*/
-.nightmode .elementor-panel .elementor-element {
-    background-color: #383838;
-}
-
-.nightmode .elementor-panel .elementor-element:hover {
-    box-shadow: 0 2px 6px rgba(255, 255, 255, .2);
-}
-
-.nightmode .elementor-panel .elementor-element .icon,
-.nightmode .elementor-panel .elementor-element .title {
-    color: #a4afb7;
-}
-
-.nightmode .elementor-panel .elementor-element:hover .icon,
-.nightmode .elementor-panel .elementor-element:hover .title {
-    color: #e4e4e4;
+body.fep-skin-pink .elementor-control-responsive-switchers .elementor-responsive-switcher:hover,
+body.fep-skin-orange .elementor-control-responsive-switchers .elementor-responsive-switcher:hover,
+body.fep-skin-flexible .elementor-control-responsive-switchers .elementor-responsive-switcher:hover {
+	background: var(--fep-skin-accent);
+	color: #fff;
 }
 
-/*--------------------------------------------------------------------------------------
-5 - Search
---------------------------------------------------------------------------------------*/
-.nightmode .elementor-panel #elementor-panel-elements-search-input {
-    border: 1px solid #777;
-    background-color: transparent;
+body.fep-skin-pink .elementor-control-type-popover_toggle .elementor-control-popover-toggle-toggle:checked + .elementor-control-popover-toggle-toggle-label,
+body.fep-skin-orange .elementor-control-type-popover_toggle .elementor-control-popover-toggle-toggle:checked + .elementor-control-popover-toggle-toggle-label,
+body.fep-skin-flexible .elementor-control-type-popover_toggle .elementor-control-popover-toggle-toggle:checked + .elementor-control-popover-toggle-toggle-label {
+	color: var(--fep-skin-accent);
 }
 
-/*--------------------------------------------------------------------------------------
-6 - Options menu panel
---------------------------------------------------------------------------------------*/
-.nightmode .elementor-panel .elementor-panel-menu-item {
-    background-color: #383838;
+body.fep-skin-pink .elementor-panel .elementor-panel-menu-item:hover,
+body.fep-skin-orange .elementor-panel .elementor-panel-menu-item:hover,
+body.fep-skin-flexible .elementor-panel .elementor-panel-menu-item:hover {
+	background: var(--fep-skin-accent-gradient);
+	color: #fff;
 }
 
-.nightmode.nightmode-pink .elementor-panel .elementor-panel-menu-item:hover {
-    background-color: var(--fep-brand-pink);
-    color: #f4f4f4;
+body.fep-skin-pink .elementor-panel .elementor-control-type-tab.elementor-tab-active,
+body.fep-skin-orange .elementor-panel .elementor-control-type-tab.elementor-tab-active,
+body.fep-skin-flexible .elementor-panel .elementor-control-type-tab.elementor-tab-active {
+	box-shadow: inset 0 -2px 0 var(--fep-skin-accent);
 }
 
-.nightmode.nightmode-orange .elementor-panel .elementor-panel-menu-item:hover {
-    background-color: #ff7800;
-    color: #f4f4f4;
+body.fep-skin-pink .elementor-panel .elementor-choices input:checked + .elementor-choices-label,
+body.fep-skin-orange .elementor-panel .elementor-choices input:checked + .elementor-choices-label,
+body.fep-skin-flexible .elementor-panel .elementor-choices input:checked + .elementor-choices-label {
+	background: var(--fep-skin-accent);
+	color: #fff;
+	border-color: var(--fep-skin-accent);
 }
 
-/*--------------------------------------------------------------------------------------
-7 - Options
---------------------------------------------------------------------------------------*/
-.nightmode .elementor-panel .elementor-panel-heading-title,
-.nightmode .elementor-panel .elementor-panel-heading-toggle {
-    color: #e4e4e4;
+body.fep-skin-pink .elementor-panel .elementor-element:hover,
+body.fep-skin-orange .elementor-panel .elementor-element:hover,
+body.fep-skin-flexible .elementor-panel .elementor-element:hover {
+	box-shadow: 0 0 0 1px var(--fep-skin-accent-soft), 0 4px 14px var(--fep-skin-accent-soft);
 }
 
-.nightmode .elementor-panel .elementor-control-type-tab.elementor-tab-active {
-    background: #212121;
+body.fep-skin-pink .elementor-panel .elementor-element:hover .icon,
+body.fep-skin-pink .elementor-panel .elementor-element:hover .title,
+body.fep-skin-orange .elementor-panel .elementor-element:hover .icon,
+body.fep-skin-orange .elementor-panel .elementor-element:hover .title,
+body.fep-skin-flexible .elementor-panel .elementor-element:hover .icon,
+body.fep-skin-flexible .elementor-panel .elementor-element:hover .title {
+	color: var(--fep-skin-accent);
 }
 
-.nightmode .elementor-panel .elementor-control-type-dimensions li .elementor-link-dimensions {
-    background: #383838;
+body.fep-skin-pink #elementor-navigator .elementor-navigator__element:not(.elementor-navigator__element--hidden) > .elementor-navigator__item.elementor-editing,
+body.fep-skin-orange #elementor-navigator .elementor-navigator__element:not(.elementor-navigator__element--hidden) > .elementor-navigator__item.elementor-editing,
+body.fep-skin-flexible #elementor-navigator .elementor-navigator__element:not(.elementor-navigator__element--hidden) > .elementor-navigator__item.elementor-editing {
+	background: var(--fep-skin-accent-gradient);
+	color: #fff;
 }
 
-.nightmode .elementor-panel .elementor-controls-popover {
-    background: #383838;
+body.fep-skin-pink .elementor-revision-item__wrapper .elementor-revision-item__tools-current,
+body.fep-skin-orange .elementor-revision-item__wrapper .elementor-revision-item__tools-current,
+body.fep-skin-flexible .elementor-revision-item__wrapper .elementor-revision-item__tools-current {
+	color: var(--fep-skin-accent);
 }
 
-.nightmode .elementor-panel .elementor-control-type-structure .elementor-control-structure-title {
-    color: #e4e4e4;
+body.fep-skin-pink .elementor-panel .elementor-history-item-current,
+body.fep-skin-orange .elementor-panel .elementor-history-item-current,
+body.fep-skin-flexible .elementor-panel .elementor-history-item-current,
+body.fep-skin-pink .elementor-panel .elementor-revision-current-preview,
+body.fep-skin-orange .elementor-panel .elementor-revision-current-preview,
+body.fep-skin-flexible .elementor-panel .elementor-revision-current-preview {
+	box-shadow: inset 3px 0 0 var(--fep-skin-accent);
 }
 
-.nightmode .elementor-panel .elementor-control-type-structure .elementor-control-structure-title:before {
-    background-color: #535353;
+body.fep-skin-pink .noUi-connect,
+body.fep-skin-orange .noUi-connect,
+body.fep-skin-flexible .noUi-connect {
+	background: var(--fep-skin-accent-gradient);
 }
 
-.nightmode .elementor-panel .elementor-control-type-structure .elementor-control-structure-preset path {
-    fill: #313131;
+body.fep-skin-pink .noUi-handle,
+body.fep-skin-orange .noUi-handle,
+body.fep-skin-flexible .noUi-handle {
+	border-color: var(--fep-skin-accent);
+	box-shadow: 0 0 0 2px var(--fep-skin-accent-soft);
 }
 
-/*--------------------------------------------------------------------------------------
-8 - History / Revision
---------------------------------------------------------------------------------------*/
-.nightmode .elementor-panel .elementor-panel-scheme-buttons,
-.nightmode .elementor-panel .elementor-panel-box {
-    background: #383838;
+body.fep-skin-pink #elementor-panel #elementor-panel-editorPreferences-settings-controls .e-open .elementor-panel-heading-toggle,
+body.fep-skin-pink #elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-open .elementor-panel-heading-toggle,
+body.fep-skin-orange #elementor-panel #elementor-panel-editorPreferences-settings-controls .e-open .elementor-panel-heading-toggle,
+body.fep-skin-orange #elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-open .elementor-panel-heading-toggle,
+body.fep-skin-flexible #elementor-panel #elementor-panel-editorPreferences-settings-controls .e-open .elementor-panel-heading-toggle,
+body.fep-skin-flexible #elementor-panel #elementor-panel-editorPreferences-settings-controls .elementor-open .elementor-panel-heading-toggle {
+	color: var(--fep-skin-accent);
 }
 
-.nightmode.nightmode-orange .elementor-revision-item__wrapper .elementor-revision-item__tools-current {
-    color: #ff7800;
+body.fep-skin-pink #elementor-panel .elementor-control-fep_settings_panel.fep-section-focus .elementor-panel-heading,
+body.fep-skin-orange #elementor-panel .elementor-control-fep_settings_panel.fep-section-focus .elementor-panel-heading,
+body.fep-skin-flexible #elementor-panel .elementor-control-fep_settings_panel.fep-section-focus .elementor-panel-heading {
+	box-shadow: 0 0 0 2px var(--fep-skin-accent-soft);
 }
 
-.nightmode .elementor-panel .elementor-history-item-current,
-.nightmode .elementor-panel .elementor-revision-current-preview {
-    background: #212121;
-}
-
-/*--------------------------------------------------------------------------------------
-9 - Navigator
---------------------------------------------------------------------------------------*/
-.nightmode #elementor-navigator #elementor-navigator__header {
-    background-color: #212121;
-    color: #e4e4e4;
-}
-
-.nightmode #elementor-navigator .elementor-navigator__element-section {
-    background-color: #383838;
-    color: #e4e4e4;
-}
-
-.nightmode.nightmode-pink #elementor-navigator .elementor-navigator__element:not(.elementor-navigator__element--hidden)>.elementor-navigator__item.elementor-editing {
-    background-color: var(--fep-brand-pink);
-}
-
-.nightmode.nightmode-orange #elementor-navigator .elementor-navigator__element:not(.elementor-navigator__element--hidden)>.elementor-navigator__item.elementor-editing {
-    background-color: #ff7800;
-}
-
-.nightmode #elementor-navigator .elementor-navigator__element-column {
-    background-color: #535353;
-}
-
-.nightmode #elementor-navigator #elementor-navigator__footer {
-    background-color: #535353;
-}
-
-.nightmode #elementor-navigator .elementor-navigator__element:not(.elementor-navigator__element--hidden)>.elementor-navigator__item .elementor-navigator__element__toggle {
-    color: #ffffff;
-}
-
-/*--------------------------------------------------------------------------------------
-10 - Finder
---------------------------------------------------------------------------------------*/
-.nightmode .elementor-templates-modal .dialog-header {
-    color: #e4e4e4;
-    background-color: #535353;
-}
-
-/*--------------------------------------------------------------------------------------
-11 - Popup options
---------------------------------------------------------------------------------------*/
-.nightmode #elementor-theme-builder-conditions .elementor-theme-builder-conditions-repeater-row-controls .elementor-control:not(:first-child) select {
-    background-color: #383838;
-}
-
-.nightmode #elementor-theme-builder-conditions .elementor-control-type-select .elementor-control-input-wrapper:after {
-    color: #e4e4e4;
-}
-
-.nightmode #elementor-theme-builder-conditions .select2-selection__placeholder {
-    color: #e4e4e4;
-}
