@@ -39,6 +39,7 @@ final class Plugin
 			return;
 		}
 
+		Modules::register();
 		(new Assets())->register();
 		(new Notices())->register();
 		(new Controls())->register();

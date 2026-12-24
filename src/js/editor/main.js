@@ -1,160 +1,50 @@
-(function ($) {
-    'use strict';
+import { watchWidgetPreview } from './preview.js';
 
-    window.fepConfig = window.fepConfig || {};
-    window.fep = window.fep || {};
+const $ = window.jQuery;
+const panel = window.FEPPanel;
+const fields = new Set([
+    'draggable_panel', 'use_grid_ruler', 'minimize_category_space', 'editor_skin',
+    'display_vertical_collaspe_icon', 'display_vertical_collapse_icon',
+    'rtl_force_mode', 'display_exit_icon', 'exit_link_point', 'exit_link_new_tab', 'exit_save',
+    'hide_elements_responsive', 'disable_obscured_elements_responsive',
+    'maintain_obscured_elements_responsive', 'alternative_responsive_indicator',
+]);
 
-    function applyConfigFilter(config) {
-        if (typeof elementor !== 'undefined' && elementor.hooks && elementor.hooks.applyFilters) {
-            return elementor.hooks.applyFilters('fep/config', config);
-        }
-        return config;
-    }
+function loaded() {
+    window.LoadFepSettings();
+    $('#elementor-preview-iframe').off('load.fepPreview').on('load.fepPreview', panel.applyPreview);
+    panel.ready = true;
+    $(window).trigger('fep:ready', [window.fepConfig]);
+}
 
-    function getPreviewDocument() {
-        var iframe = document.getElementById('elementor-preview-iframe');
-        return iframe && iframe.contentWindow ? iframe.contentWindow.document : null;
-    }
+let initialized = false;
+function initialize() {
+    const editor = window.elementor;
+    if (!editor?.on || initialized || !panel) return;
+    initialized = true;
+    editor.on('document:loaded', loaded);
+    editor.on('preview:loaded', panel.applyPreview);
+    editor.hooks?.addAction?.('panel/open_editor/widget', watchWidgetPreview);
+    // Elementor owns Ctrl/Cmd+P, the preview switch and active document state.
+    // Re-render the Free layout after native controls have finished updating.
+    editor.channels?.dataEditMode?.on?.('switch', () => requestAnimationFrame(panel.refresh));
 
-    function safeCall(fnName) {
-        if (typeof window[fnName] === 'function') {
-            window[fnName]();
-        }
-    }
-
-    function onCtrlP(event) {
-        if ((event.ctrlKey || event.metaKey) && (event.key === 'p' || event.which === 80)) {
-            event.preventDefault();
-            event.stopPropagation();
-            if (typeof window.elementor_horizontal_panel_key === 'function') {
-                window.elementor_horizontal_panel_key();
-            }
-        }
-    }
-
-    function bindPreviewKeydown() {
-        var previewDoc = getPreviewDocument();
-        if (!previewDoc) {
-            return;
-        }
-        $(previewDoc).off('keydown.fep', onCtrlP).on('keydown.fep', onCtrlP);
-    }
-
-    function initEditorActions() {
-        window.fepConfig = applyConfigFilter(window.fepConfig);
-
-        safeCall('LoadPanelPosition');
-        safeCall('DraggablePanel');
-        safeCall('LoadFepSettings');
-        bindPreviewKeydown();
-
-        $(window).trigger('fep:ready', [window.fepConfig]);
-    }
-
-    function fepSettingEnabled(key) {
-        return window.fepConfig && window.fepConfig[key] === 'yes';
-    }
-
-    $(window).on('elementor:init', function () {
-        if (typeof window.elementor === 'undefined') {
-            return;
-        }
-
-        elementor.on('document:loaded', initEditorActions);
-
-        $(document)
-            .off('click.fep', '#fep-collapse-vertical')
-            .on('click.fep', '#fep-collapse-vertical', function (event) {
-                event.preventDefault();
-                safeCall('vertical_elementor_panel_toggle');
-            });
-
-        $(document)
-            .off('keydown.fep')
-            .on('keydown.fep', onCtrlP);
-
-        $(document)
-            .off('click.fep', '#elementor-mode-switcher')
-            .on('click.fep', '#elementor-mode-switcher', function (event) {
-                event.preventDefault();
-                safeCall('elementor_horizontal_panel');
-            });
-
-        $(document)
-            .off('click.fep', '#fep-reset-panel')
-            .on('click.fep', '#fep-reset-panel', function (event) {
-                if (typeof window.handleFepResetClick === 'function') {
-                    window.handleFepResetClick(event);
-                    return;
-                }
-                event.preventDefault();
-                safeCall('reset_fep_panel');
-            });
-
-        $(document)
-            .off('click.fep', '#fep-exit-link')
-            .on('click.fep', '#fep-exit-link', function (event) {
-                if (typeof window.handleFepExitClick === 'function') {
-                    window.handleFepExitClick(event);
-                    return;
-                }
-                event.preventDefault();
-            });
-
-        elementor.hooks.addFilter('panel/elements/regionViews', function (regionViews) {
-            setTimeout(function () {
-                if (fepSettingEnabled('minimize_category_space')) {
-                    safeCall('collapseCategories');
-                }
-                safeCall('draggableCategories');
-            }, 100);
-
-            return regionViews;
-        });
-
-        var settingInputs = [
-            'draggable_panel',
-            'use_grid_ruler',
-            'minimize_category_space',
-            'display_vertical_collaspe_icon',
-            'display_reset_icon',
-            'rtl_force_mode',
-            'display_exit_icon',
-            'exit_link_new_tab',
-            'exit_save',
-            'hide_elements_responsive',
-            'disable_obscured_elements_responsive',
-            'maintain_obscured_elements_responsive',
-            'alternative_responsive_indicator',
-        ];
-
-        settingInputs.forEach(function (settingKey) {
-            $(document)
-                .off('change.fep', "input[data-setting='" + settingKey + "']")
-                .on('change.fep', "input[data-setting='" + settingKey + "']", function () {
-                    window.fepConfig[settingKey] = $(this).is(':checked') ? 'yes' : 'no';
-                    if (settingKey === 'display_vertical_collaspe_icon') {
-                        window.fepConfig.display_vertical_collapse_icon = window.fepConfig[settingKey];
-                    }
-                    window.fepConfig = applyConfigFilter(window.fepConfig);
-                    safeCall('LoadFepSettings');
-                });
-        });
-
-        $(document)
-            .off('change.fep', "select[data-setting='editor_skin']")
-            .on('change.fep', "select[data-setting='editor_skin']", function () {
-                window.fepConfig.editor_skin = this.value;
-                window.fepConfig = applyConfigFilter(window.fepConfig);
-                safeCall('LoadFepSettings');
-            });
-
-        $(document)
-            .off('change.fep', "select[data-setting='exit_link_point']")
-            .on('change.fep', "select[data-setting='exit_link_point']", function () {
-                window.fepConfig.exit_link_point = this.value;
-                window.fepConfig = applyConfigFilter(window.fepConfig);
-                safeCall('LoadFepSettings');
-            });
+    // Widget controls can have the same IDs as user preferences. Avoid
+    // delegated selector traversal on every editor field change.
+    $(document).on('change.fepSettings', event => {
+        const node = event.target;
+        const key = node.dataset?.setting;
+        if (!key || (!fields.has(key) && !key.startsWith('fep_pro_'))) return;
+        if (!node.closest('#elementor-panel-editorPreferences-settings-controls')) return;
+        const value = node.type === 'checkbox' ? (node.checked ? 'yes' : 'no') : node.value;
+        if (window.fepConfig[key] === value) return;
+        window.fepConfig[key] = value;
+        if (key === 'display_vertical_collapse_icon') window.fepConfig.display_vertical_collaspe_icon = value;
+        window.LoadFepSettings();
     });
-})(jQuery);
+
+    if (editor.documents?.getCurrent?.()?.editor?.isLoaded) loaded();
+}
+
+$(window).one('elementor:init.fep', initialize);
+if (window.elementor?.documents && document.getElementById('elementor-panel')) initialize();

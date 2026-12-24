@@ -3,72 +3,82 @@ Contributors: webmatpro
 Donate link: https://www.paypal.me/webmatpro
 Tags: elementor, elementor addon, elementor editor, elementor panel, editor
 Requires at least: 5.9
-Tested up to: 6.9.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 3.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-The plugin "Flexible Editor Panel" makes the Elementor editor panel flexible, draggable, resizable, foldable and adds many productivity features.
+Move, resize and fold the Elementor panel. Reorder widget categories and use Focus mode to preview your page without leaving the editor.
 
 == Description ==
 
-The plugin "Flexible Editor Panel" makes the Elementor editor panel flexible, draggable, resizable, foldable and adds many productivity features.
+Flexible Editor Panel for Elementor (FEP) lets you arrange Elementor around the page you are building. Drag the panel beside the section you are editing. When you need the full page, switch to Focus mode. Press Escape to return to your layout.
 
-= Requirements =
-* PHP 8.1 or higher
-* WordPress 5.9 or higher
-* Elementor 3.21.0 or higher (tested up to 3.50.0)
-* Elementor Pro (optional — tested up to 4.4.3)
+Open the purple FEP icon in Elementor to change your preferences or follow a guided tour. Each editor can keep their own setup.
 
-= Features =
-* Draggable Elementor panel with saved position
-* Move to right side with automatic RTL switching
-* Vertical collapsible Elementor panel
-* Resizable Elementor panel with saved size
-* Multiple dark skins for the editor (Pink / Orange)
-* Collapsible all widget categories (toggle button)
-* Sortable widget categories with saved order
-* Configurable exit button in the panel header
-* Additional options for responsive editing mode
+= What you can do with the free plugin =
+
+* **Move and resize.** Drag the title bar to float the panel, pull a corner to resize it, or move it to either edge to dock it.
+* **Fold the panel.** Use the arrows in the header to leave just the title bar. Drag it out of the way, then click the title to expand it.
+* **Preview in Focus mode.** Hide the panel, Structure and editing outlines together. Switch back from the toolbar or press Escape.
+* **Organise widget categories.** Drag a category heading to reorder it. The button next to the search field folds or expands all categories.
+* **Adjust the editor.** Pick an accent colour, use a compact widget grid and choose how hidden elements appear in device previews.
+* **Choose where to go next.** Set an exit destination, open it in a new tab or save before you leave.
+
+Site administrators can enable individual tools, launch a tour and check compatibility under Elementor → Flexible Editor Panel.
+
+<a href="https://webmat.pro/flexible-editor-panel-free/" target="_blank" rel="noopener noreferrer">See Flexible Editor Panel for Elementor in action</a>
+
+Flexible Editor Panel for Elementor is an independent plugin by WebMat. For clarity, we are not affiliated with Elementor.
 
 == Installation ==
-From within WordPress' dashboard:
 
-1. Go to Plugins -> Add New
-2. Search for "Flexible Editor Panel"
-3. Click "Install"
-4. Click "Activate"
-
-Manually via FTP:
-
-1. Upload the folder '/flexible-elementor-panel/' into the '/wp-content/plugins/' directory
-2. Activate the plugin through the *Plugins* tab in WordPress
-
-== Screenshots ==
-1. Draggable Elementor panel anywhere
-2. User settings in editor panel v2
+1. Install and activate Elementor 3.21 or later.
+2. In Plugins → Add New, search for "Flexible Editor Panel for Elementor", then install and activate it.
+3. Edit a page with Elementor and select the purple FEP icon. Try moving the panel by its title bar.
 
 == Frequently Asked Questions ==
 
-= How do I restore the original panel layout? =
+= Do I need Elementor Pro? =
 
-Move the panel to the top-left corner and click the panel title bar, or use the Reset Panel icon in the Elementor header. You can also reset position and size from Elementor User Preferences or the FEP admin Debug tab.
+No. The free version of Elementor is enough. FEP requires WordPress 5.9 or later and PHP 8.1 or later.
+
+= How do I get the panel back? =
+
+Press Escape if Focus mode is active. If the panel is folded, click its title. To restore its size and position, open the FEP menu and choose Tools → Reset.
+
+= Will visitors see my layout changes? =
+
+Panel placement, widget categories and visibility preferences affect your editing workspace only.
+
+= Why is a tool missing? =
+
+An administrator can disable tools for the site. Enabling a tool again restores each editor’s preferences.
+
+= What does FEP Pro add? =
+
+<a href="https://webmat.pro/flexible-editor-panel-for-elementor/" target="_blank" rel="noopener noreferrer">Flexible Editor Panel Pro</a> adds Client View, Widget Manager, workspaces, panel sync, keyboard shortcuts, a second-screen preview and import/export. It runs alongside Flexible Editor Panel for Elementor 3.0.0 or later.
+
+== Screenshots ==
+
+1. Drag the Elementor panel, resize it, then move the folded title bar and expand it again.
+2. Switch to Focus mode to preview the full page, then return to the floating panel.
+3. Open the FEP menu, explore the Tools submenu and find your panel preferences.
+4. Collapse all widget categories, drag Basic above Layout and expand it again.
+5. Follow the guided tour as it highlights the panel controls, folding and Focus mode.
 
 == Changelog ==
 
 = 3.0.0 =
-* Requires PHP 8.1 and Elementor 3.21 or newer
-* Compatibility: Tested with Elementor Pro 4.4.3
-* Fresh rewrite for a faster and more stable editor experience
-* New settings page design with clearer tabs and setup guide
-* Safer debug tools: admin-only AJAX with nonce checks, and reset only removes FEP options
-* Better panel drag, resize, dock, and collapse behavior
-* Panel position and size are saved more reliably
-* Settings migration is done per user and no longer overwrites Elementor preferences
-* Legacy settings stay available so every user can migrate
-* Fixes duplicated Elementor top bar with recent Elementor versions
-* Editor skins: Dark Pink / Dark Orange renamed to Pink / Orange (accents only — Light/Dark stays in Elementor), plus new Flexible Panel Editor gradient skin
+* Added Focus mode to the editor toolbar and the FEP Tools menu.
+* Rebuilt the panel controls for smoother dragging, resizing, docking and folding.
+* Added illustrated guides, interactive tours and a dashboard for managing tools across the site.
+* Improved layout persistence and protected recent edits from delayed editor updates.
+* Migrated preferences per user while keeping earlier settings available.
+* Added accent colours and kept light and dark mode under Elementor’s control.
+* Fixed duplicate toolbar controls and improved administrator diagnostics.
+* Raised the minimum requirements to PHP 8.1 and Elementor 3.21.
 
 = 2.6.1 =
 * Fix: Corrected FEP header icon injection placement across Elementor header variants
@@ -423,4 +433,6 @@ Move the panel to the top-left corner and click the panel title bar, or use the 
 * Initial release.
 
 == Upgrade Notice ==
-* Nothing Yet
+
+= 3.0.0 =
+Requires PHP 8.1 and Elementor 3.21 or later. Open the purple FEP menu to review your layout and try Focus mode.

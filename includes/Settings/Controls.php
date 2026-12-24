@@ -6,6 +6,7 @@ namespace FEP\Settings;
 
 use Elementor\Controls_Manager;
 use FEP\Api;
+use FEP\Modules;
 
 if (! defined('ABSPATH')) {
 	exit;
@@ -27,13 +28,6 @@ final class Controls
 	 */
 	public static function get_controls_list(): array
 	{
-		$rtl_note = is_rtl()
-			? '<br>' . esc_html__(
-				'Note: if you disable this option in RTL mode, it will set LTR mode when the editor is on the right side.',
-				'flexible-elementor-panel'
-			)
-			: '';
-
 		$controls = [
 			Controls_Manager::TAB_SETTINGS => [
 				'fep_settings_panel' => [
@@ -42,7 +36,7 @@ final class Controls
 						'draggable_panel' => [
 							'label'        => __('Draggable Panel', 'flexible-elementor-panel'),
 							'description'  => __(
-								'Hold left click on the panel title bar to move it. Place it in a corner and click the title to snap it back.',
+								'Drag the title to a top corner to dock the panel. Focus the title and press Enter to detach it. Press Esc to cancel a drag.',
 								'flexible-elementor-panel'
 							),
 							'type'         => Controls_Manager::SWITCHER,
@@ -54,7 +48,7 @@ final class Controls
 						'use_grid_ruler' => [
 							'label'        => __('Compact Widget Grid', 'flexible-elementor-panel'),
 							'description'  => __(
-								'Reduces the size of widgets in the panel and displays them in a grid layout.',
+								'Fit more widgets in each row as the panel gets wider.',
 								'flexible-elementor-panel'
 							),
 							'type'         => Controls_Manager::SWITCHER,
@@ -64,9 +58,9 @@ final class Controls
 							'default'      => 'yes',
 						],
 						'minimize_category_space' => [
-							'label'        => __('Collapse All Categories Button', 'flexible-elementor-panel'),
+							'label'        => __('Show category toggle', 'flexible-elementor-panel'),
 							'description'  => __(
-								'Adds a button above the category list to toggle all widget categories open/ closed.',
+								'Use the button next to search to open or close all groups. Drag a heading or press Alt + Up or Down to move it.',
 								'flexible-elementor-panel'
 							),
 							'type'         => Controls_Manager::SWITCHER,
@@ -78,7 +72,7 @@ final class Controls
 						'editor_skin' => [
 							'label'       => __('Editor Skin', 'flexible-elementor-panel'),
 							'description' => __(
-								'Accent colors for FEP UI. Light / Dark still comes from Elementor User Preferences.',
+								'Change accent colors. Elementor keeps your light or dark theme.',
 								'flexible-elementor-panel'
 							),
 							'type'        => Controls_Manager::SELECT,
@@ -91,15 +85,7 @@ final class Controls
 							'default'     => 'default',
 						],
 						'display_vertical_collaspe_icon' => [
-							'label'        => __('Show Vertical Collapse Icon', 'flexible-elementor-panel'),
-							'type'         => Controls_Manager::SWITCHER,
-							'label_on'     => __('On', 'flexible-elementor-panel'),
-							'label_off'    => __('Off', 'flexible-elementor-panel'),
-							'return_value' => 'yes',
-							'default'      => 'yes',
-						],
-						'display_reset_icon' => [
-							'label'        => __('Show Reset Panel Icon', 'flexible-elementor-panel'),
+							'label'        => __('Show fold button', 'flexible-elementor-panel'),
 							'type'         => Controls_Manager::SWITCHER,
 							'label_on'     => __('On', 'flexible-elementor-panel'),
 							'label_off'    => __('Off', 'flexible-elementor-panel'),
@@ -107,8 +93,8 @@ final class Controls
 							'default'      => 'yes',
 						],
 						'rtl_force_mode' => [
-							'label'        => __('Force RTL Mode', 'flexible-elementor-panel'),
-							'description'  => __('Forces RTL mode when the editor panel is on the right side.', 'flexible-elementor-panel') . $rtl_note,
+							'label'        => __('Mirror the panel scrollbar', 'flexible-elementor-panel'),
+							'description'  => __('When the panel is on the right, move its scrollbar to the left.', 'flexible-elementor-panel'),
 							'type'         => Controls_Manager::SWITCHER,
 							'label_on'     => __('On', 'flexible-elementor-panel'),
 							'label_off'    => __('Off', 'flexible-elementor-panel'),
@@ -150,6 +136,7 @@ final class Controls
 						],
 						'exit_save' => [
 							'label'        => __('Save Before Exit', 'flexible-elementor-panel'),
+							'description'  => __('Save the current document before leaving. Drafts remain drafts. If saving fails, the editor stays open.', 'flexible-elementor-panel'),
 							'type'         => Controls_Manager::SWITCHER,
 							'label_on'     => __('On', 'flexible-elementor-panel'),
 							'label_off'    => __('Off', 'flexible-elementor-panel'),
@@ -164,10 +151,10 @@ final class Controls
 						'settings_responsive_note' => [
 							'type'            => Controls_Manager::RAW_HTML,
 							'raw'             => __(
-								'These options control how responsive-hidden elements appear inside the Elementor editor for each device mode. Use them carefully.',
+								'Choose how to display elements hidden on the current device. These options only affect the editor preview.',
 								'flexible-elementor-panel'
 							),
-							'content_classes' => 'elementor-panel-alert elementor-panel-alert-warning',
+							'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
 						],
 						'hide_elements_responsive' => [
 							'label'        => __('Hide Responsive Elements', 'flexible-elementor-panel'),
@@ -182,9 +169,9 @@ final class Controls
 							'default'      => 'no',
 						],
 						'maintain_obscured_elements_responsive' => [
-							'label'        => __('Allow Editing Hidden Sections', 'flexible-elementor-panel'),
+							'label'        => __('Edit inside hidden containers', 'flexible-elementor-panel'),
 							'description'  => __(
-								'Allow editing of elements inside responsive-hidden Sections without using the Navigator.',
+								'Select elements inside hidden sections and containers directly on the canvas.',
 								'flexible-elementor-panel'
 							),
 							'type'         => Controls_Manager::SWITCHER,
@@ -208,7 +195,7 @@ final class Controls
 						'alternative_responsive_indicator' => [
 							'label'        => __('Alternative Responsive Indicator', 'flexible-elementor-panel'),
 							'description'  => __(
-								'Use coloured handles instead of overlays to indicate hidden elements.',
+								'Highlight hidden elements with coloured handles and a dashed outline.',
 								'flexible-elementor-panel'
 							),
 							'type'         => Controls_Manager::SWITCHER,
@@ -222,6 +209,38 @@ final class Controls
 			],
 		];
 
+		$sections = &$controls[Controls_Manager::TAB_SETTINGS];
+		$panel = &$sections['fep_settings_panel']['controls'];
+		foreach ([
+			'panel' => ['draggable_panel', 'display_vertical_collaspe_icon', 'rtl_force_mode'],
+			'categories' => ['minimize_category_space'],
+			'appearance' => ['use_grid_ruler', 'editor_skin'],
+		] as $module => $keys) {
+			if (! Modules::enabled($module)) {
+				foreach ($keys as $key) {
+					unset($panel[$key]);
+				}
+			}
+		}
+		if (! $panel) {
+			unset($sections['fep_settings_panel']);
+		}
+		foreach (['exit_link_point', 'exit_link_new_tab', 'exit_save'] as $key) {
+			$sections['fep_settings_exit']['controls'][$key]['condition'] = ['display_exit_icon' => 'yes'];
+		}
+		foreach (['maintain_obscured_elements_responsive', 'disable_obscured_elements_responsive', 'alternative_responsive_indicator'] as $key) {
+			$sections['fep_settings_responsive']['controls'][$key]['condition'] = ['hide_elements_responsive!' => 'yes'];
+		}
+		foreach (['exit', 'responsive'] as $module) {
+			if (! Modules::enabled($module)) {
+				unset($sections['fep_settings_' . $module]);
+			}
+		}
+		foreach ($sections as $section => $data) {
+			foreach (array_keys($data['controls']) as $key) {
+				$sections[$section]['controls'][$key]['classes'] = 'fep-preference';
+			}
+		}
 		return Api::filter_controls($controls);
 	}
 
@@ -247,6 +266,8 @@ final class Controls
 			}
 		}
 
-		$stack->remove_control('panel_width');
+		if (Modules::enabled('panel')) {
+			$stack->remove_control('panel_width');
+		}
 	}
 }

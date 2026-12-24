@@ -14,7 +14,7 @@
  * Domain Path:         /languages
  * Requires PHP:        8.1
  * Requires at least:   5.9
- * Elementor tested up to: 3.50.0
+ * Elementor tested up to: 4.4.3
  * Elementor Pro tested up to: 4.4.3
  */
 

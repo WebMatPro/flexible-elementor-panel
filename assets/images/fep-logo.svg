@@ -1,26 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 140" role="img" aria-label="FEP — Flexible Editor Panel">
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 360 360" role="img" aria-labelledby="fep-free-title">
+  <title id="fep-free-title">Flexible Editor Panel</title>
   <defs>
-    <linearGradient id="fepBrand" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ec008c"/>
-      <stop offset="48%" stop-color="#8b2bb8"/>
-      <stop offset="100%" stop-color="#303891"/>
+    <linearGradient id="fep-free" gradientUnits="userSpaceOnUse" x1="-36.795" y1="101.077" x2="396.795" y2="258.923">
+      <stop stop-color="#AA147F"/>
+      <stop offset="1" stop-color="#5835BF"/>
     </linearGradient>
   </defs>
-
-  <!-- Mark -->
-  <circle cx="70" cy="70" r="58" fill="url(#fepBrand)"/>
-  <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M46 46 L34 34"/>
-    <path d="M34 42 L34 34 L42 34"/>
-    <path d="M94 46 L106 34"/>
-    <path d="M98 34 L106 34 L106 42"/>
-    <path d="M46 94 L34 106"/>
-    <path d="M34 98 L34 106 L42 106"/>
-    <path d="M94 94 L106 106"/>
-    <path d="M98 106 L106 106 L106 98"/>
+  <g fill="url(#fep-free)">
+    <path d="M0 266V58A58 58 0 0 1 58 0H266Q269 0 269 3V60A31 31 0 0 0 300 91H357Q360 91 360 94V302A58 58 0 0 1 302 360H94Q91 360 91 357V300A31 31 0 0 0 60 269H3Q0 269 0 266Z"/>
+    <rect x="278" width="82" height="82" rx="22"/>
+    <rect y="278" width="82" height="82" rx="22"/>
   </g>
-
-  <!-- Wordmark -->
-  <text x="150" y="78" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="-2" fill="url(#fepBrand)">FEP</text>
-  <text x="152" y="112" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3.2" fill="url(#fepBrand)">FLEXIBLE EDITOR PANEL</text>
+  <g fill="none" stroke="#fff" stroke-width="14.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M301 59L337 23M311 23H337V49"/>
+    <path d="M59 301L23 337M49 337H23V311"/>
+  </g>
+  <g fill="#fff" fill-rule="evenodd" transform="translate(35 110.5) scale(1.39)">
+    <path d="M0 24C0 8.5 8.5 0 24 0H55.5Q64 0 64 8.5V14Q64 22.5 55.5 22.5H31Q25.5 22.5 25.5 28V37Q25.5 40 28.5 40H50Q58.5 40 58.5 48.5V54Q58.5 62.5 50 62.5H28.5Q25.5 62.5 25.5 65.5V91.5Q25.5 100 17 100H8.5Q0 100 0 91.5Z"/>
+    <path d="M70 24C70 8.5 78.5 0 94 0H125Q133.5 0 133.5 8.5V14Q133.5 22.5 125 22.5H101Q95.5 22.5 95.5 28V35.5Q95.5 38.5 98.5 38.5H121Q129.5 38.5 129.5 47V52Q129.5 60.5 121 60.5H98.5Q95.5 60.5 95.5 63.5V72Q95.5 77.5 101 77.5H126Q134.5 77.5 134.5 86V91.5Q134.5 100 126 100H94C78.5 100 70 91.5 70 76Z"/>
+    <path d="M143 10Q143 0 153 0H180C202.5 0 213.5 12.5 213.5 34.5C213.5 56.5 202.5 69 180 69H171.5Q168.5 69 168.5 72V91.5Q168.5 100 160 100H151.5Q143 100 143 91.5ZM168.5 24.5V44.5Q168.5 47.5 171.5 47.5H177C185 47.5 188.5 43.5 188.5 34.5C188.5 25.5 185 21.5 177 21.5H171.5Q168.5 21.5 168.5 24.5Z"/>
+  </g>
 </svg>

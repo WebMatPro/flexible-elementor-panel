@@ -75,8 +75,7 @@ final class Defaults
 	public static function normalize_keys(array $settings): array
 	{
 		if (
-			! isset($settings['display_vertical_collapse_icon'])
-			&& isset($settings['display_vertical_collaspe_icon'])
+			isset($settings['display_vertical_collaspe_icon'])
 		) {
 			$settings['display_vertical_collapse_icon'] = $settings['display_vertical_collaspe_icon'];
 		}

@@ -46,8 +46,11 @@ foreach ($user_ids as $user_id) {
 	}
 
 	delete_user_meta($user_id, '_fep_legacy_settings_migrated');
+	delete_user_option($user_id, 'fep_tour_free');
+	delete_user_option($user_id, 'fep_tour_pro');
 }
 
 delete_option('_elementor_fep_settings');
 delete_transient('fep-admin-notice-activation');
 delete_transient('fep-admin-notice-migration-done');
+delete_option('fep_disabled_modules');

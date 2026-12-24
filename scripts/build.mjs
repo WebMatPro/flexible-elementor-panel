@@ -1,13 +1,23 @@
-import { copyFileSync, mkdirSync } from 'fs';
-import { dirname, join } from 'path';
-import { fileURLToPath } from 'url';
+import { build, context } from 'esbuild';
+import { fileURLToPath } from 'node:url';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const root = join(__dirname, '..');
+const options = {
+    absWorkingDir: fileURLToPath(new URL('../', import.meta.url)),
+    entryPoints: {
+        functions: 'src/js/functions/legacy.js',
+        editor: 'src/js/editor/main.js',
+    },
+    outdir: 'assets/js',
+    format: 'iife',
+    target: 'es2020',
+    bundle: true,
+    charset: 'utf8',
+    logLevel: 'info',
+};
 
-mkdirSync(join(root, 'assets/js'), { recursive: true });
-
-copyFileSync(join(root, 'src/js/editor/main.js'), join(root, 'assets/js/editor.js'));
-copyFileSync(join(root, 'assets/js/functions.js'), join(root, 'src/js/functions/legacy.js'));
-
-console.log('FEP assets synced from src/ to assets/.');
+if (process.argv.includes('--watch')) {
+    const builder = await context(options);
+    await builder.watch();
+} else {
+    await build(options);
+}

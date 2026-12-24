@@ -42,29 +42,9 @@ final class DebugAjax
 			$fep_settings[$key] = $settings[$key] ?? Defaults::values()[$key] ?? '';
 		}
 
-		$local = [
-			'panel_size_width'  => isset($_POST['panel_size_width']) ? sanitize_text_field(wp_unslash((string) $_POST['panel_size_width'])) : '',
-			'panel_size_height' => isset($_POST['panel_size_height']) ? sanitize_text_field(wp_unslash((string) $_POST['panel_size_height'])) : '',
-			'panel_pos_top'     => isset($_POST['panel_pos_top']) ? sanitize_text_field(wp_unslash((string) $_POST['panel_pos_top'])) : '',
-			'panel_pos_left'    => isset($_POST['panel_pos_left']) ? sanitize_text_field(wp_unslash((string) $_POST['panel_pos_left'])) : '',
-			'panel_pos_right'   => isset($_POST['panel_pos_right']) ? sanitize_text_field(wp_unslash((string) $_POST['panel_pos_right'])) : '',
-			'in_move'           => isset($_POST['in_move']) ? sanitize_text_field(wp_unslash((string) $_POST['in_move'])) : '',
-			'docked_side'       => isset($_POST['docked_side']) ? sanitize_text_field(wp_unslash((string) $_POST['docked_side'])) : '',
-		];
-
-		$browser = [
-			'user_agent'    => isset($_POST['user_agent']) ? sanitize_text_field(wp_unslash((string) $_POST['user_agent'])) : '',
-			'language'      => isset($_POST['language']) ? sanitize_text_field(wp_unslash((string) $_POST['language'])) : '',
-			'screen_width'  => isset($_POST['screen_width']) ? sanitize_text_field(wp_unslash((string) $_POST['screen_width'])) : '',
-			'screen_height' => isset($_POST['screen_height']) ? sanitize_text_field(wp_unslash((string) $_POST['screen_height'])) : '',
-			'device_pixel_ratio' => isset($_POST['device_pixel_ratio']) ? sanitize_text_field(wp_unslash((string) $_POST['device_pixel_ratio'])) : '',
-		];
-
 		wp_send_json_success([
 			'environment'      => $this->collect_environment(),
-			'browser'          => $browser,
 			'user_preferences' => $fep_settings,
-			'local_storage'    => $local,
 		]);
 	}
 
@@ -101,11 +81,11 @@ final class DebugAjax
 
 		return [
 			'generated_at'          => gmdate('Y-m-d H:i:s') . ' UTC',
+			'modules'               => wp_json_encode(\FEP\Modules::flags()),
 			'fep_version'           => defined('FEP_VERSION') ? (string) FEP_VERSION : '',
 			'fep_pro'               => \FEP\Api::is_pro() ? 'yes' : 'no',
+			'fep_pro_version'       => defined('FEP_PRO_VERSION') ? (string) FEP_PRO_VERSION : 'not active',
 			'wordpress_version'     => get_bloginfo('version'),
-			'site_url'              => site_url(),
-			'home_url'              => home_url(),
 			'is_multisite'          => is_multisite() ? 'yes' : 'no',
 			'is_ssl'                => is_ssl() ? 'yes' : 'no',
 			'wp_debug'              => (defined('WP_DEBUG') && WP_DEBUG) ? 'yes' : 'no',
@@ -160,10 +140,7 @@ final class DebugAjax
 
 		Repository::reset_fep_keys_for_user(get_current_user_id());
 
-		$legacy = get_option('_elementor_fep_settings');
-		if ($legacy !== false) {
-			delete_option('_elementor_fep_settings');
-		}
+		update_user_meta(get_current_user_id(), Defaults::LEGACY_MIGRATED_META_KEY, 1);
 
 		wp_send_json_success([
 			'message' => __('FEP user preferences were reset.', 'flexible-elementor-panel'),

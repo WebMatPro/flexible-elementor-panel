@@ -59,7 +59,7 @@ final class Requirements
 		printf(
 			'<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
 			sprintf(
-				/* translators: 1: plugin name, 2: Elementor, 3: version */
+				/* translators: 1: plugin name, 2: dependency, 3: required version */
 				esc_html__('"%1$s" requires "%2$s" version %3$s or greater.', 'flexible-elementor-panel'),
 				'<strong>' . esc_html__('Flexible Editor Panel', 'flexible-elementor-panel') . '</strong>',
 				'<strong>Elementor</strong>',
@@ -77,7 +77,7 @@ final class Requirements
 		printf(
 			'<div class="notice notice-warning is-dismissible"><p>%s</p></div>',
 			sprintf(
-				/* translators: 1: plugin name, 2: PHP, 3: version */
+				/* translators: 1: plugin name, 2: dependency, 3: required version */
 				esc_html__('"%1$s" requires "%2$s" version %3$s or greater.', 'flexible-elementor-panel'),
 				'<strong>' . esc_html__('Flexible Editor Panel', 'flexible-elementor-panel') . '</strong>',
 				'<strong>PHP</strong>',

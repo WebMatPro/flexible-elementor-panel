@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="130" viewBox="0 0 460 130" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="accent" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#e81584"/><stop offset="1" stop-color="#6731c0"/></linearGradient>
+<path id="image" d="M-7-6H7V6H-7ZM-7 4l4-4 3 3 3-4 4 5M1-3h.1" stroke-width="1.85"/>
+<path id="text" d="M-7-6H7M-7-2H4M-7 2H7M-7 6H2" stroke-width="1.85"/>
+<path id="heading" d="M-7-3v-3H7v3M0-6V6M-3 6h6" stroke-width="1.85"/>
+<path id="play" d="M-4-7L7 0-4 7Z" stroke-width="1.85"/>
+<path id="plus" d="M0-6V6M-6 0H6" stroke-width="1.85"/>
+<path id="focus" d="M-8-3v-5h5M3-8h5v5M8 3v5H3M-3 8h-5V3M-3 0h6M0-3v6" stroke-width="1.85"/>
+<g id="scene">
+  <rect width="100" height="46" rx="4" fill="#e4d7f8"/>
+  <circle cx="77" cy="12" r="6" fill="#e81584"/>
+  <path d="M0 39 27 12Q30 9 33 12L67 46H4Q0 46 0 42Z" fill="#b392e4"/>
+  <path d="M18 46 54 18Q57 15 60 18L79 32 89 26 100 36V42Q100 46 96 46Z" fill="#8352ca"/>
+</g>
+<g id="editor">
+  <rect y="3" width="158" height="94" rx="8" fill="#dfd5f1"/>
+  <rect width="158" height="94" rx="8" fill="#fff" stroke="#d3c7e6" stroke-width="1.2"/>
+  <path d="M0 14V8Q0 0 8 0H150Q158 0 158 8V14Z" fill="#30284b"/>
+  <circle cx="9" cy="7" r="2.8" fill="#fff"/>
+  <circle cx="19" cy="7" r="2.8" fill="#e81584"/>
+  <rect x="69" y="5" width="20" height="4" rx="2" fill="#967caf"/>
+  <rect x="134" y="4" width="17" height="6" rx="2" fill="#de9bc9"/>
+</g>
+<g id="tools">
+  <rect width="38" height="68" rx="3" fill="#f3edfe" stroke="#b899e5"/>
+  <rect x="5" y="6" width="20" height="4" rx="2" fill="#7538c9"/>
+  <rect x="5" y="15" width="28" height="7" rx="2" fill="#fff"/>
+  <g fill="#fff">
+    <rect x="5" y="28" width="13" height="13" rx="2"/>
+    <rect x="20" y="28" width="13" height="13" rx="2"/>
+    <rect x="5" y="44" width="13" height="13" rx="2"/>
+    <rect x="20" y="44" width="13" height="13" rx="2"/>
+  </g>
+  <g stroke="#7538c9">
+    <use href="#image" transform="translate(11.5 34.5) scale(.5)"/>
+    <use href="#text" transform="translate(26.5 34.5) scale(.5)"/>
+    <use href="#heading" transform="translate(11.5 50.5) scale(.5)"/>
+    <use href="#play" transform="translate(26.5 50.5) scale(.5)"/>
+  </g>
+</g>
+</defs>
+<rect x="0" y="0" width="460" height="130" rx="10" fill="#f5f2fb"/>
+<path fill="#eee8f8" d="M0 82Q62 5 179 56T460 38V120Q460 130 450 130H10Q0 130 0 120Z"/>
+<g transform="translate(13 42)"><circle cx="0" cy="0" r="1.65" fill="#d8c8ef"/><circle cx="10" cy="0" r="1.65" fill="#d8c8ef"/><circle cx="0" cy="11" r="1.65" fill="#d8c8ef"/><circle cx="10" cy="11" r="1.65" fill="#d8c8ef"/><circle cx="0" cy="22" r="1.65" fill="#d8c8ef"/><circle cx="10" cy="22" r="1.65" fill="#d8c8ef"/><circle cx="0" cy="33" r="1.65" fill="#d8c8ef"/><circle cx="10" cy="33" r="1.65" fill="#d8c8ef"/></g><g transform="translate(433 42)"><circle cx="0" cy="0" r="1.65" fill="#d8c8ef"/><circle cx="10" cy="0" r="1.65" fill="#d8c8ef"/><circle cx="0" cy="11" r="1.65" fill="#d8c8ef"/><circle cx="10" cy="11" r="1.65" fill="#d8c8ef"/><circle cx="0" cy="22" r="1.65" fill="#d8c8ef"/><circle cx="10" cy="22" r="1.65" fill="#d8c8ef"/><circle cx="0" cy="33" r="1.65" fill="#d8c8ef"/><circle cx="10" cy="33" r="1.65" fill="#d8c8ef"/></g>
+<!-- Editor with its widget panel and Structure window. -->
+<g transform="translate(38 17)">
+  <use href="#editor"/>
+  <use href="#tools" x="6" y="20"/>
+  <rect x="50" y="24" width="54" height="5" rx="2.5" fill="#30284b"/>
+  <rect x="50" y="34" width="78" height="3" rx="1.5" fill="#ccc1de"/>
+  <use href="#scene" x="50" y="42"/>
+  <g transform="translate(112 23)">
+    <rect x="2" y="3" width="40" height="50" rx="3" fill="#4e2c80" opacity=".16"/>
+    <rect width="40" height="50" rx="3" fill="#fff" stroke="#a88ad1"/>
+    <rect x="6" y="6" width="19" height="3" rx="1.5" fill="#6a4b9b"/>
+    <path d="M6 17h27M11 23h18M11 29h14M6 35h26" stroke="#c1abd9" stroke-width="2.5"/>
+  </g>
+</g>
+<g transform="translate(230 65)">
+  <circle r="19" fill="url(#accent)" stroke="#fff" stroke-width="3"/>
+  <use href="#focus" stroke="#fff" transform="scale(1.1)"/>
+</g>
+<!-- Focus hides both tools. The floating strip restores them. -->
+<g transform="translate(264 17)">
+  <use href="#editor"/>
+  <rect x="8" y="22" width="76" height="5" rx="2.5" fill="#30284b"/>
+  <rect x="8" y="32" width="112" height="3" rx="1.5" fill="#ccc1de"/>
+  <use href="#scene" transform="translate(8 40) scale(1.42 1.04)"/>
+  <g transform="translate(47 73)">
+    <rect width="64" height="16" rx="4" fill="#30284b"/>
+    <rect x="4" y="3" width="24" height="10" rx="2" fill="#fff"/>
+    <path d="M9 8h14" stroke="#613792" stroke-width="2"/>
+    <circle cx="35" cy="8" r="2" fill="#f389cb"/>
+    <path d="M41 8h8M55 6l4 4m-4 0 4-4" stroke="#fff" stroke-width="1.4"/>
+  </g>
+</g>
+</svg>

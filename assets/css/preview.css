@@ -1,278 +1,98 @@
-/*-----------------------------------------------------------------------------------
-1 - Responsive Elements
- 1.1 - Options 1 - Completely hides elements
- 1.2 - Options 2 - Disable Responsive "Obscured"
- 1.3 - Options 3 - Maintain Responsive "Obscured"
-
------------------------------------------------------------------------------------*/
-
-
-/*
-Breakpoints Elementor 3.7 :
-- elementor-hidden-mobile
-- elementor-hidden-mobile_extra
-- elementor-hidden-tablet
-- elementor-hidden-tablet_extra
-- elementor-hidden-laptop
-- elementor-hidden-widescreen
-- elementor-hidden-desktop
-*/
-/*--------------------------------------------------------------------------------------
-
-1 - Responsive Elements
-
---------------------------------------------------------------------------------------*/
-
-
-/**
-* Option 1. Hide Responsive Elements
-* @settings reference: 'hide_elements_responsive'
-* @description: Completely hides elements that are set to hide in responsive modes.
-* @since: 2.0.2
-* @compatibility: Elementor 3.7+
-**/
-
-.hide-elements-responsive.elementor-editor-active[data-elementor-device-mode=mobile] .elementor-hidden-mobile,
-.hide-elements-responsive.elementor-editor-active[data-elementor-device-mode=mobile_extra] .elementor-hidden-mobile_extra,
-.hide-elements-responsive.elementor-editor-active[data-elementor-device-mode=tablet] .elementor-hidden-tablet,
-.hide-elements-responsive.elementor-editor-active[data-elementor-device-mode=tablet_extra] .elementor-hidden-tablet_extra,
-.hide-elements-responsive.elementor-editor-active[data-elementor-device-mode=laptop] .elementor-hidden-laptop,
-.hide-elements-responsive.elementor-editor-active[data-elementor-device-mode=widescreen] .elementor-hidden-widescreen,
-.hide-elements-responsive.elementor-editor-active[data-elementor-device-mode=desktop] .elementor-hidden-desktop {
-    display: none!important;
+/* Only apply to the active editor iframe, never the published document. */
+body.elementor-editor-active.hide-elements-responsive :is(
+    [data-elementor-device-mode="mobile"] .elementor-hidden-mobile,
+    [data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra,
+    [data-elementor-device-mode="tablet"] .elementor-hidden-tablet,
+    [data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra,
+    [data-elementor-device-mode="laptop"] .elementor-hidden-laptop,
+    [data-elementor-device-mode="desktop"] .elementor-hidden-desktop,
+    [data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen
+) {
+    display: none !important;
 }
 
+/* Let pointer events reach children of sections and flex/grid containers. */
+body.elementor-editor-active.maintain-obscured-elements-responsive :is(
+    [data-elementor-device-mode="mobile"] .elementor-hidden-mobile,
+    [data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra,
+    [data-elementor-device-mode="tablet"] .elementor-hidden-tablet,
+    [data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra,
+    [data-elementor-device-mode="laptop"] .elementor-hidden-laptop,
+    [data-elementor-device-mode="desktop"] .elementor-hidden-desktop,
+    [data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen
+):is(.elementor-section,.e-con)::before,
+body.elementor-editor-active.maintain-obscured-elements-responsive :is(
+    [data-elementor-device-mode="mobile"] .elementor-hidden-mobile,
+    [data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra,
+    [data-elementor-device-mode="tablet"] .elementor-hidden-tablet,
+    [data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra,
+    [data-elementor-device-mode="laptop"] .elementor-hidden-laptop,
+    [data-elementor-device-mode="desktop"] .elementor-hidden-desktop,
+    [data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen
+):is(.elementor-section,.e-con) > .elementor-element-overlay {
+    pointer-events: none;
+}
 
-/**
-* Option 2. Allow Editing Inside Hidden Sections
-* @settings reference: 'maintain_obscured_elements_responsive'
-* @description: Allow editing of elements inside responsive hidden Sections or Inner Sections without having to use the Navigator.
-* @since: 2.0.2
-* @compatibility: Elementor 3.7+
-**/
+body.elementor-editor-active.disable-obscured-elements-responsive :is(
+    [data-elementor-device-mode="mobile"] .elementor-hidden-mobile,
+    [data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra,
+    [data-elementor-device-mode="tablet"] .elementor-hidden-tablet,
+    [data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra,
+    [data-elementor-device-mode="laptop"] .elementor-hidden-laptop,
+    [data-elementor-device-mode="desktop"] .elementor-hidden-desktop,
+    [data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen
+) {
+    background-image: none;
+    border-color: transparent;
+}
 
-.maintain-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="mobile"] .elementor-hidden-desktop.elementor-section>.elementor-element-overlay,
-.maintain-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="mobile_extra"] .elementor-hidden-tablet.elementor-section>.elementor-element-overlay,
-.maintain-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="tablet"] .elementor-hidden-mobile.elementor-section>.elementor-element-overlay,
-.maintain-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="tablet_extra"] .elementor-hidden-desktop.elementor-section>.elementor-element-overlay,
-.maintain-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="laptop"] .elementor-hidden-tablet.elementor-section>.elementor-element-overlay,
-.maintain-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="widescreen"] .elementor-hidden-mobile.elementor-section>.elementor-element-overlay,
-.maintain-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="desktop"] .elementor-hidden-desktop.elementor-section>.elementor-element-overlay {
-    background-color: unset;
+body.elementor-editor-active.disable-obscured-elements-responsive :is(
+    [data-elementor-device-mode="mobile"] .elementor-hidden-mobile,
+    [data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra,
+    [data-elementor-device-mode="tablet"] .elementor-hidden-tablet,
+    [data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra,
+    [data-elementor-device-mode="laptop"] .elementor-hidden-laptop,
+    [data-elementor-device-mode="desktop"] .elementor-hidden-desktop,
+    [data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen
+):is(.elementor-section,.e-con) > .elementor-element-overlay {
+    background-color: transparent;
     mix-blend-mode: normal;
 }
 
-.maintain-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="mobile"] .elementor-hidden-desktop.elementor-section:before,
-.maintain-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="mobile_extra"] .elementor-hidden-tablet.elementor-section:before,
-.maintain-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="tablet"] .elementor-hidden-mobile.elementor-section:before,
-.maintain-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="tablet_extra"] .elementor-hidden-desktop.elementor-section:before,
-.maintain-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="laptop"] .elementor-hidden-tablet.elementor-section:before,
-.maintain-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="widescreen"] .elementor-hidden-mobile.elementor-section:before,
-.maintain-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="desktop"] .elementor-hidden-desktop.elementor-section:before {
-    display: none;
+body.elementor-editor-active.disable-obscured-elements-responsive :is(
+    [data-elementor-device-mode="mobile"] .elementor-hidden-mobile,
+    [data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra,
+    [data-elementor-device-mode="tablet"] .elementor-hidden-tablet,
+    [data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra,
+    [data-elementor-device-mode="laptop"] .elementor-hidden-laptop,
+    [data-elementor-device-mode="desktop"] .elementor-hidden-desktop,
+    [data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen
+):is(.elementor-section,.e-con)::before {
+    background-color: transparent;
 }
 
-
-/**
-* Option 3. Disable Responsive Overlays
-* @settings reference: 'disable_obscured_elements_responsive'
-* @description: Remove the grayed out overlay pattern from any responsive hidden element and restore their original colors.
-* @since: 2.0.2
-* @compatibility: Elementor 3.7+
-**/
-
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="mobile"] .elementor-hidden-mobile,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="tablet"] .elementor-hidden-tablet,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="laptop"] .elementor-hidden-laptop,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="desktop"] .elementor-hidden-desktop {
-    background-color: unset;
-    border: none;
+body.elementor-editor-active.alternative-responsive-indicator-enabled :is(
+    [data-elementor-device-mode="mobile"] .elementor-hidden-mobile,
+    [data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra,
+    [data-elementor-device-mode="tablet"] .elementor-hidden-tablet,
+    [data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra,
+    [data-elementor-device-mode="laptop"] .elementor-hidden-laptop,
+    [data-elementor-device-mode="desktop"] .elementor-hidden-desktop,
+    [data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen
+) {
+    outline: 1px dashed #c80079;
+    outline-offset: -1px;
 }
 
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="mobile"] .elementor-hidden-mobile.elementor-section>.elementor-element-overlay,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra.elementor-section>.elementor-element-overlay,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="tablet"] .elementor-hidden-tablet.elementor-section>.elementor-element-overlay,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra.elementor-section>.elementor-element-overlay,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="laptop"] .elementor-hidden-laptop.elementor-section>.elementor-element-overlay,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen.elementor-section>.elementor-element-overlay,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="desktop"] .elementor-hidden-desktop.elementor-section>.elementor-element-overlay {
-    background-color: unset;
-    mix-blend-mode: normal;
-}
-
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="mobile"] .elementor-hidden-mobile.elementor-section:before,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra.elementor-section:before,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="tablet"] .elementor-hidden-tablet.elementor-section:before,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra.elementor-section:before,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="laptop"] .elementor-hidden-laptop.elementor-section:before,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen.elementor-section:before,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="desktop"] .elementor-hidden-desktop.elementor-section:before {
-    background-color: unset;
-}
-
-/*.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="mobile"] .elementor-hidden-mobile>.elementor-widget-container,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra>.elementor-widget-container,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="tablet"] .elementor-hidden-tablet>.elementor-widget-container,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra>.elementor-widget-container,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="laptop"] .elementor-hidden-laptop>.elementor-widget-container,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen>.elementor-widget-container,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="desktop"] .elementor-hidden-desktop>.elementor-widget-container {
-    -webkit-filter: opacity(1) saturate(1);
-    filter: opacity(1) saturate(1);
-}*/
-
-/*.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="mobile"] .elementor-hidden-mobile>.elementor-column-wrap,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra>.elementor-column-wrap,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="tablet"] .elementor-hidden-tablet>.elementor-column-wrap,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra>.elementor-column-wrap,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="laptop"] .elementor-hidden-laptop>.elementor-column-wrap,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen>.elementor-column-wrap,
-.disable-obscured-elements-responsive.elementor-editor-active[data-elementor-device-mode="desktop"] .elementor-hidden-desktop>.elementor-column-wrap {
-    -webkit-filter: opacity(1) saturate(1);
-    filter: opacity(1) saturate(1);
-}*/
-
-
-/**
-* Option 4. Alternative Responsive Indicator
-* @settings reference: 'alternative_responsive_indicator'
-* @description: Adds an alternative indicator for responsive hidden elements by changing their handle colors.
-* @since: 2.0.2
-* @compatibility: Elementor 3.7+
-**/
-
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile"] .elementor-hidden-mobile>.elementor-element-overlay:after,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra>.elementor-element-overlay:after,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet"] .elementor-hidden-tablet>.elementor-element-overlay:after,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra>.elementor-element-overlay:after,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="laptop"] .elementor-hidden-laptop>.elementor-element-overlay:after,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen>.elementor-element-overlay:after,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="desktop"] .elementor-hidden-desktop>.elementor-element-overlay:after {
-    outline: 2px dotted #9400d3;
-}
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile"] .elementor-hidden-mobile>.elementor-element-overlay .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra>.elementor-element-overlay .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet"] .elementor-hidden-tablet>.elementor-element-overlay .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra>.elementor-element-overlay .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="laptop"] .elementor-hidden-laptop>.elementor-element-overlay .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen>.elementor-element-overlay .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="desktop"] .elementor-hidden-desktop>.elementor-element-overlay .elementor-editor-element-setting {
-    outline: 2px dotted #9400d3;
-}
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile"] .elementor-edit-area-active .elementor-widget.elementor-element-editable.elementor-hidden-mobile,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile_extra"] .elementor-edit-area-active .elementor-widget.elementor-element-editable.elementor-hidden-mobile_extra,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet"] .elementor-edit-area-active .elementor-widget.elementor-element-editable.elementor-hidden-tablet,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet_extra"] .elementor-edit-area-active .elementor-widget.elementor-element-editable.elementor-hidden-tablet_extra,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="laptop"] .elementor-edit-area-active .elementor-widget.elementor-element-editable.elementor-hidden-laptop,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="widescreen"] .elementor-edit-area-active .elementor-widget.elementor-element-editable.elementor-hidden-widescreen,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="desktop"] .elementor-edit-area-active .elementor-widget.elementor-element-editable.elementor-hidden-desktop {
-    outline: 2px dotted #9400d3;
-}
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile"] .elementor-edit-area-active .elementor-widget.elementor-element-edit-mode.elementor-hidden-mobile:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile_extra"] .elementor-edit-area-active .elementor-widget.elementor-element-edit-mode.elementor-hidden-mobile_extra:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet"] .elementor-edit-area-active .elementor-widget.elementor-element-edit-mode.elementor-hidden-tablet:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet_extra"] .elementor-edit-area-active .elementor-widget.elementor-element-edit-mode.elementor-hidden-tablet_extra:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="laptop"] .elementor-edit-area-active .elementor-widget.elementor-element-edit-mode.elementor-hidden-laptop:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="widescreen"] .elementor-edit-area-active .elementor-widget.elementor-element-edit-mode.elementor-hidden-widescreen:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="desktop"] .elementor-edit-area-active .elementor-widget.elementor-element-edit-mode.elementor-hidden-desktop:hover {
-    outline: 2px dotted #9400d3;
-}
-
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile"] .elementor-hidden-mobile>.elementor-element-overlay .elementor-editor-element-settings,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra>.elementor-element-overlay .elementor-editor-element-settings,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet"] .elementor-hidden-tablet>.elementor-element-overlay .elementor-editor-element-settings,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra>.elementor-element-overlay .elementor-editor-element-settings,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="laptop"] .elementor-hidden-laptop>.elementor-element-overlay .elementor-editor-element-settings,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen>.elementor-element-overlay .elementor-editor-element-settings,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="desktop"] .elementor-hidden-desktop>.elementor-element-overlay .elementor-editor-element-settings {
-    background-color: #9400d3;
-    background-image: none;
-}
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile"] .elementor-hidden-mobile>.elementor-element-overlay .elementor-editor-section-settings .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra>.elementor-element-overlay .elementor-editor-section-settings .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet"] .elementor-hidden-tablet>.elementor-element-overlay .elementor-editor-section-settings .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra>.elementor-element-overlay .elementor-editor-section-settings .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="laptop"] .elementor-hidden-laptop>.elementor-element-overlay .elementor-editor-section-settings .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen>.elementor-element-overlay .elementor-editor-section-settings .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="desktop"] .elementor-hidden-desktop>.elementor-element-overlay .elementor-editor-section-settings .elementor-editor-element-setting {
-    background-color: #9400d3;
-    background-image: none;
-}
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile"] .elementor-hidden-mobile>.elementor-element-overlay .elementor-editor-column-settings .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra>.elementor-element-overlay .elementor-editor-column-settings .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet"] .elementor-hidden-tablet>.elementor-element-overlay .elementor-editor-column-settings .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra>.elementor-element-overlay .elementor-editor-column-settings .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="laptop"] .elementor-hidden-laptop>.elementor-element-overlay .elementor-editor-column-settings .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen>.elementor-element-overlay .elementor-editor-column-settings .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="desktop"] .elementor-hidden-desktop>.elementor-element-overlay .elementor-editor-column-settings .elementor-editor-element-setting {
-    background-color: #9400d3;
-    background-image: none;
-}
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile"] .elementor-hidden-mobile>.elementor-element-overlay .elementor-editor-widget-settings .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra>.elementor-element-overlay .elementor-editor-widget-settings .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet"] .elementor-hidden-tablet>.elementor-element-overlay .elementor-editor-widget-settings .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra>.elementor-element-overlay .elementor-editor-widget-settings .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="laptop"] .elementor-hidden-laptop>.elementor-element-overlay .elementor-editor-widget-settings .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen>.elementor-element-overlay .elementor-editor-widget-settings .elementor-editor-element-setting,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="desktop"] .elementor-hidden-desktop>.elementor-element-overlay .elementor-editor-widget-settings .elementor-editor-element-setting {
-    background-color: #9400d3;
-    background-image: none;
-}
-
-
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile"] .elementor-hidden-mobile>.elementor-element-overlay .elementor-editor-section-settings .elementor-editor-element-setting:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra>.elementor-element-overlay .elementor-editor-section-settings .elementor-editor-element-setting:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet"] .elementor-hidden-tablet>.elementor-element-overlay .elementor-editor-section-settings .elementor-editor-element-setting:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra>.elementor-element-overlay .elementor-editor-section-settings .elementor-editor-element-setting:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="laptop"] .elementor-hidden-laptop>.elementor-element-overlay .elementor-editor-section-settings .elementor-editor-element-setting:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen>.elementor-element-overlay .elementor-editor-section-settings .elementor-editor-element-setting:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="desktop"] .elementor-hidden-desktop>.elementor-element-overlay .elementor-editor-section-settings .elementor-editor-element-setting:hover {
-    background-color: #4b0082;
-    background-image: none;
-}
-
-
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile"] .elementor-hidden-mobile>.elementor-element-overlay .elementor-editor-column-settings .elementor-editor-element-setting:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra>.elementor-element-overlay .elementor-editor-column-settings .elementor-editor-element-setting:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet"] .elementor-hidden-tablet>.elementor-element-overlay .elementor-editor-column-settings .elementor-editor-element-setting:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra>.elementor-element-overlay .elementor-editor-column-settings .elementor-editor-element-setting:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="laptop"] .elementor-hidden-laptop>.elementor-element-overlay .elementor-editor-column-settings .elementor-editor-element-setting:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen>.elementor-element-overlay .elementor-editor-column-settings .elementor-editor-element-setting:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="desktop"] .elementor-hidden-desktop>.elementor-element-overlay .elementor-editor-column-settings .elementor-editor-element-setting:hover {
-    background-color: #4b0082;
-    background-image: none;
-}
-
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile"] .elementor-hidden-mobile>.elementor-element-overlay .elementor-editor-widget-settings .elementor-editor-element-setting:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra>.elementor-element-overlay .elementor-editor-widget-settings .elementor-editor-element-setting:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet"] .elementor-hidden-tablet>.elementor-element-overlay .elementor-editor-widget-settings .elementor-editor-element-setting:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra>.elementor-element-overlay .elementor-editor-widget-settings .elementor-editor-element-setting:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="laptop"] .elementor-hidden-laptop>.elementor-element-overlay .elementor-editor-widget-settings .elementor-editor-element-setting:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen>.elementor-element-overlay .elementor-editor-widget-settings .elementor-editor-element-setting:hover,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="desktop"] .elementor-hidden-desktop>.elementor-element-overlay .elementor-editor-widget-settings .elementor-editor-element-setting:hover {
-    background-color: #4b0082;
-    background-image: none;
-}
-
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile"] .elementor-hidden-mobile>.elementor-element-overlay .elementor-editor-element-setting:first-child:before,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra>.elementor-element-overlay .elementor-editor-element-setting:first-child:before,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet"] .elementor-hidden-tablet>.elementor-element-overlay .elementor-editor-element-setting:first-child:before,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra>.elementor-element-overlay .elementor-editor-element-setting:first-child:before,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="laptop"] .elementor-hidden-laptop>.elementor-element-overlay .elementor-editor-element-setting:first-child:before,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen>.elementor-element-overlay .elementor-editor-element-setting:first-child:before,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="desktop"] .elementor-hidden-desktop>.elementor-element-overlay .elementor-editor-element-setting:first-child:before {
-    border-right-color: #9400d3;
-}
-
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile"] .elementor-hidden-mobile>.elementor-element-overlay .elementor-editor-element-setting:last-child:after,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra>.elementor-element-overlay .elementor-editor-element-setting:last-child:after,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet"] .elementor-hidden-tablet>.elementor-element-overlay .elementor-editor-element-setting:last-child:after,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra>.elementor-element-overlay .elementor-editor-element-setting:last-child:after,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="laptop"] .elementor-hidden-laptop>.elementor-element-overlay .elementor-editor-element-setting:last-child:after,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen>.elementor-element-overlay .elementor-editor-element-setting:last-child:after,
-.alternative-responsive-indicator-enabled.elementor-editor-active[data-elementor-device-mode="desktop"] .elementor-hidden-desktop>.elementor-element-overlay .elementor-editor-element-setting:last-child:after {
-    border-left-color: #9400d3;
+body.elementor-editor-active.alternative-responsive-indicator-enabled :is(
+    [data-elementor-device-mode="mobile"] .elementor-hidden-mobile,
+    [data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra,
+    [data-elementor-device-mode="tablet"] .elementor-hidden-tablet,
+    [data-elementor-device-mode="tablet_extra"] .elementor-hidden-tablet_extra,
+    [data-elementor-device-mode="laptop"] .elementor-hidden-laptop,
+    [data-elementor-device-mode="desktop"] .elementor-hidden-desktop,
+    [data-elementor-device-mode="widescreen"] .elementor-hidden-widescreen
+) > .elementor-element-overlay .elementor-editor-element-setting {
+    background-color: #ba006f;
+    color: #fff;
 }

@@ -2,17 +2,14 @@
    Flexible Editor Panel — Admin settings
    ========================================================================== */
 
-:root {
-	--fep-brand-pink: #ec008c;
+#fep-admin {
 	--fep-brand-violet: #8b2bb8;
-	--fep-brand-blue: #303891;
-	--fep-brand-gradient: linear-gradient(135deg, #ec008c 0%, #8b2bb8 48%, #303891 100%);
 	--fep-admin-bg: #f6f7f9;
 	--fep-admin-surface: #ffffff;
 	--fep-admin-ink: #1d2327;
 	--fep-admin-muted: #646970;
 	--fep-admin-border: #dcdcde;
-	--fep-admin-accent: #ec008c;
+	--fep-admin-accent: #a71369;
 	--fep-admin-accent-soft: #fce8f4;
 	--fep-admin-success: #008a20;
 	--fep-admin-radius: 12px;
@@ -23,6 +20,7 @@
 	max-width: 1100px;
 	margin: 20px 20px 40px 0;
 	color: var(--fep-admin-ink);
+	overflow-wrap: anywhere;
 }
 
 /* Keep WP / plugin notices above the custom hero */
@@ -66,8 +64,7 @@
 	width: 56px;
 	height: 56px;
 	flex-shrink: 0;
-	border-radius: 50%;
-	box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+	border-radius: 16%;
 }
 
 #fep-admin .fep-admin__logo img {
@@ -111,7 +108,8 @@
 #fep-admin .fep-admin__badge {
 	display: inline-flex;
 	align-items: center;
-	padding: 4px 10px;
+	padding: 6px 10px;
+	gap: 5px;
 	border: 0;
 	border-radius: 999px;
 	background: rgba(255, 255, 255, 0.12);
@@ -133,49 +131,15 @@
 	box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55);
 }
 
-#fep-admin .fep-admin__hero .button {
-	box-shadow: none;
-}
-
-#fep-admin .fep-admin__notice {
-	display: flex;
-	gap: 12px;
-	align-items: flex-start;
-	margin: 18px 0 0;
-	padding: 16px 18px;
-	border: 1px solid var(--fep-admin-border);
-	border-radius: var(--fep-admin-radius);
-	background: var(--fep-admin-surface);
-	box-shadow: var(--fep-admin-shadow);
-}
-
-#fep-admin .fep-admin__notice .dashicons {
-	margin-top: 2px;
-	color: var(--fep-admin-accent);
-}
-
-#fep-admin .fep-admin__notice--success .dashicons {
-	color: var(--fep-admin-success);
-}
-
-#fep-admin .fep-admin__notice p {
-	margin: 0 0 10px;
-}
-
-#fep-admin .fep-admin__notice strong {
-	display: block;
-	margin-bottom: 4px;
-	font-size: 14px;
-}
+#fep-admin .fep-admin__badge .dashicons { font-size: 15px; width: 15px; height: 15px; }
 
 #fep-admin .fep-admin__tabs {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 6px;
-	margin: 22px 0 0;
+	gap: 12px;
+	margin: 12px 0 0;
 	padding: 0;
-	border: 0;
-	background: transparent;
+	border-bottom: 1px solid #d6d7e3;
 }
 
 #fep-admin .fep-admin__tab.nav-tab {
@@ -183,16 +147,16 @@
 	align-items: center;
 	gap: 6px;
 	margin: 0;
-	padding: 10px 14px;
-	border: 1px solid var(--fep-admin-border);
-	border-radius: 999px;
-	background: var(--fep-admin-surface);
-	color: var(--fep-admin-muted);
+	padding: 16px 10px 14px;
+	border: 0;
+	border-bottom: 3px solid transparent;
+	background: transparent;
+	color: #5d5f73;
 	font-size: 13px;
 	font-weight: 600;
 	line-height: 1.2;
 	box-shadow: none;
-	transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+	scroll-margin-top: 60px;
 }
 
 #fep-admin .fep-admin__tab .dashicons {
@@ -201,17 +165,8 @@
 	height: 16px;
 }
 
-#fep-admin .fep-admin__tab:hover,
-#fep-admin .fep-admin__tab:focus {
-	color: var(--fep-admin-ink);
-	border-color: #b5b5b7;
-}
-
-#fep-admin .fep-admin__tab.nav-tab-active {
-	color: #fff;
-	background: var(--fep-brand-gradient);
-	border-color: transparent;
-}
+#fep-admin .fep-admin__tab.nav-tab-active { border-bottom-color: #753aba; color: #63289f; }
+#fep-admin .fep-admin__tab.nav-tab:hover { color: #592590; background: #eeeaf4; }
 
 #fep-admin .fep-btn,
 #fep-admin a.fep-btn {
@@ -220,7 +175,7 @@
 	justify-content: center;
 	gap: 6px;
 	min-height: 38px;
-	padding: 0 14px;
+	padding: 7px 14px;
 	border-radius: 8px;
 	border: 1px solid transparent;
 	font-size: 13px;
@@ -270,8 +225,8 @@
 
 #fep-admin .fep-btn--primary,
 #fep-admin a.fep-btn--primary {
-	background: var(--fep-brand-gradient);
-	border-color: transparent;
+	background: #6b36b7;
+	border-color: #6530ab;
 	color: #fff;
 	text-shadow: none;
 	box-shadow: none;
@@ -332,22 +287,20 @@
 	gap: 16px;
 }
 
-#fep-admin .fep-card-grid--2 {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 #fep-admin .fep-card {
 	padding: 22px 24px;
-	border: 1px solid var(--fep-admin-border);
+	border: 1px solid #e1e2eb;
 	border-radius: var(--fep-admin-radius);
 	background: var(--fep-admin-surface);
-	box-shadow: var(--fep-admin-shadow);
+	box-shadow: 0 2px 6px #19183006;
 }
 
-#fep-admin .fep-card h2 {
-	margin: 0 0 8px;
-	font-size: 16px;
+#fep-admin .fep-card h2,
+#fep-admin .fep-toolbar h2 {
+	margin: 6px 0;
+	font-size: 19px;
 	line-height: 1.35;
+	letter-spacing: -.3px;
 }
 
 #fep-admin .fep-card h3 {
@@ -364,98 +317,6 @@
 
 #fep-admin .fep-card p:last-child {
 	margin-bottom: 0;
-}
-
-#fep-admin .fep-feature-list {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-#fep-admin .fep-feature-list li {
-	position: relative;
-	margin: 0 0 8px;
-	padding-left: 22px;
-	color: var(--fep-admin-muted);
-	font-size: 13px;
-	line-height: 1.45;
-}
-
-#fep-admin .fep-feature-list li::before {
-	content: '';
-	position: absolute;
-	left: 0;
-	top: 0.45em;
-	width: 8px;
-	height: 8px;
-	border-radius: 50%;
-	background: var(--fep-brand-gradient);
-}
-
-#fep-admin .fep-howto {
-	display: grid;
-	gap: 16px;
-}
-
-#fep-admin .fep-howto__hint {
-	display: flex;
-	align-items: flex-start;
-	gap: 8px;
-	margin-top: 12px !important;
-	padding: 12px 14px;
-	border-radius: 10px;
-	background: var(--fep-admin-accent-soft);
-	color: var(--fep-admin-ink) !important;
-}
-
-#fep-admin .fep-howto__hint .dashicons {
-	color: var(--fep-admin-accent);
-}
-
-#fep-admin .fep-steps {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 12px;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-	counter-reset: none;
-}
-
-#fep-admin .fep-step {
-	display: flex;
-	gap: 14px;
-	align-items: flex-start;
-	padding: 18px 18px 16px;
-	border: 1px solid var(--fep-admin-border);
-	border-radius: var(--fep-admin-radius);
-	background: var(--fep-admin-surface);
-	box-shadow: var(--fep-admin-shadow);
-}
-
-#fep-admin .fep-step__num {
-	flex: 0 0 auto;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 32px;
-	height: 32px;
-	border-radius: 50%;
-	background: var(--fep-brand-gradient);
-	color: #fff;
-	font-size: 13px;
-	font-weight: 700;
-}
-
-#fep-admin .fep-howto__tip {
-	display: flex;
-	gap: 12px;
-	align-items: flex-start;
-}
-
-#fep-admin .fep-howto__tip .dashicons {
-	color: #b45309;
-	margin-top: 2px;
 }
 
 #fep-admin .fep-debug {
@@ -522,20 +383,6 @@
 	white-space: pre-wrap;
 }
 
-#fep-admin .fep-card--pro {
-	background:
-		radial-gradient(420px 180px at 100% 0%, rgba(236, 0, 140, 0.12), transparent 60%),
-		var(--fep-admin-surface);
-}
-
-#fep-admin .fep-card--pro .dashicons-star-filled {
-	color: #d4a017;
-}
-
-#fep-admin .fep-card--pro-active .dashicons-yes-alt {
-	color: var(--fep-admin-success);
-}
-
 /* Modal */
 body.fep-modal-open {
 	overflow: hidden;
@@ -567,6 +414,8 @@ body.fep-modal-open {
 	z-index: 1;
 	width: 100%;
 	max-width: 420px;
+	max-height: 86vh;
+	overflow: auto;
 	padding: 28px 28px 24px;
 	border-radius: 16px;
 	background: #fff;
@@ -764,24 +613,335 @@ body.fep-modal-open {
 	border-top: 1px solid var(--fep-admin-border);
 }
 
-@media screen and (max-width: 900px) {
-	#fep-admin .fep-card-grid,
-	#fep-admin .fep-card-grid--2,
-	#fep-admin .fep-steps {
-		grid-template-columns: 1fr;
-	}
+/* Site overview and tools */
+#fep-admin .fep-commercial {
+	background: linear-gradient(115deg, #fff, #fbf6ff);
+	border-color: #e4d7f0;
 }
 
-@media screen and (max-width: 600px) {
-	#fep-admin.fep-admin {
-		margin-right: 0;
-	}
+#fep-admin .fep-kicker {
+	display: inline-block;
+	font-size: 11px;
+	letter-spacing: 1.2px;
+	text-transform: uppercase;
+	font-weight: 700;
+	color: #7132ad;
+}
 
-	#fep-admin .fep-admin__hero {
-		padding: 22px 18px;
-	}
+#fep-admin .fep-card > p {
+	font-size: 14px;
+	margin: 5px 0 16px;
+	color: #565c6c;
+}
 
-	#fep-admin .fep-admin__title {
-		font-size: 22px;
+#fep-admin .fep-commercial,
+#fep-admin .fep-start {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+#fep-admin .fep-start .fep-btn,
+#fep-admin .fep-commercial-actions {
+	margin-top: auto;
+}
+
+#fep-admin .fep-commercial-actions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px 16px;
+}
+
+#fep-admin .fep-overview { margin: 18px 0; }
+
+#fep-admin .fep-overview dl {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 14px;
+	border-block: 1px solid #ececf0;
+	padding: 18px 0;
+	margin: 16px 0;
+	color: #62687b;
+}
+
+#fep-admin .fep-overview dd {
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.35;
+	margin: 5px 0 0;
+	color: #202034;
+}
+
+#fep-admin .fep-toolbar { margin-bottom: 16px; }
+#fep-admin .fep-toolbar p { margin: 0; color: #545967; max-width: 90ch; }
+
+#fep-admin .fep-feature-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+
+#fep-admin .fep-feature,
+#fep-admin .fep-lesson {
+	background: #fff;
+	border: 1px solid #dedfe9;
+	border-radius: 10px;
+	padding: 18px;
+	scroll-margin-block: 80px 110px;
+}
+
+#fep-admin .fep-feature {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	position: relative;
+}
+
+#fep-admin .fep-feature strong,
+#fep-admin summary {
+	font-weight: 600;
+	font-size: 14px;
+}
+
+#fep-admin .fep-feature label::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+}
+
+#fep-admin .fep-description { flex: 1; min-width: 0; }
+#fep-admin .fep-caption { display: block; color: #575c6b; margin-top: 5px; line-height: 1.5; }
+
+#fep-admin .fep-guide-link,
+#fep-admin summary .dashicons {
+	background: #f1eafb;
+	color: #723cba;
+	padding: 9px;
+	border-radius: 9px;
+	flex-shrink: 0;
+	box-sizing: content-box;
+}
+
+#fep-admin .fep-guide-link {
+	z-index: 1;
+	position: relative;
+	display: flex;
+	text-decoration: none;
+}
+
+#fep-admin .fep-guide-link:hover { background: #e5daf6; }
+#fep-admin .fep-guide-link .dashicons-editor-help {
+	position: absolute;
+	inset-inline-end: -4px;
+	bottom: -4px;
+	background: #fff;
+	border: 1px solid #fff;
+	border-radius: 50%;
+	width: 15px;
+	height: 15px;
+	font-size: 15px;
+}
+
+#fep-admin .fep-pro-pill {
+	display: inline-block;
+	font-size: 10px;
+	font-weight: 700;
+	background: #f7eafa;
+	color: #8f2f96;
+	padding: 1px 5px;
+	border-radius: 4px;
+	vertical-align: 1px;
+	line-height: 16px;
+	margin-inline-start: 5px;
+}
+
+#fep-admin .fep-feature input[role=switch] {
+	appearance: none;
+	display: block;
+	position: relative;
+	background: #71768a;
+	border: 0;
+	box-shadow: none;
+	width: 38px;
+	height: 22px;
+	border-radius: 16px;
+	margin: 2px 0 0;
+	flex-shrink: 0;
+	scroll-margin-block: 185px 40px;
+}
+
+#fep-admin .fep-feature input[role=switch]::before {
+	content: '';
+	margin: 0;
+	position: absolute;
+	top: 3px;
+	inset-inline-start: 3px;
+	display: block;
+	background: white;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+}
+
+#fep-admin .fep-feature input[role=switch]:checked { background: #7139b9; }
+#fep-admin .fep-feature input[role=switch]:checked::before { inset-inline-start: 19px; }
+#fep-admin .fep-feature:hover,
+#fep-admin .fep-feature:focus-within { border-color: #a579c5; }
+#fep-admin .fep-feature.is-locked { background: #fbfbfd; }
+#fep-admin .fep-locked { padding: 5px; color: #6a387f; }
+
+#fep-admin .fep-save-bar {
+	position: sticky;
+	top: 36px;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 12px;
+	padding: 12px 16px;
+	background: #fff;
+	border: 1px solid #dedfe9;
+	border-radius: 12px;
+	box-shadow: 0 3px 14px #19183017;
+}
+
+#fep-admin .fep-save-bar > div { margin-inline-end: auto; color: #545967; }
+#fep-admin .fep-save-bar strong { margin-inline-start: 5px; color: #542391; }
+
+#fep-admin .has-changes::after,
+#fep-admin .fep-licence h2::before {
+	content: '';
+	display: inline-block;
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: #a9590a;
+}
+
+#fep-admin .fep-licence h2::before { margin-inline-end: 8px; vertical-align: 2px; }
+#fep-admin .fep-licence.is-local h2::before { background: #7038bc; }
+#fep-admin .fep-licence.is-active h2::before { background: #178046; }
+
+/* Guided tours */
+#fep-admin .fep-guide-start { margin-bottom: 18px; }
+
+#fep-admin .fep-guide-links {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+#fep-admin .fep-guide-links select {
+	height: 38px;
+	flex: 0 1 340px;
+	min-width: 0;
+	max-width: 100%;
+	text-overflow: ellipsis;
+}
+
+#fep-admin .fep-lesson { padding: 12px 16px; align-self: start; }
+#fep-admin summary { cursor: pointer; scroll-margin-block: 80px; }
+#fep-admin summary .dashicons { vertical-align: middle; margin-inline: 8px 12px; }
+#fep-admin .fep-lesson p { margin: 12px 0 6px; color: #4a4b60; font-size: 14px; }
+#fep-admin .fep-guide-image { display: block; width: 100%; height: auto; margin: 14px 0 0; border-radius: 9px; }
+#fep-admin .fep-lesson .button-link { color: #6930b4; font-weight: 600; text-decoration: none; }
+#fep-admin .fep-lesson .button-link:hover { text-decoration: underline; }
+
+/* Licence and feedback */
+#fep-admin .fep-instance { display: flex; align-items: center; gap: 6px; }
+#fep-admin .fep-key { padding-top: 16px; }
+#fep-admin .fep-licence label { font-weight: 600; }
+#fep-admin .fep-licence input { display: block; width: 100%; margin: 5px 0 8px; min-height: 40px; }
+#fep-admin .fep-licence details { margin-top: 18px; border-top: 1px solid #e1e2eb; }
+#fep-admin .fep-licence summary { margin: 16px 0 12px; }
+#fep-admin .fep-licence [value=release] { color: #8a1b30; border-color: #d7bec2; }
+
+#fep-admin p.fep-result,
+#fep-admin p.fep-warning {
+	border-inline-start: 3px solid #208051;
+	background: #effcf2;
+	padding: 12px 16px;
+	color: #184836;
+}
+
+#fep-admin p.fep-warning { border-color: #b36817; background: #fff6e2; color: #70430e; }
+#fep-admin p.fep-result.is-error { border-color: #cf3f51; background: #ffeff0; color: #812232; }
+#fep-admin .is-pending::after {
+	content: '';
+	display: block;
+	width: 12px;
+	height: 12px;
+	border: 2px solid currentColor;
+	border-top-color: transparent;
+	border-radius: 50%;
+	animation: fep-spin .8s linear infinite;
+}
+
+#fep-admin [hidden] { display: none !important; }
+#fep-admin :is(button, input, summary, a, select, [tabindex]):focus-visible {
+	outline: 2px solid #673dbd;
+	outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+	#fep-admin .fep-card-grid,
+	#fep-admin .fep-feature-grid { grid-template-columns: minmax(0, 1fr); }
+	#fep-admin .fep-overview dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	#fep-admin .fep-admin__tabs { gap: 0; }
+}
+
+@media (max-width: 660px) {
+	#fep-admin.fep-admin { margin: 12px 10px 24px 0; }
+	#fep-admin .fep-card { padding: 16px; }
+	#fep-admin .fep-feature { padding: 14px; gap: 12px; }
+	#fep-admin .fep-admin__hero { padding: 16px; gap: 8px; }
+	#fep-admin .fep-admin__title { font-size: 21px; margin: 0; }
+	#fep-admin .fep-admin__brand { gap: 12px; }
+	#fep-admin .fep-admin__logo { width: 42px; height: 42px; }
+	#fep-admin .fep-admin__subtitle { display: none; }
+	#fep-admin .fep-admin__hero-meta { margin-inline-start: 54px; }
+	#fep-admin .fep-admin__tabs { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); }
+	#fep-admin .fep-admin__tabs::after { display: none; }
+	#fep-admin .fep-admin__tab.nav-tab {
+		grid-column: span 2;
+		justify-content: center;
+		min-height: 44px;
+		padding: 8px 3px;
+		box-sizing: border-box;
+		text-align: center;
+		white-space: normal;
 	}
+	#fep-admin .fep-admin__tab:nth-child(-n+2) { grid-column: span 3; }
+	#fep-admin .fep-admin__tab .dashicons { display: none; }
+	#fep-admin .fep-guide-links > * { width: 100%; }
+	#fep-admin .fep-save-bar { flex-wrap: wrap; gap: 6px; padding: 10px; }
+	#fep-admin .fep-save-bar > div { flex-basis: 100%; text-align: center; }
+	#fep-admin .fep-save-bar .fep-btn { flex: 1 1 0; padding: 6px 8px; }
+	#fep-admin .fep-modal { padding: 12px; }
+	#fep-admin .fep-modal__dialog { box-sizing: border-box; }
+	#fep-admin .fep-debug { grid-template-columns: minmax(0,1fr); }
+}
+
+@media (min-width: 601px) and (max-width: 782px) {
+	#fep-admin .fep-save-bar { top: 50px; }
+}
+
+@media (max-width: 600px) {
+	#fep-admin .fep-save-bar { top: 4px; }
+}
+
+@media (max-height: 430px) {
+	#fep-admin .fep-save-bar { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#fep-admin .fep-modal__dialog,
+	#fep-admin .fep-admin__panel { animation: none; }
+}
+
+@media (forced-colors: active) {
+	#fep-admin .fep-feature input[role=switch] { outline: 1px solid ButtonText; }
+	#fep-admin .fep-feature input[role=switch]::before { background: ButtonText; forced-color-adjust: none; }
 }

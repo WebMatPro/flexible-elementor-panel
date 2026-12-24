@@ -17,10 +17,10 @@ final class Repository
 		$stored = get_user_meta($user_id, Defaults::META_KEY, true);
 		$stored = is_array($stored) ? $stored : [];
 
-		$merged = array_merge(Defaults::values(), $stored);
+		$merged = array_replace(Defaults::values(), array_intersect_key(Defaults::normalize_keys($stored), Defaults::values()));
 		$merged = Defaults::normalize_keys($merged);
 
-		return Api::filter_settings($merged);
+		return \FEP\Modules::apply(Api::filter_settings($merged));
 	}
 
 	public static function get_current(): array
@@ -78,7 +78,8 @@ final class Repository
 		$current = is_array($current) ? $current : [];
 
 		// Prefer current Elementor/FEP prefs over legacy when keys overlap.
-		$merged = array_merge($legacy, $current);
+		$legacy = array_intersect_key($legacy, Defaults::values());
+		$merged = array_merge(Defaults::normalize_keys($legacy), Defaults::normalize_keys($current));
 		$merged = Defaults::normalize_keys($merged);
 
 		update_user_meta($user_id, Defaults::META_KEY, $merged);
