@@ -73,6 +73,15 @@ An administrator can disable tools for the site. Enabling a tool again restores 
 == Changelog ==
 
 = 3.0.0 =
+
+**A major milestone for FEP**
+
+Thank you to everyone who has followed Flexible Editor Panel as it has grown. Every time you reported a bug, suggested an improvement or showed us how you work in Elementor, you helped shape this release.
+
+With 3.0.0, we’ve rebuilt the panel controls and added Focus mode, guided tours and a new dashboard to the free plugin.
+
+We’re also happy to introduce **FEP Pro**, an optional, more advanced edition for professionals. You can save workspaces for different tasks, preview a page on a second screen and choose which elements your clients can edit.
+
 * Added Focus mode to the editor toolbar and the FEP Tools menu.
 * Rebuilt the panel controls for smoother dragging, resizing, docking and folding.
 * Fixed scrollbar mirroring when the panel floats on the right side of the editor.
