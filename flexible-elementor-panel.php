@@ -12,9 +12,9 @@
  * License URI:         http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain:         flexible-elementor-panel
  * Domain Path:         /languages
- * Requires PHP:        8.1
+ * Requires PHP:        7.4
  * Requires at least:   5.9
- * Elementor tested up to: 4.4.3
+ * Elementor tested up to: 4.4.4
  * Elementor Pro tested up to: 4.4.3
  */
 

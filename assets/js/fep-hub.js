@@ -199,6 +199,22 @@
         place(popup,trigger());
         if (!touring) popup.querySelector('.fh-row')?.focus({preventScroll:true});
     }
+    function proInfo() {
+        const link = node('a', 'fh-row fh-pro-info');
+        link.href = cfg.proInfo.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.setAttribute('aria-label', [text.explorePro, text.proHighlights, text.newTab].join('. '));
+        link.title = text.newTab;
+        const logo = mark();
+        logo.src = cfg.proInfo.logo;
+        const copy = node('span', 'fh-pro-copy');
+        copy.append(node('strong', '', text.explorePro), node('small', '', text.proHighlights));
+        const arrow = node('span', 'fh-pro-arrow', '↗');
+        arrow.setAttribute('aria-hidden', 'true');
+        link.append(logo, copy, arrow);
+        return link;
+    }
     function menu(touring = false) {
         closeMenu();
         popup = node('section','fh-ui fh-menu');
@@ -229,6 +245,7 @@
             const paused = progress[track]?.status === 'paused';
             popup.append(row(track,text[track+'Title'],() => tour(track),paused ? text.resume : text.start));
         });
+        if (!pro && !touring && cfg.proInfo) popup.append(proInfo());
         document.body.append(popup);
         trigger()?.setAttribute('aria-expanded','true');
         place(popup,trigger());

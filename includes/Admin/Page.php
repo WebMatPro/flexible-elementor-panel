@@ -14,7 +14,7 @@ if (! defined('ABSPATH')) {
 final class Page
 {
 	private const PAGE_SLUG = 'fep-options';
-	private const ASSET_VERSION = FEP_VERSION . '.4';
+	private const ASSET_VERSION = FEP_VERSION . '.5';
 
 	public function register(): void
 	{
@@ -410,14 +410,22 @@ final class Page
 	private function pro_card(): void
 	{
 		$installed = has_action('fep/admin_tab_license');
-		$status = apply_filters('fep/pro_status', __('Get Pro for €29 a year', 'flexible-elementor-panel'));
+		$status = apply_filters('fep/pro_status', __('From €29 a year', 'flexible-elementor-panel'));
 		$has_guide = $installed && Api::is_pro() && isset(Modules::catalog()['client']);
 		?>
 		<article class="fep-card fep-commercial">
-			<img width="48" height="48" style="float:inline-end;margin-inline-start:12px" src="<?php echo esc_url(FEP_URL . 'assets/images/fep-pro.svg'); ?>" alt="Flexible Editor Panel Pro" />
-			<span class="fep-kicker">FEP PRO · <?php echo esc_html($status); ?></span>
-			<h2><?php esc_html_e('A simpler Elementor editor for your clients', 'flexible-elementor-panel'); ?></h2>
-			<p><?php esc_html_e('With Client View, show your writers just headings, text and images. Save a separate view for landing pages. Preview each view and assign it to yourself or your team.', 'flexible-elementor-panel'); ?></p>
+			<div class="fep-intro">
+				<img width="46" height="46" src="<?php echo esc_url(FEP_URL . 'assets/images/fep-pro.svg'); ?>" alt="" />
+				<div>
+					<span class="fep-kicker">FEP Pro · <?php echo esc_html($status); ?></span>
+					<h2><?php esc_html_e('A simpler Elementor editor for your clients', 'flexible-elementor-panel'); ?></h2>
+				</div>
+			</div>
+			<ul class="fep-benefits">
+				<li><span class="dashicons dashicons-screenoptions" aria-hidden="true"></span><?php esc_html_e('Choose which widgets each client sees with Client View.', 'flexible-elementor-panel'); ?></li>
+				<li><span class="dashicons dashicons-layout" aria-hidden="true"></span><?php esc_html_e('Save panel layouts and switch between workspaces.', 'flexible-elementor-panel'); ?></li>
+				<li><span class="dashicons dashicons-desktop" aria-hidden="true"></span><?php esc_html_e('Preview changes on a second screen as you edit.', 'flexible-elementor-panel'); ?></li>
+			</ul>
 			<div class="fep-commercial-actions">
 				<?php if ($has_guide) : ?>
 					<a href="#fep-tab-guides" data-open-guide="client" class="fep-btn fep-btn--soft"><?php esc_html_e('Client View guide', 'flexible-elementor-panel'); ?> →</a>
@@ -425,7 +433,7 @@ final class Page
 				<?php if ($installed) : ?>
 					<a href="#fep-tab-license"><?php esc_html_e('Manage licence', 'flexible-elementor-panel'); ?> →</a>
 				<?php else : ?>
-					<a href="https://webmat.pro/flexible-editor-panel-for-elementor/" target="_blank" rel="noopener noreferrer" class="fep-btn fep-btn--soft"><?php esc_html_e('Explore Pro', 'flexible-elementor-panel'); ?> →</a>
+					<a href="https://webmat.pro/flexible-editor-panel-for-elementor/" target="_blank" rel="noopener noreferrer" class="fep-btn fep-btn--soft"><?php esc_html_e('Explore Pro', 'flexible-elementor-panel'); ?> <span aria-hidden="true">↗</span></a>
 				<?php endif; ?>
 			</div>
 		</article>
@@ -438,13 +446,26 @@ final class Page
 		?>
 		<div class="fep-card-grid fep-card-grid--2">
 			<section class="fep-card fep-start">
-				<span class="fep-kicker"><?php esc_html_e('Getting started', 'flexible-elementor-panel'); ?></span>
-				<h2><?php esc_html_e('Find FEP in the editor', 'flexible-elementor-panel'); ?></h2>
+				<div class="fep-intro">
+					<img width="46" height="46" src="<?php echo esc_url(FEP_URL . 'assets/images/fep-mark.svg'); ?>" alt="" />
+					<div>
+						<span class="fep-kicker"><?php esc_html_e('Getting started', 'flexible-elementor-panel'); ?></span>
+						<h2><?php esc_html_e('Find FEP in the editor', 'flexible-elementor-panel'); ?></h2>
+					</div>
+				</div>
 				<p><?php esc_html_e('Edit a page with Elementor and select the FEP logo in the top bar. You can move the panel immediately or start a guided tour.', 'flexible-elementor-panel'); ?></p>
 				<a href="#fep-tab-guides" class="fep-btn fep-btn--primary"><?php esc_html_e('Choose a tour', 'flexible-elementor-panel'); ?> →</a>
 			</section>
 			<?php $this->pro_card(); ?>
 		</div>
+		<section class="fep-card fep-review">
+			<span class="dashicons dashicons-heart" aria-hidden="true"></span>
+			<div>
+				<h2><?php esc_html_e('Has FEP made editing easier for you?', 'flexible-elementor-panel'); ?></h2>
+				<p><?php esc_html_e('Tell us which feature you use most. A few words help other Elementor users discover FEP and guide what we build next. Thank you!', 'flexible-elementor-panel'); ?></p>
+			</div>
+			<a href="https://wordpress.org/support/plugin/flexible-elementor-panel/reviews/#new-post" target="_blank" rel="noopener noreferrer" class="fep-btn fep-btn--soft"><?php esc_html_e('Leave a review on WordPress.org', 'flexible-elementor-panel'); ?> <span aria-hidden="true">↗</span></a>
+		</section>
 		<section class="fep-card fep-overview">
 			<h2><?php esc_html_e('On this site', 'flexible-elementor-panel'); ?></h2>
 			<dl>

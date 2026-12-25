@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Flexible Editor Panel 3.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexible-"
 "elementor-panel\n"
-"POT-Creation-Date: 2026-12-22T12:37:45+00:00\n"
+"POT-Creation-Date: 2026-12-25T09:51:02+00:00\n"
 "PO-Revision-Date: 2026-12-11 12:27+0000\n"
 "Last-Translator: WebMat <contact@webmat.pro>\n"
 "Language-Team: Chinese (Simplified) <contact@webmat.pro>\n"
@@ -57,13 +57,12 @@ msgid "Settings"
 msgstr "设置"
 
 #: includes/Admin/Page.php:46 includes/Admin/Page.php:125
-#: includes/Admin/Page.php:492
+#: includes/Admin/Page.php:515
 msgid "Guides"
 msgstr ""
 
 #: includes/Admin/Page.php:55 includes/Admin/Page.php:56
-#: includes/Admin/Page.php:143 includes/Admin/Page.php:153
-#: includes/Assets.php:102 includes/Notices.php:26 includes/Requirements.php:47
+#: includes/Notices.php:26 includes/Requirements.php:47
 #: includes/Requirements.php:64 includes/Requirements.php:82
 msgid "Flexible Editor Panel"
 msgstr "Flexible Editor Panel"
@@ -179,7 +178,7 @@ msgstr ""
 msgid "FEP settings tabs"
 msgstr "FEP 设置选项卡"
 
-#: includes/Admin/Page.php:240 includes/Assets.php:148
+#: includes/Admin/Page.php:240 includes/Assets.php:151
 msgid "Cancel"
 msgstr "取消"
 
@@ -188,7 +187,7 @@ msgid "Confirm"
 msgstr "确认"
 
 #: includes/Admin/Page.php:246 includes/Admin/Page.php:276
-#: includes/Admin/Page.php:284 includes/Assets.php:129
+#: includes/Admin/Page.php:284 includes/Assets.php:132
 msgid "Close"
 msgstr "关闭"
 
@@ -197,207 +196,226 @@ msgid "Plugin information"
 msgstr ""
 
 #: includes/Admin/Page.php:413
-msgid "Get Pro for €29 a year"
-msgstr "每年 29 欧元即可使用 Pro"
+msgid "From €29 a year"
+msgstr "每年 29 欧元起"
 
-#: includes/Admin/Page.php:418
+#: includes/Admin/Page.php:421
 msgid "A simpler Elementor editor for your clients"
 msgstr "为客户简化 Elementor 编辑器"
 
-#: includes/Admin/Page.php:419
-msgid ""
-"With Client View, show your writers just headings, text and images. Save a "
-"separate view for landing pages. Preview each view and assign it to yourself "
-"or your team."
-msgstr ""
-"使用 Client View，让撰稿人只看到标题、文本和图片组件。为着陆页单独保存一个视"
-"图。预览各个视图，再将其分配给自己或团队成员。"
+#: includes/Admin/Page.php:425
+msgid "Choose which widgets each client sees with Client View."
+msgstr "通过客户视图选择每位客户可以看到的小工具。"
 
-#: includes/Admin/Page.php:422
+#: includes/Admin/Page.php:426
+msgid "Save panel layouts and switch between workspaces."
+msgstr "保存面板布局，随时切换工作区。"
+
+#: includes/Admin/Page.php:427
+msgid "Preview changes on a second screen as you edit."
+msgstr "编辑时在第二块屏幕上实时预览更改。"
+
+#: includes/Admin/Page.php:431
 msgid "Client View guide"
 msgstr "Client View 指南"
 
-#: includes/Admin/Page.php:425
+#: includes/Admin/Page.php:434
 msgid "Manage licence"
 msgstr "管理许可证"
 
-#: includes/Admin/Page.php:427
+#: includes/Admin/Page.php:436
 msgid "Explore Pro"
 msgstr "了解 Pro"
 
-#: includes/Admin/Page.php:440
+#: includes/Admin/Page.php:452
 msgid "Getting started"
 msgstr ""
 
-#: includes/Admin/Page.php:441
+#: includes/Admin/Page.php:453
 msgid "Find FEP in the editor"
 msgstr ""
 
-#: includes/Admin/Page.php:442
+#: includes/Admin/Page.php:456
 msgid ""
 "Edit a page with Elementor and select the FEP logo in the top bar. You can "
 "move the panel immediately or start a guided tour."
 msgstr ""
 
-#: includes/Admin/Page.php:443
+#: includes/Admin/Page.php:457
 msgid "Choose a tour"
 msgstr ""
 
-#: includes/Admin/Page.php:448
+#: includes/Admin/Page.php:464
+msgid "Has FEP made editing easier for you?"
+msgstr "FEP 让您在 Elementor 中编辑起来更轻松了吗？"
+
+#: includes/Admin/Page.php:465
+msgid ""
+"Tell us which feature you use most. A few words help other Elementor users "
+"discover FEP and guide what we build next. Thank you!"
+msgstr ""
+"请告诉我们您最常用的功能。您的几句话能帮助更多用户发现 FEP，也能让我们知道下"
+"一步该改进什么。谢谢！"
+
+#: includes/Admin/Page.php:467
+msgid "Leave a review on WordPress.org"
+msgstr "在 WordPress.org 上撰写评价"
+
+#: includes/Admin/Page.php:470
 msgid "On this site"
 msgstr ""
 
-#: includes/Admin/Page.php:452
+#: includes/Admin/Page.php:474
 msgid "Not active"
 msgstr ""
 
-#: includes/Admin/Page.php:453 includes/Admin/Page.php:478
+#: includes/Admin/Page.php:475 includes/Admin/Page.php:501
 msgid "Available features"
 msgstr ""
 
-#: includes/Admin/Page.php:455
+#: includes/Admin/Page.php:477
 msgid "Manage features"
 msgstr ""
 
-#: includes/Admin/Page.php:457
+#: includes/Admin/Page.php:479
 msgid "Run diagnostics"
 msgstr ""
 
-#: includes/Admin/Page.php:458
+#: includes/Admin/Page.php:480
 msgid "Support forum"
 msgstr ""
 
-#: includes/Admin/Page.php:470
+#: includes/Admin/Page.php:493
 msgid "Features for this site"
 msgstr ""
 
-#: includes/Admin/Page.php:471
+#: includes/Admin/Page.php:494
 msgid ""
 "Choose which tools editors can use. Turning off a feature keeps their "
 "preferences. Reload open editors to apply changes."
 msgstr ""
 
-#: includes/Admin/Page.php:474
+#: includes/Admin/Page.php:497
 msgid "Site features saved."
 msgstr ""
 
-#: includes/Admin/Page.php:479
+#: includes/Admin/Page.php:502
 msgid "You have unsaved changes."
 msgstr ""
 
-#: includes/Admin/Page.php:481
+#: includes/Admin/Page.php:504
 msgid "Discard changes"
 msgstr ""
 
-#: includes/Admin/Page.php:482
+#: includes/Admin/Page.php:505
 msgid "Save changes"
 msgstr ""
 
 #. translators: %s: name of the feature.
-#: includes/Admin/Page.php:491
+#: includes/Admin/Page.php:514
 #, php-format
 msgid "Guide for %s"
 msgstr ""
 
-#: includes/Admin/Page.php:504
+#: includes/Admin/Page.php:527
 msgid "Activation required"
 msgstr ""
 
-#: includes/Admin/Page.php:504 includes/Admin/Page.php:595
+#: includes/Admin/Page.php:527 includes/Admin/Page.php:618
 msgid "Activate Pro to use this feature"
 msgstr ""
 
-#: includes/Admin/Page.php:563
+#: includes/Admin/Page.php:586
 msgid "Learn by doing"
 msgstr ""
 
-#: includes/Admin/Page.php:564
+#: includes/Admin/Page.php:587
 msgid ""
 "Choose a recent document to explore the controls. The guide will never "
 "publish or change the page content."
 msgstr ""
 
-#: includes/Admin/Page.php:565
+#: includes/Admin/Page.php:588
 msgid "Preparing the list of documents…"
 msgstr ""
 
-#: includes/Admin/Page.php:567
+#: includes/Admin/Page.php:590
 msgid "Unable to load documents."
 msgstr ""
 
-#: includes/Admin/Page.php:568 includes/Assets.php:135
+#: includes/Admin/Page.php:591 includes/Assets.php:138
 msgid "Try again"
 msgstr ""
 
-#: includes/Admin/Page.php:571
+#: includes/Admin/Page.php:594
 msgid ""
 "No editable Elementor document was found. Open a page with Elementor, then "
 "return here to start a tour."
 msgstr ""
 
-#: includes/Admin/Page.php:572
+#: includes/Admin/Page.php:595
 msgid "Open a page in Elementor"
 msgstr ""
 
-#: includes/Admin/Page.php:575
+#: includes/Admin/Page.php:598
 msgid "Choose an Elementor document"
 msgstr ""
 
-#: includes/Admin/Page.php:576
+#: includes/Admin/Page.php:599
 msgid "Start FEP tour"
 msgstr ""
 
-#: includes/Admin/Page.php:578
+#: includes/Admin/Page.php:601
 msgid "Start Pro tour"
 msgstr ""
 
-#: includes/Admin/Page.php:597
+#: includes/Admin/Page.php:620
 msgid "Disabled on this site"
 msgstr ""
 
-#: includes/Admin/Page.php:599 includes/Assets.php:130
+#: includes/Admin/Page.php:622 includes/Assets.php:133
 msgid "Show me"
 msgstr ""
 
-#: includes/Admin/Page.php:615
+#: includes/Admin/Page.php:638
 msgid "Inspect current options"
 msgstr "检查当前选项"
 
-#: includes/Admin/Page.php:616
+#: includes/Admin/Page.php:639
 msgid ""
 "Review your browser, site and FEP settings. Check the report before sharing "
 "it with support. Your licence key is excluded."
 msgstr ""
 
-#: includes/Admin/Page.php:623
+#: includes/Admin/Page.php:646
 msgid "Check options"
 msgstr "检查选项"
 
-#: includes/Admin/Page.php:630
+#: includes/Admin/Page.php:653
 msgid "Copy"
 msgstr "复制"
 
-#: includes/Admin/Page.php:634
+#: includes/Admin/Page.php:657
 msgid "Save to .txt"
 msgstr "保存为 .txt"
 
-#: includes/Admin/Page.php:646
+#: includes/Admin/Page.php:669
 msgid "Reset panel layout"
 msgstr "重置面板布局"
 
-#: includes/Admin/Page.php:647
+#: includes/Admin/Page.php:670
 msgid "Clears position and size from this browser’s local storage only."
 msgstr "仅清除此浏览器本地存储中的位置和大小。"
 
-#: includes/Admin/Page.php:652
+#: includes/Admin/Page.php:675
 msgid "Reset position / size"
 msgstr "重置位置 / 大小"
 
-#: includes/Admin/Page.php:660 includes/Admin/Page.php:666
+#: includes/Admin/Page.php:683 includes/Admin/Page.php:689
 msgid "Reset FEP preferences"
 msgstr "重置 FEP 偏好设置"
 
-#: includes/Admin/Page.php:661
+#: includes/Admin/Page.php:684
 msgid ""
 "Removes only FEP keys from Elementor user preferences. Other Elementor "
 "settings stay intact."
@@ -428,192 +446,200 @@ msgstr ""
 msgid "Preferences"
 msgstr ""
 
-#: includes/Assets.php:104 includes/Modules.php:24
+#: includes/Assets.php:104 includes/Assets.php:117
+msgid "Discover FEP Pro"
+msgstr ""
+
+#: includes/Assets.php:105
+msgid "Client View, Widget Manager and Second Screen"
+msgstr "客户视图、组件管理器和第二屏幕"
+
+#: includes/Assets.php:106
+msgid "Opens in a new tab"
+msgstr "在新标签页中打开"
+
+#: includes/Assets.php:107 includes/Modules.php:24
 msgid "Focus mode"
 msgstr "专注模式"
 
-#: includes/Assets.php:105
+#: includes/Assets.php:108
 msgid "Tools"
 msgstr "工具"
 
-#: includes/Assets.php:106
+#: includes/Assets.php:109
 msgid "Open Tools"
 msgstr "打开工具"
 
-#: includes/Assets.php:107
+#: includes/Assets.php:110
 msgid ""
 "Restore the default panel size and position. Your page and saved workspaces "
 "stay unchanged."
 msgstr "恢复面板的默认大小和位置。页面和已保存的工作区保持不变。"
 
-#: includes/Assets.php:108
+#: includes/Assets.php:111
 msgid "Select Reset in Tools, then confirm or cancel."
 msgstr "在工具中选择重置，然后确认或取消。"
 
-#: includes/Assets.php:109
+#: includes/Assets.php:112
 msgid "Open these preferences"
 msgstr ""
 
-#: includes/Assets.php:110
+#: includes/Assets.php:113
 msgid "Try this tool"
 msgstr ""
 
-#: includes/Assets.php:111
+#: includes/Assets.php:114
 msgid "Resume here from the FEP menu."
 msgstr ""
 
-#: includes/Assets.php:112
+#: includes/Assets.php:115
 msgid "Guided tours"
 msgstr ""
 
-#: includes/Assets.php:113
+#: includes/Assets.php:116
 msgid "Get to know FEP"
 msgstr ""
 
-#: includes/Assets.php:114
-msgid "Discover FEP Pro"
-msgstr ""
-
-#: includes/Assets.php:115
+#: includes/Assets.php:118
 msgid ""
 "Make the panel fit your workflow. Take a quick tour of the controls in your "
 "editor."
 msgstr ""
 
-#: includes/Assets.php:117
+#: includes/Assets.php:120
 msgid ""
 "Start with Client View. Choose the widgets your clients need, then try their "
 "editor before handing over the site."
 msgstr ""
 "从 Client View 开始。选择客户需要的组件，在交付网站之前先试用他们的编辑器。"
 
-#: includes/Assets.php:118
+#: includes/Assets.php:121
 msgid ""
 "Save your favourite layouts, curate the widget list and preview your work on "
 "another screen."
 msgstr ""
 
-#: includes/Assets.php:119
+#: includes/Assets.php:122
 msgid "Fold and restore"
 msgstr ""
 
-#: includes/Assets.php:120
+#: includes/Assets.php:123
 msgid ""
 "Use the arrow on the panel header to fold the panel. Click the title to "
 "expand it again."
 msgstr "使用面板标题栏的箭头折叠面板。点击标题再次展开。"
 
-#: includes/Assets.php:121
+#: includes/Assets.php:124
 msgid "Start tour"
 msgstr ""
 
-#: includes/Assets.php:122
+#: includes/Assets.php:125
 msgid "Resume"
 msgstr ""
 
-#: includes/Assets.php:123
+#: includes/Assets.php:126
 msgid "Skip"
 msgstr ""
 
-#: includes/Assets.php:124
+#: includes/Assets.php:127
 msgid "Next"
 msgstr ""
 
-#: includes/Assets.php:125
+#: includes/Assets.php:128
 msgid "Back"
 msgstr ""
 
-#: includes/Assets.php:126
+#: includes/Assets.php:129
 msgid "Finish"
 msgstr ""
 
-#: includes/Assets.php:127
+#: includes/Assets.php:130
 msgid "Remind me later"
 msgstr ""
 
-#: includes/Assets.php:128
+#: includes/Assets.php:131
 msgid "Pause tour"
 msgstr ""
 
-#: includes/Assets.php:131
+#: includes/Assets.php:134
 msgid "Active"
 msgstr ""
 
-#: includes/Assets.php:132
+#: includes/Assets.php:135
 msgid "Inactive"
 msgstr ""
 
-#: includes/Assets.php:133
+#: includes/Assets.php:136
 msgid "Editor tools"
 msgstr ""
 
-#: includes/Assets.php:134
+#: includes/Assets.php:137
 msgid "Open"
 msgstr ""
 
-#: includes/Assets.php:136
+#: includes/Assets.php:139
 msgid "Progress could not be saved."
 msgstr ""
 
-#: includes/Assets.php:137
+#: includes/Assets.php:140
 msgid "Tour complete. Replay it anytime from the FEP menu."
 msgstr ""
 
-#: includes/Assets.php:138
+#: includes/Assets.php:141
 msgid "Open the widgets panel to see this control."
 msgstr ""
 
-#: includes/Assets.php:139
+#: includes/Assets.php:142
 msgid "Shortcut"
 msgstr ""
 
-#: includes/Assets.php:140
+#: includes/Assets.php:143
 msgid "Free"
 msgstr ""
 
-#: includes/Assets.php:141
+#: includes/Assets.php:144
 msgid "Pro"
 msgstr ""
 
 #. translators: 1: current step, 2: total steps.
-#: includes/Assets.php:143
+#: includes/Assets.php:146
 #, php-format
 msgid "Step %1$d of %2$d"
 msgstr ""
 
-#: includes/Assets.php:144
+#: includes/Assets.php:147
 msgid "Exit"
 msgstr "退出"
 
-#: includes/Assets.php:145
+#: includes/Assets.php:148
 msgid "Reset Panel"
 msgstr "重置面板"
 
-#: includes/Assets.php:146
+#: includes/Assets.php:149
 msgid "Reset panel position and size?"
 msgstr "重置面板位置和大小？"
 
-#: includes/Assets.php:147
+#: includes/Assets.php:150
 msgid "Reset"
 msgstr "重置"
 
-#: includes/Assets.php:149
+#: includes/Assets.php:152
 msgid "Expand panel"
 msgstr ""
 
-#: includes/Assets.php:150
+#: includes/Assets.php:153
 msgid "Collapse Vertical"
 msgstr "垂直折叠"
 
-#: includes/Assets.php:151
+#: includes/Assets.php:154
 msgid "Collapse categories"
 msgstr "折叠分类"
 
-#: includes/Assets.php:152
+#: includes/Assets.php:155
 msgid "Expand categories"
 msgstr "展开分类"
 
-#: includes/Assets.php:153
+#: includes/Assets.php:156
 msgid "FEP Settings"
 msgstr "FEP 设置"
 
@@ -739,19 +765,21 @@ msgstr ""
 
 #: includes/Settings/Controls.php:43 includes/Settings/Controls.php:55
 #: includes/Settings/Controls.php:67 includes/Settings/Controls.php:90
-#: includes/Settings/Controls.php:99 includes/Settings/Controls.php:112
-#: includes/Settings/Controls.php:132 includes/Settings/Controls.php:141
-#: includes/Settings/Controls.php:166 includes/Settings/Controls.php:178
-#: includes/Settings/Controls.php:190 includes/Settings/Controls.php:202
+#: includes/Settings/Controls.php:99 includes/Settings/Controls.php:108
+#: includes/Settings/Controls.php:121 includes/Settings/Controls.php:141
+#: includes/Settings/Controls.php:150 includes/Settings/Controls.php:175
+#: includes/Settings/Controls.php:187 includes/Settings/Controls.php:199
+#: includes/Settings/Controls.php:211
 msgid "On"
 msgstr "开"
 
 #: includes/Settings/Controls.php:44 includes/Settings/Controls.php:56
 #: includes/Settings/Controls.php:68 includes/Settings/Controls.php:91
-#: includes/Settings/Controls.php:100 includes/Settings/Controls.php:113
-#: includes/Settings/Controls.php:133 includes/Settings/Controls.php:142
-#: includes/Settings/Controls.php:167 includes/Settings/Controls.php:179
-#: includes/Settings/Controls.php:191 includes/Settings/Controls.php:203
+#: includes/Settings/Controls.php:100 includes/Settings/Controls.php:109
+#: includes/Settings/Controls.php:122 includes/Settings/Controls.php:142
+#: includes/Settings/Controls.php:151 includes/Settings/Controls.php:176
+#: includes/Settings/Controls.php:188 includes/Settings/Controls.php:200
+#: includes/Settings/Controls.php:212
 msgid "Off"
 msgstr "关"
 
@@ -809,96 +837,116 @@ msgstr ""
 msgid "When the panel is on the right, move its scrollbar to the left."
 msgstr ""
 
-#: includes/Settings/Controls.php:107
+#: includes/Settings/Controls.php:105
+msgid "Automatic RTL preview"
+msgstr "自动从右向左预览"
+
+#: includes/Settings/Controls.php:106
+msgid ""
+"Move the panel to the right to preview the page from right to left. Move it "
+"back to restore the original direction."
+msgstr ""
+"将面板移到右侧，即可以从右向左的方向预览页面。将面板移回左侧即可恢复原来的阅"
+"读方向。"
+
+#: includes/Settings/Controls.php:116
 msgid "FEP - Exit Button"
 msgstr "FEP - 退出按钮"
 
-#: includes/Settings/Controls.php:110
+#: includes/Settings/Controls.php:119
 msgid "Show Exit Icon"
 msgstr "显示退出图标"
 
-#: includes/Settings/Controls.php:118
+#: includes/Settings/Controls.php:127
 msgid "Exit Destination"
 msgstr "退出目标"
 
-#: includes/Settings/Controls.php:121
+#: includes/Settings/Controls.php:130
 msgid "View Page"
 msgstr "查看页面"
 
-#: includes/Settings/Controls.php:122
+#: includes/Settings/Controls.php:131
 msgid "Edit Page (WP)"
 msgstr "编辑页面（WP）"
 
-#: includes/Settings/Controls.php:123
+#: includes/Settings/Controls.php:132
 msgid "Post / Page List"
 msgstr "文章 / 页面列表"
 
-#: includes/Settings/Controls.php:124
+#: includes/Settings/Controls.php:133
 msgid "Admin Dashboard"
 msgstr "管理后台"
 
-#: includes/Settings/Controls.php:125
+#: includes/Settings/Controls.php:134
 msgid "Elementor Library"
 msgstr "Elementor 模板库"
 
-#: includes/Settings/Controls.php:130
+#: includes/Settings/Controls.php:139
 msgid "Open in New Tab"
 msgstr "在新标签页打开"
 
-#: includes/Settings/Controls.php:138
+#: includes/Settings/Controls.php:147
 msgid "Save Before Exit"
 msgstr "退出前保存"
 
-#: includes/Settings/Controls.php:139
+#: includes/Settings/Controls.php:148
 msgid ""
 "Save the current document before leaving. Drafts remain drafts. If saving "
 "fails, the editor stays open."
 msgstr ""
 
-#: includes/Settings/Controls.php:149
+#: includes/Settings/Controls.php:158
 msgid "FEP - Responsive Options"
 msgstr "FEP - 响应式选项"
 
-#: includes/Settings/Controls.php:153
+#: includes/Settings/Controls.php:162
 msgid ""
 "Choose how to display elements hidden on the current device. These options "
 "only affect the editor preview."
 msgstr ""
 
-#: includes/Settings/Controls.php:160
+#: includes/Settings/Controls.php:169
 msgid "Hide Responsive Elements"
 msgstr "隐藏响应式元素"
 
-#: includes/Settings/Controls.php:161
+#: includes/Settings/Controls.php:170
 msgid ""
 "Completely hides elements that are set to hide in the current responsive "
 "mode."
 msgstr "完全隐藏在当前响应式模式下设置为隐藏的元素。"
 
-#: includes/Settings/Controls.php:172
+#: includes/Settings/Controls.php:181
 msgid "Edit inside hidden containers"
 msgstr ""
 
-#: includes/Settings/Controls.php:173
+#: includes/Settings/Controls.php:182
 msgid ""
 "Select elements inside hidden sections and containers directly on the canvas."
 msgstr ""
 
-#: includes/Settings/Controls.php:184
+#: includes/Settings/Controls.php:193
 msgid "Disable Responsive Overlays"
 msgstr "禁用响应式遮罩"
 
-#: includes/Settings/Controls.php:185
+#: includes/Settings/Controls.php:194
 msgid "Remove the grayed-out overlay from responsive-hidden elements."
 msgstr "移除响应式隐藏元素上的灰色遮罩。"
 
-#: includes/Settings/Controls.php:196
+#: includes/Settings/Controls.php:205
 msgid "Alternative Responsive Indicator"
 msgstr "备用响应式指示器"
 
-#: includes/Settings/Controls.php:197
+#: includes/Settings/Controls.php:206
 msgid "Highlight hidden elements with coloured handles and a dashed outline."
 msgstr ""
+
+#~ msgid ""
+#~ "With Client View, show your writers just headings, text and images. Save "
+#~ "a separate view for landing pages. Preview each view and assign it to "
+#~ "yourself or your team."
+#~ msgstr ""
+#~ "使用 Client View，让撰稿人只看到标题、文本和图片组件。为着陆页单独保存一个"
+#~ "视图。预览各个视图，再将其分配给自己或团队成员。"
 
 #~ msgid "Press Escape or click Focus again to return to the editor."
 #~ msgstr "按 Esc 键或再次点击专注模式即可返回编辑器。"

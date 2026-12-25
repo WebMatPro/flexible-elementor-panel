@@ -1,5 +1,6 @@
 import { dispatch, enabled, setting } from '../config.js';
-import { asSnapshot, constrainLayout, limits, moveLayout, resizeLayout } from './geometry.js';
+import { asSnapshot, constrainLayout, isPanelOnRight, limits, moveLayout, resizeLayout } from './geometry.js';
+import { setPreviewRtl } from './preview-direction.js';
 
 function attr(node, name, value) {
     if (node && node.getAttribute(name) !== String(value)) node.setAttribute(name, value);
@@ -14,6 +15,7 @@ export function createPanel(storage, categories) {
     let saved = storage.read('panel');
     let panel, observer, gesture, frame, title, grip, previous;
     let collapsed = false;
+    let onRight = false;
     let fold, headerObserver;
     const active = () => enabled('panel') && panel?.isConnected;
     const nativeSide = () => window.FEP?.rtl === true || window.FEP?.rtl === '1' || document.documentElement.dir === 'rtl' ? 'right' : 'left';
@@ -38,14 +40,15 @@ export function createPanel(storage, categories) {
 
     // Only the moving edges change during gestures. Keep scrollbar measurement,
     // settings and accessibility updates out of the pointer-move loop.
-    function draw({ width, height, left, top, dockedSide: side }) {
+    function draw(position, screen) {
+        const { width, height, left, top, dockedSide: side } = position;
         attr(document.body, 'data-fep-dock', side || 'float');
         pixels(document.body, '--fep-width', width);
         pixels(panel, '--fep-top', top);
         pixels(panel, '--fep-left', left);
         pixels(panel, '--fep-height', height);
         panel.classList.toggle('in-move', !side);
-        panel.classList.toggle('fep-rtl-tools', side === 'right' && setting('rtl_force_mode'));
+        panel.classList.toggle('fep-rtl-tools', setting('rtl_force_mode') && isPanelOnRight(position, screen.width));
     }
 
     function centerTitle(draggable) {
@@ -63,8 +66,18 @@ export function createPanel(storage, categories) {
         }
     }
 
+    function syncPreviewDirection() {
+        const preview = document.getElementById('elementor-preview-iframe')?.contentDocument;
+        const showRtl = active() && onRight && setting('fep_auto_rtl') &&
+            !document.body.classList.contains('elementor-editor-preview') && !window.FEPFocus?.active();
+        setPreviewRtl(preview, showRtl);
+    }
+
     function update(position, screen) {
-        draw(position);
+        draw(position, screen);
+        // Change the canvas only after the gesture ends, including workspace restores.
+        onRight = isPanelOnRight(position, screen.width);
+        syncPreviewDirection();
         const { width, height, dockedSide } = position;
         const draggable = setting('draggable_panel');
         document.body.classList.toggle('fep-folded', collapsed);
@@ -103,7 +116,7 @@ export function createPanel(storage, categories) {
             if (!gesture) refresh();
             else if (gesture.next) {
                 attr(panel, 'data-fep-snap', gesture.snap);
-                draw(gesture.next);
+                draw(gesture.next, gesture.screen);
             }
         });
     }
@@ -367,7 +380,7 @@ export function createPanel(storage, categories) {
     }
 
     return {
-        mount, refresh, applyLayout, getLayout: () => getLayout(), dock, reset, toggleVertical, changed,
+        mount, refresh, syncPreviewDirection, applyLayout, getLayout: () => getLayout(), dock, reset, toggleVertical, changed,
         hasSavedLayout: () => !!(saved?.width || saved?.dockedSide || categories.hasSaved()),
         isCollapsed: () => collapsed,
         getDockedTop: () => viewport().top,

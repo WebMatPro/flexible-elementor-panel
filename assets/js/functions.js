@@ -167,6 +167,9 @@
     const max = Math.min(680, Math.max(0, viewport.width - (floating ? 0 : 20)));
     return { min: Math.min(250, max), max };
   };
+  function isPanelOnRight({ dockedSide, left, width }, viewportWidth) {
+    return dockedSide ? dockedSide === "right" : left + width / 2 > viewportWidth / 2;
+  }
   function constrainLayout(input, viewport) {
     const { width: screen, height: bottom, top: bar, defaultSide, defaultWidth } = viewport;
     const available = Math.max(0, bottom - bar);
@@ -213,6 +216,34 @@
     return Object.fromEntries(Object.entries(layout).map(([field, value]) => [field, String(value)]));
   }
 
+  // src/js/functions/preview-direction.js
+  var originals = /* @__PURE__ */ new WeakMap();
+  function setPreviewRtl(doc, active) {
+    if (!doc?.body) return;
+    const root = doc.documentElement;
+    const classes = doc.body.classList;
+    const saved = originals.get(doc);
+    if (active) {
+      if (saved || root.dir === "rtl" || doc.defaultView?.elementorFrontend?.config?.is_rtl === true) return;
+      originals.set(doc, {
+        dir: root.getAttribute("dir"),
+        rtl: classes.contains("rtl"),
+        ltr: classes.contains("ltr")
+      });
+      root.setAttribute("data-fep-rtl-preview", "");
+      root.setAttribute("dir", "rtl");
+      classes.remove("ltr");
+      classes.add("rtl");
+    } else if (saved) {
+      root.removeAttribute("data-fep-rtl-preview");
+      if (saved.dir === null) root.removeAttribute("dir");
+      else root.setAttribute("dir", saved.dir);
+      classes.toggle("rtl", saved.rtl);
+      classes.toggle("ltr", saved.ltr);
+      originals.delete(doc);
+    }
+  }
+
   // src/js/functions/panel.js
   function attr(node, name, value) {
     if (node && node.getAttribute(name) !== String(value)) node.setAttribute(name, value);
@@ -225,6 +256,7 @@
     let saved = storage2.read("panel");
     let panel2, observer, gesture, frame, title, grip, previous;
     let collapsed = false;
+    let onRight = false;
     let fold, headerObserver;
     const active = () => enabled("panel") && panel2?.isConnected;
     const nativeSide = () => window.FEP?.rtl === true || window.FEP?.rtl === "1" || document.documentElement.dir === "rtl" ? "right" : "left";
@@ -246,14 +278,15 @@
     function changed(source, position) {
       dispatch("fep:geometry-changed", { geometry: getLayout(position), source });
     }
-    function draw({ width, height, left, top, dockedSide: side }) {
+    function draw(position, screen) {
+      const { width, height, left, top, dockedSide: side } = position;
       attr(document.body, "data-fep-dock", side || "float");
       pixels(document.body, "--fep-width", width);
       pixels(panel2, "--fep-top", top);
       pixels(panel2, "--fep-left", left);
       pixels(panel2, "--fep-height", height);
       panel2.classList.toggle("in-move", !side);
-      panel2.classList.toggle("fep-rtl-tools", side === "right" && setting("rtl_force_mode"));
+      panel2.classList.toggle("fep-rtl-tools", setting("rtl_force_mode") && isPanelOnRight(position, screen.width));
     }
     function centerTitle(draggable) {
       if (!title?.offsetWidth) return;
@@ -267,8 +300,15 @@
         title.style.setProperty("--fep-title-padding", padding);
       }
     }
+    function syncPreviewDirection() {
+      const preview = document.getElementById("elementor-preview-iframe")?.contentDocument;
+      const showRtl = active() && onRight && setting("fep_auto_rtl") && !document.body.classList.contains("elementor-editor-preview") && !window.FEPFocus?.active();
+      setPreviewRtl(preview, showRtl);
+    }
     function update(position, screen) {
-      draw(position);
+      draw(position, screen);
+      onRight = isPanelOnRight(position, screen.width);
+      syncPreviewDirection();
       const { width, height, dockedSide } = position;
       const draggable = setting("draggable_panel");
       document.body.classList.toggle("fep-folded", collapsed);
@@ -304,7 +344,7 @@
         if (!gesture) refresh();
         else if (gesture.next) {
           attr(panel2, "data-fep-snap", gesture.snap);
-          draw(gesture.next);
+          draw(gesture.next, gesture.screen);
         }
       });
     }
@@ -555,6 +595,7 @@
     return {
       mount,
       refresh,
+      syncPreviewDirection,
       applyLayout,
       getLayout: () => getLayout(),
       dock,
@@ -1060,6 +1101,7 @@
   function applyPreview() {
     const body = document.getElementById("elementor-preview-iframe")?.contentDocument?.body;
     if (!body) return;
+    panel.syncPreviewDirection();
     const responsive = enabled("responsive");
     const hide = responsive && setting("hide_elements_responsive");
     body.classList.toggle("hide-elements-responsive", hide);

@@ -4,7 +4,7 @@ Donate link: https://www.paypal.me/webmatpro
 Tags: elementor, elementor addon, elementor editor, elementor panel, editor
 Requires at least: 5.9
 Tested up to: 7.2
-Requires PHP: 8.1
+Requires PHP: 7.4
 Stable tag: 3.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -20,6 +20,7 @@ Open the purple FEP icon in Elementor to change your preferences or follow a gui
 = What you can do with the free plugin =
 
 * **Move and resize.** Drag the title bar to float the panel, pull a corner to resize it, or move it to either edge to dock it.
+* **Automatic RTL switching.** Turn on Automatic RTL preview and move the panel to the right to see the page from right to left. Move it back to restore the original direction. This only affects your editor preview. You can mirror the panel scrollbar separately.
 * **Fold the panel.** Use the arrows in the header to leave just the title bar. Drag it out of the way, then click the title to expand it.
 * **Preview in Focus mode.** Hide the panel, Structure and editing outlines together. Switch back from the toolbar or press Escape.
 * **Organise widget categories.** Drag a category heading to reorder it. The button next to the search field folds or expands all categories.
@@ -42,7 +43,7 @@ Flexible Editor Panel for Elementor is an independent plugin by WebMat. For clar
 
 = Do I need Elementor Pro? =
 
-No. The free version of Elementor is enough. FEP requires WordPress 5.9 or later and PHP 8.1 or later.
+No. The free version of Elementor is enough. FEP Free requires WordPress 5.9 or later, Elementor 3.21 or later and PHP 7.4 or later.
 
 = How do I get the panel back? =
 
@@ -58,7 +59,7 @@ An administrator can disable tools for the site. Enabling a tool again restores 
 
 = What does FEP Pro add? =
 
-<a href="https://webmat.pro/flexible-editor-panel-for-elementor/" target="_blank" rel="noopener noreferrer">Flexible Editor Panel Pro</a> adds Client View, Widget Manager, workspaces, panel sync, keyboard shortcuts, a second-screen preview and import/export. It runs alongside Flexible Editor Panel for Elementor 3.0.0 or later.
+<a href="https://webmat.pro/flexible-editor-panel-for-elementor/" target="_blank" rel="noopener noreferrer">Flexible Editor Panel Pro</a> lets you choose which widgets each client sees, save workspaces and preview changes on a second screen. It also includes panel sync, keyboard shortcuts and import/export. Pro requires PHP 8.1 or later and runs alongside Flexible Editor Panel for Elementor 3.0.0 or later.
 
 == Screenshots ==
 
@@ -67,18 +68,22 @@ An administrator can disable tools for the site. Enabling a tool again restores 
 3. Open the FEP menu, explore the Tools submenu and find your panel preferences.
 4. Collapse all widget categories, drag Basic above Layout and expand it again.
 5. Follow the guided tour as it highlights the panel controls, folding and Focus mode.
+6. Enable Automatic RTL preview, drag the panel to the right and watch the page switch to right-to-left. Drag it back to restore the original layout.
 
 == Changelog ==
 
 = 3.0.0 =
 * Added Focus mode to the editor toolbar and the FEP Tools menu.
 * Rebuilt the panel controls for smoother dragging, resizing, docking and folding.
+* Fixed scrollbar mirroring when the panel floats on the right side of the editor.
+* Restored automatic RTL switching as a separate, optional preview setting.
+* Fixed a white strip beside the panel in RTL preview when an image carousel overflowed its container.
 * Added illustrated guides, interactive tours and a dashboard for managing tools across the site.
 * Improved layout persistence and protected recent edits from delayed editor updates.
 * Migrated preferences per user while keeping earlier settings available.
 * Added accent colours and kept light and dark mode under Elementor’s control.
 * Fixed duplicate toolbar controls and improved administrator diagnostics.
-* Raised the minimum requirements to PHP 8.1 and Elementor 3.21.
+* Kept support for PHP 7.4 and Elementor 3.21.
 
 = 2.6.1 =
 * Fix: Corrected FEP header icon injection placement across Elementor header variants
@@ -435,4 +440,4 @@ An administrator can disable tools for the site. Enabling a tool again restores 
 == Upgrade Notice ==
 
 = 3.0.0 =
-Requires PHP 8.1 and Elementor 3.21 or later. Open the purple FEP menu to review your layout and try Focus mode.
+Requires PHP 7.4 or later and Elementor 3.21 or later. Open the purple FEP menu to review your layout and try Focus mode.

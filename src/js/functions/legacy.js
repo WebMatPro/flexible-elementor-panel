@@ -15,6 +15,7 @@ window.FEPFocus = createFocus(storage, panel);
 function applyPreview() {
     const body = document.getElementById('elementor-preview-iframe')?.contentDocument?.body;
     if (!body) return;
+    panel.syncPreviewDirection();
     const responsive = enabled('responsive');
     const hide = responsive && setting('hide_elements_responsive');
     body.classList.toggle('hide-elements-responsive', hide);

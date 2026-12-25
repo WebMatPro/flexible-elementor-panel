@@ -70,7 +70,7 @@ final class Modules
 	{
 		$settings['fep_modules'] = self::flags();
 		foreach ([
-			'panel' => ['draggable_panel','display_vertical_collaspe_icon','display_vertical_collapse_icon','display_reset_icon','rtl_force_mode'],
+			'panel' => ['draggable_panel','display_vertical_collaspe_icon','display_vertical_collapse_icon','display_reset_icon','rtl_force_mode','fep_auto_rtl'],
 			'categories' => ['minimize_category_space'],
 			'appearance' => ['use_grid_ruler'],
 			'exit' => ['display_exit_icon','exit_save'],

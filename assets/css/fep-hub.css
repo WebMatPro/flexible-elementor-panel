@@ -69,6 +69,20 @@
 .fh-caption {color:var(--fh-muted);font-size:11px;font-weight:600;letter-spacing:.04em}
 .fh-menu .fh-caption {padding:9px 10px 3px;text-transform:uppercase;border-top:1px solid var(--fh-line);margin-top:5px}
 .fh-tour {width:340px;padding:16px 18px 17px;z-index:100012}
+.fh-menu a.fh-pro-info {
+    box-sizing:border-box; margin-top:7px; padding:10px; border-radius:8px;
+    color:var(--fh-ink); text-decoration:none; line-height:1.35;
+    background:color-mix(in srgb,#9250db 9%,var(--e-a-bg-default,#fff));
+}
+.fh-menu a.fh-pro-info:is(:hover,:focus-visible) {
+    background:color-mix(in srgb,#9250db 16%,var(--e-a-bg-default,#fff)); color:var(--fh-ink);
+}
+.fh-menu .fh-pro-info:focus-visible {outline:2px solid #9777e5;outline-offset:-2px}
+.fh-pro-info .fh-logo {width:32px;height:32px}
+.fh-pro-copy {min-width:0;overflow-wrap:anywhere}
+.fh-pro-copy strong {font-weight:600}
+.fh-pro-copy small {display:block;margin-top:3px;color:var(--fh-muted);font-size:12px}
+.fh-pro-arrow {margin-inline-start:auto;font-size:18px;font-weight:600}
 .fh-tour .fh-head {font-size:14px}
 .fh-meter {display:flex;gap:4px;margin:15px 0 18px}
 .fh-meter span {background:var(--fh-line);height:3px;flex:1;border-radius:4px}

@@ -1,4 +1,16 @@
 /* Only apply to the active editor iframe, never the published document. */
+/* Keep the native scrollbar on the left without reserving a second gutter
+   beside the right-hand panel. Leave the site's own RTL layout alone. */
+html[data-fep-rtl-preview] {
+    scrollbar-gutter: auto !important;
+}
+
+/* Swiper sizes slides from the available width. As a flex item its wrapper
+   must be able to shrink below the combined width of all those slides. */
+html.elementor-html .elementor-widget-image-carousel > .elementor-widget-container {
+    min-width: 0;
+}
+
 body.elementor-editor-active.hide-elements-responsive :is(
     [data-elementor-device-mode="mobile"] .elementor-hidden-mobile,
     [data-elementor-device-mode="mobile_extra"] .elementor-hidden-mobile_extra,

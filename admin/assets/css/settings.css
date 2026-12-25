@@ -641,6 +641,65 @@ body.fep-modal-open {
 	align-items: flex-start;
 }
 
+#fep-admin .fep-intro {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 12px;
+}
+
+#fep-admin .fep-intro img {
+	flex: none;
+	width: 46px;
+	height: 46px;
+}
+
+#fep-admin .fep-intro h2 { margin: 3px 0 0; }
+
+#fep-admin .fep-benefits {
+	display: grid;
+	gap: 8px;
+	margin: 5px 0 18px;
+	color: #565c6c;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+#fep-admin .fep-benefits li {
+	display: flex;
+	gap: 10px;
+	margin: 0;
+}
+
+#fep-admin .fep-benefits .dashicons {
+	flex: none;
+	color: #7132ad;
+	font-size: 18px;
+	line-height: 21px;
+}
+
+#fep-admin .fep-review {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) fit-content(34%);
+	align-items: center;
+	gap: 16px;
+	margin-top: 18px;
+}
+
+#fep-admin .fep-review .dashicons {
+	width: 46px;
+	height: 46px;
+	border-radius: 50%;
+	color: var(--fep-admin-accent);
+	background: var(--fep-admin-accent-soft);
+	font-size: 23px;
+	line-height: 46px;
+}
+
+#fep-admin .fep-review h2 { margin: 0 0 4px; font-size: 17px; }
+#fep-admin .fep-review p { color: #565c6c; text-wrap: balance; }
+#fep-admin .fep-review a.fep-btn { color: #6430a2; border-color: #dac6f2; }
+
 #fep-admin .fep-start .fep-btn,
 #fep-admin .fep-commercial-actions {
 	margin-top: auto;
@@ -886,6 +945,8 @@ body.fep-modal-open {
 }
 
 @media (max-width: 900px) {
+	#fep-admin .fep-review { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+	#fep-admin .fep-review a.fep-btn { grid-column: 2; justify-self: start; }
 	#fep-admin .fep-card-grid,
 	#fep-admin .fep-feature-grid { grid-template-columns: minmax(0, 1fr); }
 	#fep-admin .fep-overview dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -893,6 +954,7 @@ body.fep-modal-open {
 }
 
 @media (max-width: 660px) {
+	#fep-admin .fep-review a.fep-btn { grid-column: 1 / -1; justify-self: stretch; }
 	#fep-admin.fep-admin { margin: 12px 10px 24px 0; }
 	#fep-admin .fep-card { padding: 16px; }
 	#fep-admin .fep-feature { padding: 14px; gap: 12px; }

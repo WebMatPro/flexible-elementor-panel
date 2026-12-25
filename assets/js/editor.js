@@ -28,6 +28,7 @@
     "display_vertical_collaspe_icon",
     "display_vertical_collapse_icon",
     "rtl_force_mode",
+    "fep_auto_rtl",
     "display_exit_icon",
     "exit_link_point",
     "exit_link_new_tab",

@@ -5,7 +5,7 @@ const panel = window.FEPPanel;
 const fields = new Set([
     'draggable_panel', 'use_grid_ruler', 'minimize_category_space', 'editor_skin',
     'display_vertical_collaspe_icon', 'display_vertical_collapse_icon',
-    'rtl_force_mode', 'display_exit_icon', 'exit_link_point', 'exit_link_new_tab', 'exit_save',
+    'rtl_force_mode', 'fep_auto_rtl', 'display_exit_icon', 'exit_link_point', 'exit_link_new_tab', 'exit_save',
     'hide_elements_responsive', 'disable_obscured_elements_responsive',
     'maintain_obscured_elements_responsive', 'alternative_responsive_indicator',
 ]);

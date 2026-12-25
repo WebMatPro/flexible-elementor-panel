@@ -101,6 +101,15 @@ final class Controls
 							'return_value' => 'yes',
 							'default'      => 'yes',
 						],
+						'fep_auto_rtl' => [
+							'label'        => __('Automatic RTL preview', 'flexible-elementor-panel'),
+							'description'  => __('Move the panel to the right to preview the page from right to left. Move it back to restore the original direction.', 'flexible-elementor-panel'),
+							'type'         => Controls_Manager::SWITCHER,
+							'label_on'     => __('On', 'flexible-elementor-panel'),
+							'label_off'    => __('Off', 'flexible-elementor-panel'),
+							'return_value' => 'yes',
+							'default'      => '',
+						],
 					],
 				],
 				'fep_settings_exit' => [
@@ -212,7 +221,7 @@ final class Controls
 		$sections = &$controls[Controls_Manager::TAB_SETTINGS];
 		$panel = &$sections['fep_settings_panel']['controls'];
 		foreach ([
-			'panel' => ['draggable_panel', 'display_vertical_collaspe_icon', 'rtl_force_mode'],
+			'panel' => ['draggable_panel', 'display_vertical_collaspe_icon', 'rtl_force_mode', 'fep_auto_rtl'],
 			'categories' => ['minimize_category_space'],
 			'appearance' => ['use_grid_ruler', 'editor_skin'],
 		] as $module => $keys) {

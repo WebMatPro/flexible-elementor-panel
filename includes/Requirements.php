@@ -10,7 +10,7 @@ if (! defined('ABSPATH')) {
 
 final class Requirements
 {
-	public const MINIMUM_PHP_VERSION       = '8.1';
+	public const MINIMUM_PHP_VERSION       = '7.4';
 	public const MINIMUM_ELEMENTOR_VERSION = '3.21.0';
 
 	public static function check(): bool

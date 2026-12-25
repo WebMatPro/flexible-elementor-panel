@@ -4,9 +4,10 @@ import assert from 'node:assert/strict';
 import { normalizeConfig } from './config.js';
 import { createFocus } from './functions/focus.js';
 import { createStorage } from './storage.js';
-import { constrainLayout, asSnapshot, limits, moveLayout, resizeLayout } from './functions/geometry.js';
+import { constrainLayout, asSnapshot, isPanelOnRight, limits, moveLayout, resizeLayout } from './functions/geometry.js';
 import { exit, exitUrl } from './functions/exit.js';
 import { watchWidgetPreview } from './editor/preview.js';
+import { setPreviewRtl } from './functions/preview-direction.js';
 
 const viewport = { width: 1440, height: 900, top: 48, defaultWidth: 300, defaultSide: 'left' };
 test('a docked layout follows the viewport and an explicit side wins over stale coordinates', () => {
@@ -66,6 +67,57 @@ test('resize keeps a floating panel anchored at both viewport boundaries', () =>
     assert.equal(smaller.left, initial.left);
     assert.equal(smaller.top, initial.top);
     assert.deepEqual(resizeLayout(smaller, 1000, 1000, viewport), initial);
+});
+
+test('scrollbar mirroring follows the floating panel centre and either dock', () => {
+    const right = constrainLayout({ dockedSide: 'right', width: 300 }, viewport);
+    const centre = moveLayout(right, -570, 0, viewport);
+    assert.equal(isPanelOnRight(right, viewport.width), true);
+    assert.equal(isPanelOnRight({ ...right, dockedSide: 'left' }, viewport.width), false);
+    assert.equal(isPanelOnRight(centre, viewport.width), false);
+    assert.equal(isPanelOnRight(moveLayout(centre, 1, 0, viewport), viewport.width), true);
+    assert.equal(isPanelOnRight(moveLayout(centre, -1, 0, viewport), viewport.width), false);
+    assert.equal(isPanelOnRight(resizeLayout(centre, 60, 0, viewport), viewport.width), true);
+});
+
+test('RTL preview restores each document exactly, including missing and native RTL directions', () => {
+    function preview(dir, initial) {
+        const values = new Set(initial);
+        const classList = {
+            contains: name => values.has(name),
+            add: name => values.add(name),
+            remove: name => values.delete(name),
+            toggle: (name, state) => state ? values.add(name) : values.delete(name),
+        };
+        const documentElement = {
+            dir, getAttribute(name) { return this[name]; },
+            setAttribute(name, value) { this[name] = value; },
+            removeAttribute(name) { this[name] = null; },
+        };
+        return { documentElement, body: { classList }, values };
+    }
+    const docs = [preview(null, []), preview('ltr', ['ltr']), preview('auto', []), preview('rtl', ['rtl'])];
+    const native = preview(null, ['rtl']);
+    native.defaultView = { elementorFrontend: { config: { is_rtl: true } } };
+    setPreviewRtl(native, true);
+    assert.equal(native.documentElement.dir, null);
+    assert.equal(native.documentElement['data-fep-rtl-preview'], undefined);
+    setPreviewRtl(native, false);
+    assert.deepEqual([...native.values], ['rtl']);
+    for (const doc of docs) {
+        setPreviewRtl(doc, true);
+        setPreviewRtl(doc, true);
+        assert.equal(doc.documentElement.dir, 'rtl');
+        assert.equal(doc.documentElement['data-fep-rtl-preview'], doc === docs[3] ? undefined : '');
+        assert.deepEqual([...doc.values], ['rtl']);
+        doc.values.add('unrelated');
+    }
+    docs.forEach(doc => setPreviewRtl(doc, false));
+    assert.ok(docs.every(doc => doc.documentElement['data-fep-rtl-preview'] == null));
+    assert.deepEqual(docs.map(doc => doc.documentElement.dir), [null, 'ltr', 'auto', 'rtl']);
+    assert.deepEqual(docs.map(doc => [...doc.values].sort()), [
+        ['unrelated'], ['ltr', 'unrelated'], ['unrelated'], ['rtl', 'unrelated'],
+    ]);
 });
 
 test('right-docked resize is mirrored and accessible limits follow narrow viewports', () => {

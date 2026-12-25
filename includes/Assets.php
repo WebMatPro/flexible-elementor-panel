@@ -12,7 +12,7 @@ if (! defined('ABSPATH')) {
 
 final class Assets
 {
-	private const ASSET_VERSION = FEP_VERSION . '.9';
+	private const ASSET_VERSION = FEP_VERSION . '.14';
 
 	public function register(): void
 	{
@@ -101,6 +101,9 @@ final class Assets
 			'reorder_category' => __('Reorder category', 'flexible-elementor-panel'),
 			'menu' => $has_pro ? 'Flexible Editor Panel Pro' : 'Flexible Editor Panel for Elementor',
 			'settings' => __('Preferences', 'flexible-elementor-panel'),
+			'explorePro' => __('Discover FEP Pro', 'flexible-elementor-panel'),
+			'proHighlights' => __('Client View, Widget Manager and Second Screen', 'flexible-elementor-panel'),
+			'newTab' => __('Opens in a new tab', 'flexible-elementor-panel'),
 			'focus' => __('Focus mode', 'flexible-elementor-panel'),
 			'tools' => __('Tools', 'flexible-elementor-panel'),
 			'toolsOpen' => __('Open Tools', 'flexible-elementor-panel'),
@@ -156,7 +159,13 @@ final class Assets
 		wp_enqueue_script('fep-editor');
 		wp_enqueue_style('fep-hub', FEP_URL . 'assets/css/fep-hub.css', ['fep-editor'], self::ASSET_VERSION);
 		wp_enqueue_script('fep-hub', FEP_URL . 'assets/js/fep-hub.js', ['fep-editor'], self::ASSET_VERSION, true);
+		$language = substr(determine_locale(), 0, 2);
+		$prefix = in_array($language, ['fr', 'de', 'es', 'it'], true) ? $language . '/' : '';
 		wp_localize_script('fep-hub', 'fepHubConfig', [
+			'proInfo' => $has_pro ? null : [
+				'url' => 'https://webmat.pro/' . $prefix . 'flexible-editor-panel-for-elementor/',
+				'logo' => FEP_URL . 'assets/images/fep-pro.svg?ver=' . self::ASSET_VERSION,
+			],
 			'modules' => $modules,
 			'logo' => $has_pro && defined('FEP_PRO_URL') && defined('FEP_PRO_PATH') && is_file(FEP_PRO_PATH . 'assets/images/fep-pro.svg')
 				? FEP_PRO_URL . 'assets/images/fep-pro.svg?ver=' . FEP_PRO_VERSION

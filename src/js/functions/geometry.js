@@ -8,6 +8,11 @@ export const limits = (viewport, floating) => {
     return { min: Math.min(250, max), max };
 };
 
+// A floating panel belongs to the half of the editor containing its centre.
+export function isPanelOnRight({ dockedSide, left, width }, viewportWidth) {
+    return dockedSide ? dockedSide === 'right' : left + width / 2 > viewportWidth / 2;
+}
+
 /** Convert both saved Free positions and Pro snapshots to the current viewport. */
 export function constrainLayout(input, viewport) {
     const { width: screen, height: bottom, top: bar, defaultSide, defaultWidth } = viewport;

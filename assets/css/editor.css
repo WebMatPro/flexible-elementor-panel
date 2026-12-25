@@ -80,15 +80,20 @@ body[data-fep-dock] #elementor-panel.fep-draggable #elementor-panel-header-title
     opacity: 1;
     color: var(--fep-skin-accent);
 }
-body[data-fep-dock] #elementor-panel.fep-rtl-tools #elementor-panel-content-wrapper {
-    direction: rtl;
-}
+/* Elementor's PerfectScrollbar has a separate rail. Keep the editor's text
+   direction intact and leave the outer four pixels to the resize handle. */
 body[data-fep-dock] #elementor-panel.fep-rtl-tools #elementor-panel-content-wrapper > .ps__rail-y {
     left: 0 !important;
     right: auto !important;
 }
-body[data-fep-dock] #elementor-panel.fep-rtl-tools #elementor-panel-content-wrapper > * { direction: ltr; }
-html[dir=rtl] body[data-fep-dock] #elementor-panel.fep-rtl-tools #elementor-panel-content-wrapper > * { direction: rtl; }
+body[data-fep-dock] #elementor-panel.fep-rtl-tools #elementor-panel-content-wrapper > .ps__rail-y > .ps__thumb-y {
+    left: 4px;
+    right: auto;
+}
+/* Native scrollbars follow the scroll container's direction. */
+body[data-fep-dock] #elementor-panel.fep-rtl-tools #elementor-panel-content-wrapper:not(.ps) { direction: rtl; }
+body[data-fep-dock] #elementor-panel.fep-rtl-tools #elementor-panel-content-wrapper:not(.ps) > * { direction: ltr; }
+html[dir=rtl] body[data-fep-dock] #elementor-panel.fep-rtl-tools #elementor-panel-content-wrapper:not(.ps) > * { direction: rtl; }
 body[data-fep-dock] #elementor-mode-switcher { left: 100%; right: auto; --direction-multiplier: 1; }
 body[data-fep-dock=right] #elementor-mode-switcher { left: auto; right: 100%; --direction-multiplier: -1; }
 
