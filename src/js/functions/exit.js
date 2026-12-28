@@ -4,17 +4,26 @@ let saving = false;
 
 export function exitUrl() {
     const point = window.fepConfig?.exit_link_point || 'front';
-    const urls = window.FEP?.exitUrls || {};
+    const fep = window.FEP || {};
+    const urls = fep.exitUrls || {};
     const current = new URL(window.location.href);
-    const base = current.href.split('wp-admin/')[0] + 'wp-admin/';
+    const site = current.href.split('wp-admin/')[0];
+    const base = site + 'wp-admin/';
     const document = window.elementor?.documents?.getCurrent?.();
-    const id = Number(document?.id || current.searchParams.get('post'));
-    const changed = id && id !== Number(current.searchParams.get('post'));
-    const permalink = document?.config?.urls?.permalink || urls.front || window.FEP?.Permalink || '/';
+    const links = document?.config?.urls || {};
+    const urlId = current.searchParams.get('post');
+    const id = Number(document?.id || document?.config?.id || urlId);
+    // Elementor also rewrites ?post= when switching documents without a reload.
+    // Only the initial document can reuse its PHP-generated edit and list links.
+    const changed = id && id !== Number(fep.postId || urlId);
+    const permalink = links.permalink || (changed
+        ? links.wp_preview || site + '?p=' + id
+        : urls.front || fep.Permalink || '/');
     if (point === 'front') return permalink;
-    if (!changed && Object.hasOwnProperty.call(urls, point) && urls[point]) return urls[point];
-    if (point === 'edit' && id) return base + 'post.php?post=' + id + '&action=edit';
-    if (point === 'list') return base + 'edit.php?post_type=' + encodeURIComponent(document?.config?.post_type || window.FEP?.PostType || 'post');
+    const perDocument = point === 'edit' || point === 'list';
+    if ((!changed || !perDocument) && Object.hasOwnProperty.call(urls, point) && urls[point]) return urls[point];
+    if (point === 'edit' && id) return links.exit_to_dashboard || base + 'post.php?post=' + id + '&action=edit';
+    if (point === 'list') return links.all_post_type || base + 'edit.php?post_type=' + encodeURIComponent(document?.config?.post_type || fep.PostType || 'post');
     if (point === 'elementor_library') return base + 'edit.php?post_type=elementor_library';
     if (point === 'admin_dashboard') return base;
     return permalink;

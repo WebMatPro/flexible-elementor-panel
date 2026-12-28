@@ -179,7 +179,8 @@
     let side = input.dockedSide;
     if (!["left", "right"].includes(side)) {
       const left2 = number(input.left, null);
-      side = left2 === null ? defaultSide : left2 + width >= screen - 5 ? "right" : "left";
+      const oldRightDock = input.inMove === "0" && left2 > 0 && number(input.right, 0) > left2;
+      side = left2 === null ? defaultSide : oldRightDock || left2 + width >= screen - 5 ? "right" : "left";
     }
     const height = floating ? clamp(number(input.height, Math.round(available * 0.7)), 260, available) : available;
     const top = floating ? clamp(number(input.top, bar + 24), bar, bottom - (viewport.foldedHeight || height)) : bar;
@@ -855,17 +856,22 @@
   var saving = false;
   function exitUrl() {
     const point = window.fepConfig?.exit_link_point || "front";
-    const urls = window.FEP?.exitUrls || {};
+    const fep = window.FEP || {};
+    const urls = fep.exitUrls || {};
     const current = new URL(window.location.href);
-    const base = current.href.split("wp-admin/")[0] + "wp-admin/";
+    const site = current.href.split("wp-admin/")[0];
+    const base = site + "wp-admin/";
     const document2 = window.elementor?.documents?.getCurrent?.();
-    const id = Number(document2?.id || current.searchParams.get("post"));
-    const changed = id && id !== Number(current.searchParams.get("post"));
-    const permalink = document2?.config?.urls?.permalink || urls.front || window.FEP?.Permalink || "/";
+    const links = document2?.config?.urls || {};
+    const urlId = current.searchParams.get("post");
+    const id = Number(document2?.id || document2?.config?.id || urlId);
+    const changed = id && id !== Number(fep.postId || urlId);
+    const permalink = links.permalink || (changed ? links.wp_preview || site + "?p=" + id : urls.front || fep.Permalink || "/");
     if (point === "front") return permalink;
-    if (!changed && Object.hasOwnProperty.call(urls, point) && urls[point]) return urls[point];
-    if (point === "edit" && id) return base + "post.php?post=" + id + "&action=edit";
-    if (point === "list") return base + "edit.php?post_type=" + encodeURIComponent(document2?.config?.post_type || window.FEP?.PostType || "post");
+    const perDocument = point === "edit" || point === "list";
+    if ((!changed || !perDocument) && Object.hasOwnProperty.call(urls, point) && urls[point]) return urls[point];
+    if (point === "edit" && id) return links.exit_to_dashboard || base + "post.php?post=" + id + "&action=edit";
+    if (point === "list") return links.all_post_type || base + "edit.php?post_type=" + encodeURIComponent(document2?.config?.post_type || fep.PostType || "post");
     if (point === "elementor_library") return base + "edit.php?post_type=elementor_library";
     if (point === "admin_dashboard") return base;
     return permalink;

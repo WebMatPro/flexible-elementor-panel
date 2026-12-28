@@ -21,25 +21,7 @@ final class Defaults
 	 */
 	public static function keys(): array
 	{
-		return [
-			'draggable_panel',
-			'use_grid_ruler',
-			'minimize_category_space',
-			'editor_skin',
-			'display_vertical_collaspe_icon',
-			'display_vertical_collapse_icon',
-			'display_reset_icon',
-			'rtl_force_mode',
-			'fep_auto_rtl',
-			'display_exit_icon',
-			'exit_link_point',
-			'exit_link_new_tab',
-			'exit_save',
-			'hide_elements_responsive',
-			'maintain_obscured_elements_responsive',
-			'disable_obscured_elements_responsive',
-			'alternative_responsive_indicator',
-		];
+		return array_keys(self::values());
 	}
 
 	/**
@@ -69,38 +51,50 @@ final class Defaults
 	}
 
 	/**
-	 * Normalize legacy typo key to canonical key for JS.
+	 * Elementor saves the historical "collaspe" spelling registered by Controls.
+	 * A second key would survive when Elementor removes a default value.
 	 *
 	 * @param array<string, mixed> $settings
 	 * @return array<string, mixed>
 	 */
-	public static function normalize_keys(array $settings): array
+	public static function for_storage(array $settings): array
 	{
-		if (
-			isset($settings['display_vertical_collaspe_icon'])
-		) {
-			$settings['display_vertical_collapse_icon'] = $settings['display_vertical_collaspe_icon'];
-		}
-
 		if (
 			! isset($settings['display_vertical_collaspe_icon'])
 			&& isset($settings['display_vertical_collapse_icon'])
 		) {
 			$settings['display_vertical_collaspe_icon'] = $settings['display_vertical_collapse_icon'];
 		}
+		unset($settings['display_vertical_collapse_icon']);
 
 		// Accents only: map legacy night skins to accent keys (Elementor owns Light/Dark).
-		if (isset($settings['editor_skin'])) {
+		if (isset($settings['editor_skin']) && is_string($settings['editor_skin'])) {
 			$map = [
 				'dark_pink'   => 'pink',
 				'dark_orange' => 'orange',
 			];
-			$skin = (string) $settings['editor_skin'];
+			$skin = $settings['editor_skin'];
 			if (isset($map[$skin])) {
 				$settings['editor_skin'] = $map[$skin];
 			} elseif ($skin === '') {
 				$settings['editor_skin'] = 'default';
 			}
+		}
+
+		return $settings;
+	}
+
+	/**
+	 * Expose both spellings to integrations and editor scripts.
+	 *
+	 * @param array<string, mixed> $settings
+	 * @return array<string, mixed>
+	 */
+	public static function normalize_keys(array $settings): array
+	{
+		$settings = self::for_storage($settings);
+		if (isset($settings['display_vertical_collaspe_icon'])) {
+			$settings['display_vertical_collapse_icon'] = $settings['display_vertical_collaspe_icon'];
 		}
 
 		return $settings;

@@ -342,6 +342,15 @@
 		message('confirm', t.confirmPanel, resetPanel, () => {
 			try {
 				localStorage.removeItem(storageKey);
+				// Before the first 3.0 editor visit, prevent the old panel from
+				// being imported again. Leave the category migration pending.
+				if (!localStorage.getItem(storageKey.replace(/:panel$/, ':migrated'))) {
+					for (const key of [
+						'elementor-panel-size-width', 'elementor-panel-size-height',
+						'elementor-panel-pos-top', 'elementor-panel-pos-left', 'elementor-panel-pos-right',
+						'in-move', 'fep-docked-side',
+					]) localStorage.removeItem(key);
+				}
 				clearReport();
 				message('success', t.resetPanelDone, resetPanel);
 			} catch {

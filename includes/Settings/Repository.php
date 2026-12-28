@@ -17,7 +17,8 @@ final class Repository
 		$stored = get_user_meta($user_id, Defaults::META_KEY, true);
 		$stored = is_array($stored) ? $stored : [];
 
-		$merged = array_replace(Defaults::values(), array_intersect_key(Defaults::normalize_keys($stored), Defaults::values()));
+		$defaults = Defaults::values();
+		$merged = array_replace($defaults, array_intersect_key(Defaults::for_storage($stored), $defaults));
 		$merged = Defaults::normalize_keys($merged);
 
 		return \FEP\Modules::apply(Api::filter_settings($merged));
@@ -29,26 +30,89 @@ final class Repository
 	}
 
 	/**
+	 * Elementor sends the entire preferences model to update_user_meta() as
+	 * decoded JSON. WordPress strips a layer of slashes before sanitization.
+	 * Protect unchanged strings only during that specific editor save.
+	 */
+	public static function protect_editor_preferences($ajax): void
+	{
+		add_filter('sanitize_user_meta_' . Defaults::META_KEY, static function ($value) use ($ajax) {
+			$request = $ajax->get_current_action_data();
+			if (($request['action'] ?? '') !== 'save_editorPreferences_settings' || ! is_array($value)) {
+				return $value;
+			}
+
+			$sent = $request['data']['data'] ?? null;
+			if (! is_array($sent) || $sent === $value || wp_unslash($sent) !== $value) {
+				return $value;
+			}
+
+			$stored = get_user_meta(get_current_user_id(), Defaults::META_KEY, true);
+			if (! is_array($stored) || ! array_intersect_key($sent + $stored, Defaults::values())) {
+				return $value;
+			}
+
+			return self::restore_unchanged_strings($value, $sent, $stored);
+		}, 1);
+	}
+
+	private static function restore_unchanged_strings(array $value, array $sent, array $stored): array
+	{
+		foreach ($value as $key => $item) {
+			if (! isset($stored[$key]) || $item === $sent[$key]) {
+				continue;
+			}
+			if (is_string($item) && $sent[$key] === $stored[$key]) {
+				$value[$key] = $stored[$key];
+			} elseif (is_array($item) && is_array($stored[$key])) {
+				$value[$key] = self::restore_unchanged_strings($item, $sent[$key], $stored[$key]);
+			}
+		}
+		return $value;
+	}
+
+	/**
+	 * WordPress unslashes new values but matches the previous value as stored.
+	 * Compare against the original snapshot to protect concurrent editor saves.
+	 */
+	private static function save_preferences(int $user_id, ?array $before, array $after): bool
+	{
+		if ($before === $after) {
+			return true;
+		}
+
+		if ($before === null) {
+			// A second request may have created preferences since the initial read.
+			return add_user_meta($user_id, Defaults::META_KEY, wp_slash($after), true)
+				&& get_user_meta($user_id, Defaults::META_KEY, true) === $after;
+		}
+
+		if ($after === []) {
+			delete_user_meta($user_id, Defaults::META_KEY, wp_slash($before));
+			return ! metadata_exists('user', $user_id, Defaults::META_KEY);
+		}
+
+		update_user_meta($user_id, Defaults::META_KEY, wp_slash($after), $before);
+		return get_user_meta($user_id, Defaults::META_KEY, true) === $after;
+	}
+
+	/**
 	 * Remove only FEP keys from elementor_preferences for a user.
 	 */
-	public static function reset_fep_keys_for_user(int $user_id): void
+	public static function reset_fep_keys_for_user(int $user_id): bool
 	{
 		$stored = get_user_meta($user_id, Defaults::META_KEY, true);
-
-		if (! is_array($stored) || $stored === []) {
-			return;
+		if (! is_array($stored)) {
+			return $stored === '';
 		}
 
-		foreach (Defaults::keys() as $key) {
-			unset($stored[$key]);
-		}
+		return self::save_preferences($user_id, $stored, array_diff_key($stored, Defaults::values()));
+	}
 
-		if ($stored === []) {
-			delete_user_meta($user_id, Defaults::META_KEY);
-			return;
-		}
-
-		update_user_meta($user_id, Defaults::META_KEY, $stored);
+	public static function mark_legacy_migrated(int $user_id): bool
+	{
+		update_user_meta($user_id, Defaults::LEGACY_MIGRATED_META_KEY, 1);
+		return (bool) get_user_meta($user_id, Defaults::LEGACY_MIGRATED_META_KEY, true);
 	}
 
 	/**
@@ -64,27 +128,32 @@ final class Repository
 			return;
 		}
 
-		if (get_user_meta($user_id, Defaults::LEGACY_MIGRATED_META_KEY, true)) {
-			return;
-		}
-
-		$legacy = get_option('_elementor_fep_settings');
-
-		if (! is_array($legacy) || $legacy === []) {
-			return;
-		}
-
+		$migrated = (bool) get_user_meta($user_id, Defaults::LEGACY_MIGRATED_META_KEY, true);
+		$legacy = $migrated ? [] : get_option('_elementor_fep_settings');
+		$legacy = is_array($legacy) ? array_intersect_key($legacy, Defaults::values()) : [];
 		$current = get_user_meta($user_id, Defaults::META_KEY, true);
-		$current = is_array($current) ? $current : [];
+		$missing = $current === '' && $legacy && ! metadata_exists('user', $user_id, Defaults::META_KEY);
+		if ($missing) {
+			$current = [];
+		}
+		if (! is_array($current)) {
+			return;
+		}
+		if (! $legacy && ! isset($current['display_vertical_collapse_icon']) && ! isset($current['editor_skin'])) {
+			return;
+		}
 
-		// Prefer current Elementor/FEP prefs over legacy when keys overlap.
-		$legacy = array_intersect_key($legacy, Defaults::values());
-		$merged = array_merge(Defaults::normalize_keys($legacy), Defaults::normalize_keys($current));
-		$merged = Defaults::normalize_keys($merged);
+		// Elementor reads the raw meta, including for accounts without a global option.
+		// Older migrations wrote both fold keys. If only the alias survived a save,
+		// Elementor removed the registered control because it returned to its default.
+		$merged = $current;
+		if ($migrated && ! isset($current['display_vertical_collaspe_icon'])) {
+			unset($merged['display_vertical_collapse_icon']);
+		}
+		$merged = Defaults::for_storage($merged) + Defaults::for_storage($legacy);
 
-		update_user_meta($user_id, Defaults::META_KEY, $merged);
-		update_user_meta($user_id, Defaults::LEGACY_MIGRATED_META_KEY, 1);
-
-		set_transient('fep-admin-notice-migration-done', true, DAY_IN_SECONDS);
+		if (self::save_preferences($user_id, $missing ? null : $current, $merged) && $legacy && self::mark_legacy_migrated($user_id)) {
+			set_transient('fep-admin-notice-migration-done', true, DAY_IN_SECONDS);
+		}
 	}
 }

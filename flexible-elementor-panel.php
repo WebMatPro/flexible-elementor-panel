@@ -13,7 +13,7 @@
  * Text Domain:         flexible-elementor-panel
  * Domain Path:         /languages
  * Requires PHP:        7.4
- * Requires at least:   5.9
+ * Requires at least:   6.0
  * Elementor tested up to: 4.4.4
  * Elementor Pro tested up to: 4.4.3
  */

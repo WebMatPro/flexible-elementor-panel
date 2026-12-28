@@ -1,6 +1,8 @@
 // Run with node --test src/js/editor.test.mjs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { normalizeConfig } from './config.js';
 import { createFocus } from './functions/focus.js';
 import { createStorage } from './storage.js';
@@ -172,14 +174,33 @@ test('only a late server response for a changed JS widget discards stale preview
     assert.equal(cache, undefined);
 });
 
-test('storage migrates once by site and account, and a reset preserves categories', () => {
-    const store = {
+function legacyStorage(values = {}) {
+    return {
         'cat-position-2': 'second', 'cat-position-1': 'first', 'cat-closed': '1',
         'elementor-panel-size-width': '355', 'in-move': '1', 'unrelated': 'keep',
+        ...values,
         getItem(key) { return this[key] ?? null; },
         setItem(key, value) { this[key] = value; },
         removeItem(key) { delete this[key]; },
     };
+}
+
+test('2.6.1 dock survives resizing before migration and changes of viewport', () => {
+    const store = legacyStorage({
+        'elementor-panel-size-width': '300', 'in-move': '0',
+        'elementor-panel-pos-left': '1040', 'elementor-panel-pos-right': '1440',
+    });
+    globalThis.window = { localStorage: store };
+    const panel = createStorage({ siteId: 1, userId: 1 }).read('panel');
+    assert.equal(constrainLayout(panel, viewport).left, 1140);
+    assert.equal(constrainLayout(panel, { ...viewport, width: 1920 }).left, 1620);
+    assert.equal(constrainLayout({ ...panel, left: '0', right: '400' }, viewport).dockedSide, 'left');
+    assert.equal(constrainLayout({ ...panel, inMove: '1' }, viewport).dockedSide, '');
+    assert.equal(constrainLayout({ ...panel, dockedSide: 'left' }, viewport).dockedSide, 'left');
+});
+
+test('storage migrates once by site and account, and a reset preserves categories', () => {
+    const store = legacyStorage();
     globalThis.window = { localStorage: store };
     const first = createStorage({ siteId: 1, userId: 1 });
     assert.equal(first.read('panel').width, '355');
@@ -189,6 +210,48 @@ test('storage migrates once by site and account, and a reset preserves categorie
     assert.equal(createStorage({ siteId: 1, userId: 1 }).read('panel'), null);
     assert.deepEqual(first.read('categories'), { order: ['first', 'second'], closed: true });
     assert.equal(store.unrelated, 'keep');
+});
+
+test('the admin reset before migration clears only the panel and still imports categories', () => {
+    const store = legacyStorage({
+        'elementor-panel-pos-left': '350', 'elementor-panel-size-height': '560',
+        'fep:1:2:panel': '{"width":"380"}',
+    });
+    const elements = new Map();
+    function find(name) {
+        if (name === '#fep-modules') return null;
+        if (!elements.has(name)) elements.set(name, {
+            addEventListener(type, fn) { this[type] = fn; }, focus() {}, setAttribute() {},
+        });
+        return elements.get(name);
+    }
+    const root = {
+        querySelector: find, addEventListener() {},
+        querySelectorAll: selector => selector.includes('[data-fep-modal-close-btn]') ? [find('[data-fep-modal-close-btn]')] : [],
+    };
+    const document = { getElementById: () => root, addEventListener() {}, body: { classList: { add() {}, remove() {} } } };
+    const window = { localStorage: store, fepAdmin: { storageKey: 'fep:1:1:panel', i18n: {} }, addEventListener() {} };
+    const script = readFileSync(new URL('../../admin/assets/js/admin.js', import.meta.url), 'utf8');
+    runInNewContext(script, { localStorage: store, location: { hash: '' }, document, window });
+    find('.fep-reset-panel').click();
+    assert.equal(store['elementor-panel-size-width'], '355');
+    find('[data-fep-modal-confirm]').click();
+    assert.equal(find('#fep-modal').className, 'fep-modal fep-modal--success');
+    find('[data-fep-modal-close-btn]').click();
+    assert.equal(store['elementor-panel-pos-left'], undefined);
+    globalThis.window = window;
+    const prefs = createStorage({ siteId: 1, userId: 1 });
+    assert.equal(prefs.read('panel'), null);
+    assert.deepEqual(prefs.read('categories'), { order: ['first', 'second'], closed: true });
+    assert.equal(store['fep:1:2:panel'], '{"width":"380"}');
+    assert.equal(store.unrelated, 'keep');
+    // A migrated account must not delete legacy data later set by another user.
+    store['elementor-panel-size-width'] = '430';
+    prefs.write('panel', { width: '470' });
+    find('.fep-reset-panel').click();
+    find('[data-fep-modal-confirm]').click();
+    assert.equal(prefs.read('panel'), null);
+    assert.equal(store['elementor-panel-size-width'], '430');
 });
 
 test('denied browser storage does not prevent activation', () => {
@@ -218,6 +281,50 @@ test('exit uses update without publishing and respects an unchecked new-tab swit
     assert.deepEqual(log, ['document/save/update', window.FEP.exitUrls.edit]);
     window.elementor = { documents: { getCurrent: () => ({ id: 33 }) } };
     assert.match(exitUrl(), /post=33&action=edit$/);
+});
+
+test('in-editor navigation uses the active document even after history.replaceState', async () => {
+    const log = exitFixture();
+    const original = window.FEP.exitUrls;
+    window.FEP.postId = '17';
+    original.edit = 'https://local.test/custom/edit/17';
+    original.list = 'https://local.test/custom/list/pages';
+    original.admin_dashboard = 'https://local.test/custom/admin';
+    original.front = 'https://local.test/first/';
+    const links = {
+        exit_to_dashboard: 'https://local.test/wp-admin/post.php?post=33&action=edit&lang=fr',
+        all_post_type: 'https://local.test/wp-admin/edit.php?post_type=product&lang=fr',
+        permalink: 'https://local.test/second/',
+    };
+    let active = { id: 33, config: { urls: links } };
+    window.elementor = { documents: { getCurrent: () => active } };
+    window.location.href = 'https://local.test/wp-admin/post.php?action=elementor&post=33';
+    assert.equal(await exit(), true);
+    assert.deepEqual(log, ['document/save/update', links.exit_to_dashboard]);
+    window.fepConfig.exit_link_point = 'list';
+    assert.equal(exitUrl(), links.all_post_type);
+    window.fepConfig.exit_link_point = 'front';
+    assert.equal(exitUrl(), links.permalink);
+    window.fepConfig.exit_link_point = 'admin_dashboard';
+    assert.equal(exitUrl(), original.admin_dashboard);
+    active = { id: 17, config: { urls: { exit_to_dashboard: 'https://local.test/wp-admin/post.php?post=17' } } };
+    window.fepConfig.exit_link_point = 'edit';
+    assert.equal(exitUrl(), original.edit);
+    window.fepConfig.exit_link_point = 'list';
+    assert.equal(exitUrl(), original.list);
+});
+
+test('a document switch with incomplete links never reuses the initial edit link or permalink', () => {
+    exitFixture();
+    window.FEP.postId = 17;
+    window.FEP.Permalink = 'https://local.test/first/';
+    window.location.href = 'https://local.test/sub/wp-admin/post.php?post=33&action=elementor';
+    window.elementor = { documents: { getCurrent: () => ({ id: 33, config: { post_type: 'book' } }) } };
+    assert.equal(exitUrl(), 'https://local.test/sub/wp-admin/post.php?post=33&action=edit');
+    window.fepConfig.exit_link_point = 'list';
+    assert.equal(exitUrl(), 'https://local.test/sub/wp-admin/edit.php?post_type=book');
+    window.fepConfig.exit_link_point = 'front';
+    assert.equal(exitUrl(), 'https://local.test/sub/?p=33');
 });
 
 test('external exit destinations always use a separate tab and unsafe schemes are ignored', async () => {

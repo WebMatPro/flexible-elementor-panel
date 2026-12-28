@@ -23,7 +23,10 @@ export function constrainLayout(input, viewport) {
     let side = input.dockedSide;
     if (!['left', 'right'].includes(side)) {
         const left = number(input.left, null);
-        side = left === null ? defaultSide : left + width >= screen - 5 ? 'right' : 'left';
+        // 2.6.1 updated only the size on resize. Its saved edges still identify
+        // a docked panel's side even after a change of panel or window width.
+        const oldRightDock = input.inMove === '0' && left > 0 && number(input.right, 0) > left;
+        side = left === null ? defaultSide : oldRightDock || left + width >= screen - 5 ? 'right' : 'left';
     }
     const height = floating ? clamp(number(input.height, Math.round(available * .7)), 260, available) : available;
     const top = floating ? clamp(number(input.top, bar + 24), bar, bottom - (viewport.foldedHeight || height)) : bar;

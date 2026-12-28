@@ -12,7 +12,7 @@ if (! defined('ABSPATH')) {
 
 final class Assets
 {
-	private const ASSET_VERSION = FEP_VERSION . '.14';
+	private const ASSET_VERSION = FEP_VERSION . '.15';
 
 	public function register(): void
 	{
@@ -67,6 +67,7 @@ final class Assets
 
 		$fep_data = Api::filter_editor_localize([
 			'Permalink' => get_permalink($post_id),
+			'postId' => $post_id,
 			'userId' => $user,
 			'siteId' => get_current_blog_id(),
 			'exitUrls' => [
@@ -76,7 +77,7 @@ final class Assets
 				'admin_dashboard' => admin_url(),
 				'elementor_library' => admin_url('edit.php?post_type=elementor_library'),
 			],
-			'PostType'  => get_post_type(get_the_ID()),
+			'PostType'  => get_post_type($post_id),
 			'rtl'       => is_rtl(),
 		]);
 

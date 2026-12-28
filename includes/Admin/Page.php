@@ -14,7 +14,7 @@ if (! defined('ABSPATH')) {
 final class Page
 {
 	private const PAGE_SLUG = 'fep-options';
-	private const ASSET_VERSION = FEP_VERSION . '.5';
+	private const ASSET_VERSION = FEP_VERSION . '.6';
 
 	public function register(): void
 	{
@@ -322,6 +322,8 @@ final class Page
 
 	private function parse_readme_to_html(string $raw): string
 	{
+		// WebMat reads these translations from the source file, outside the visible changelog.
+		$raw = (string) preg_replace('/<!--\s*webmat:translations\b.*?(?:-->|\z)/is', '', $raw);
 		$lines = preg_split('/\r\n|\r|\n/', $raw) ?: [];
 		$html  = [];
 		$list  = null; // 'ul' | 'ol' | null
@@ -395,7 +397,10 @@ final class Page
 
 	private function format_readme_inline(string $text): string
 	{
-		$escaped = esc_html($text);
+		// Keep plain text such as "Elementor < 3.0" intact. Only links use inline HTML.
+		$escaped = stripos($text, '<a ') === false
+			? esc_html($text)
+			: wp_kses($text, ['a' => ['href' => true, 'target' => true, 'rel' => true]], ['http', 'https']);
 
 		// `code`
 		$escaped = (string) preg_replace('/`([^`]+)`/', '<code>$1</code>', $escaped);

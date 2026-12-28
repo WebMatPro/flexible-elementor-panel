@@ -16,6 +16,7 @@ final class Controls
 {
 	public function register(): void
 	{
+		add_action('elementor/ajax/register_actions', [Repository::class, 'protect_editor_preferences']);
 		add_action(
 			'elementor/element/editor-preferences/preferences/after_section_end',
 			[$this, 'register_controls'],
@@ -91,6 +92,7 @@ final class Controls
 							'label_off'    => __('Off', 'flexible-elementor-panel'),
 							'return_value' => 'yes',
 							'default'      => 'yes',
+							'save_default' => true,
 						],
 						'rtl_force_mode' => [
 							'label'        => __('Mirror the panel scrollbar', 'flexible-elementor-panel'),

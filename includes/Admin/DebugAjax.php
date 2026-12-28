@@ -138,9 +138,10 @@ final class DebugAjax
 	{
 		$this->verify_request();
 
-		Repository::reset_fep_keys_for_user(get_current_user_id());
-
-		update_user_meta(get_current_user_id(), Defaults::LEGACY_MIGRATED_META_KEY, 1);
+		$user_id = get_current_user_id();
+		if (! Repository::reset_fep_keys_for_user($user_id) || ! Repository::mark_legacy_migrated($user_id)) {
+			wp_send_json_error([], 500);
+		}
 
 		wp_send_json_success([
 			'message' => __('FEP user preferences were reset.', 'flexible-elementor-panel'),

@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: Flexible Editor Panel 3.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexible-"
 "elementor-panel\n"
-"POT-Creation-Date: 2026-12-25T09:51:02+00:00\n"
-"PO-Revision-Date: 2026-12-11 12:27+0000\n"
+"POT-Creation-Date: 2026-12-28T07:40:46+00:00\n"
+"PO-Revision-Date: 2026-12-28 08:36+0100\n"
 "Last-Translator: WebMat <contact@webmat.pro>\n"
 "Language-Team: Portuguese (Brazil) <contact@webmat.pro>\n"
 "Language: pt_BR\n"
@@ -49,7 +49,7 @@ msgstr "https://webmat.pro"
 msgid "Insufficient permissions."
 msgstr "Permissões insuficientes."
 
-#: includes/Admin/DebugAjax.php:146
+#: includes/Admin/DebugAjax.php:147
 msgid "FEP user preferences were reset."
 msgstr "As preferências de usuário do FEP foram redefinidas."
 
@@ -58,9 +58,9 @@ msgid "Settings"
 msgstr "Configurações"
 
 #: includes/Admin/Page.php:46 includes/Admin/Page.php:125
-#: includes/Admin/Page.php:515
+#: includes/Admin/Page.php:520
 msgid "Guides"
-msgstr ""
+msgstr "Guias"
 
 #: includes/Admin/Page.php:55 includes/Admin/Page.php:56
 #: includes/Notices.php:26 includes/Requirements.php:47
@@ -81,6 +81,8 @@ msgid ""
 "Reset FEP preferences for your account only? Your site features and Pro "
 "workspaces will be kept."
 msgstr ""
+"Redefinir as preferências do FEP apenas para a sua conta? Os recursos do "
+"site e os espaços de trabalho do Pro serão mantidos."
 
 #: includes/Admin/Page.php:97
 msgid "Done"
@@ -100,15 +102,15 @@ msgstr "(vazio)"
 
 #: includes/Admin/Page.php:101
 msgid "Checking…"
-msgstr ""
+msgstr "Verificando…"
 
 #: includes/Admin/Page.php:102
 msgid "Environment"
-msgstr ""
+msgstr "Ambiente"
 
 #: includes/Admin/Page.php:103
 msgid "Browser"
-msgstr ""
+msgstr "Navegador"
 
 #: includes/Admin/Page.php:104
 msgid "User preferences (FEP)"
@@ -136,32 +138,32 @@ msgstr "Não foi possível copiar. Selecione o texto manualmente."
 
 #: includes/Admin/Page.php:110
 msgid "fep-debug-report.txt"
-msgstr ""
+msgstr "fep-debug-report.txt"
 
 #: includes/Admin/Page.php:111
 msgid "Loading…"
-msgstr ""
+msgstr "Carregando…"
 
 #: includes/Admin/Page.php:112 includes/Admin/Page.php:311
 #: includes/Admin/Page.php:317
 msgid "README file could not be loaded."
-msgstr ""
+msgstr "Não foi possível carregar o arquivo README."
 
 #: includes/Admin/Page.php:123
 msgid "Dashboard"
-msgstr ""
+msgstr "Painel"
 
 #: includes/Admin/Page.php:124
 msgid "Features"
-msgstr ""
+msgstr "Recursos"
 
 #: includes/Admin/Page.php:126
 msgid "Licence"
-msgstr ""
+msgstr "Licença"
 
 #: includes/Admin/Page.php:127
 msgid "Diagnostics"
-msgstr ""
+msgstr "Diagnóstico"
 
 #: includes/Admin/Page.php:152
 msgid "Elementor add-on"
@@ -169,17 +171,17 @@ msgstr "Complemento do Elementor"
 
 #: includes/Admin/Page.php:155
 msgid "Organise your tools and make the Elementor editor your own."
-msgstr ""
+msgstr "Organize suas ferramentas e personalize o editor do Elementor."
 
 #: includes/Admin/Page.php:164 includes/Admin/Page.php:167
 msgid "View plugin information"
-msgstr ""
+msgstr "Ver informações do plugin"
 
 #: includes/Admin/Page.php:175
 msgid "FEP settings tabs"
 msgstr "Abas de configurações do FEP"
 
-#: includes/Admin/Page.php:240 includes/Assets.php:151
+#: includes/Admin/Page.php:240 includes/Assets.php:152
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -188,69 +190,71 @@ msgid "Confirm"
 msgstr "Confirmar"
 
 #: includes/Admin/Page.php:246 includes/Admin/Page.php:276
-#: includes/Admin/Page.php:284 includes/Assets.php:132
+#: includes/Admin/Page.php:284 includes/Assets.php:133
 msgid "Close"
 msgstr "Fechar"
 
 #: includes/Admin/Page.php:269
 msgid "Plugin information"
-msgstr ""
+msgstr "Informações do plugin"
 
-#: includes/Admin/Page.php:413
+#: includes/Admin/Page.php:418
 msgid "From €29 a year"
 msgstr "A partir de € 29 por ano"
 
-#: includes/Admin/Page.php:421
+#: includes/Admin/Page.php:426
 msgid "A simpler Elementor editor for your clients"
 msgstr "Um editor do Elementor mais simples para seus clientes"
 
-#: includes/Admin/Page.php:425
+#: includes/Admin/Page.php:430
 msgid "Choose which widgets each client sees with Client View."
 msgstr "Escolha os widgets de cada cliente na Visão do cliente."
 
-#: includes/Admin/Page.php:426
+#: includes/Admin/Page.php:431
 msgid "Save panel layouts and switch between workspaces."
 msgstr "Salve layouts do painel e alterne entre espaços de trabalho."
 
-#: includes/Admin/Page.php:427
+#: includes/Admin/Page.php:432
 msgid "Preview changes on a second screen as you edit."
 msgstr "Veja as alterações em outra tela enquanto edita."
 
-#: includes/Admin/Page.php:431
+#: includes/Admin/Page.php:436
 msgid "Client View guide"
 msgstr "Guia do Client View"
 
-#: includes/Admin/Page.php:434
+#: includes/Admin/Page.php:439
 msgid "Manage licence"
 msgstr "Gerenciar licença"
 
-#: includes/Admin/Page.php:436
+#: includes/Admin/Page.php:441
 msgid "Explore Pro"
 msgstr "Conhecer o Pro"
 
-#: includes/Admin/Page.php:452
+#: includes/Admin/Page.php:457
 msgid "Getting started"
-msgstr ""
+msgstr "Primeiros passos"
 
-#: includes/Admin/Page.php:453
+#: includes/Admin/Page.php:458
 msgid "Find FEP in the editor"
-msgstr ""
+msgstr "Encontre o FEP no editor"
 
-#: includes/Admin/Page.php:456
+#: includes/Admin/Page.php:461
 msgid ""
 "Edit a page with Elementor and select the FEP logo in the top bar. You can "
 "move the panel immediately or start a guided tour."
 msgstr ""
+"Edite uma página com o Elementor e selecione o logotipo do FEP na barra "
+"superior. Você já pode mover o painel ou iniciar um tour guiado."
 
-#: includes/Admin/Page.php:457
+#: includes/Admin/Page.php:462
 msgid "Choose a tour"
-msgstr ""
+msgstr "Escolher um tour"
 
-#: includes/Admin/Page.php:464
+#: includes/Admin/Page.php:469
 msgid "Has FEP made editing easier for you?"
 msgstr "O FEP facilitou a edição no Elementor?"
 
-#: includes/Admin/Page.php:465
+#: includes/Admin/Page.php:470
 msgid ""
 "Tell us which feature you use most. A few words help other Elementor users "
 "discover FEP and guide what we build next. Thank you!"
@@ -258,166 +262,175 @@ msgstr ""
 "Conte qual recurso você mais usa. Algumas palavras ajudam outras pessoas a "
 "descobrir o FEP e nossa equipe a escolher as próximas melhorias. Obrigado!"
 
-#: includes/Admin/Page.php:467
+#: includes/Admin/Page.php:472
 msgid "Leave a review on WordPress.org"
 msgstr "Avaliar no WordPress.org"
 
-#: includes/Admin/Page.php:470
+#: includes/Admin/Page.php:475
 msgid "On this site"
-msgstr ""
-
-#: includes/Admin/Page.php:474
-msgid "Not active"
-msgstr ""
-
-#: includes/Admin/Page.php:475 includes/Admin/Page.php:501
-msgid "Available features"
-msgstr ""
-
-#: includes/Admin/Page.php:477
-msgid "Manage features"
-msgstr ""
+msgstr "Neste site"
 
 #: includes/Admin/Page.php:479
+msgid "Not active"
+msgstr "Inativo"
+
+#: includes/Admin/Page.php:480 includes/Admin/Page.php:506
+msgid "Available features"
+msgstr "Recursos disponíveis"
+
+#: includes/Admin/Page.php:482
+msgid "Manage features"
+msgstr "Gerenciar recursos"
+
+#: includes/Admin/Page.php:484
 msgid "Run diagnostics"
-msgstr ""
+msgstr "Executar diagnóstico"
 
-#: includes/Admin/Page.php:480
+#: includes/Admin/Page.php:485
 msgid "Support forum"
-msgstr ""
+msgstr "Fórum de suporte"
 
-#: includes/Admin/Page.php:493
+#: includes/Admin/Page.php:498
 msgid "Features for this site"
-msgstr ""
+msgstr "Recursos deste site"
 
-#: includes/Admin/Page.php:494
+#: includes/Admin/Page.php:499
 msgid ""
 "Choose which tools editors can use. Turning off a feature keeps their "
 "preferences. Reload open editors to apply changes."
 msgstr ""
-
-#: includes/Admin/Page.php:497
-msgid "Site features saved."
-msgstr ""
+"Escolha quais ferramentas os editores podem usar. Desativar um recurso "
+"mantém as preferências de cada editor. Recarregue os editores abertos para "
+"aplicar as alterações."
 
 #: includes/Admin/Page.php:502
+msgid "Site features saved."
+msgstr "Recursos do site salvos."
+
+#: includes/Admin/Page.php:507
 msgid "You have unsaved changes."
-msgstr ""
+msgstr "Você tem alterações não salvas."
 
-#: includes/Admin/Page.php:504
+#: includes/Admin/Page.php:509
 msgid "Discard changes"
-msgstr ""
+msgstr "Descartar alterações"
 
-#: includes/Admin/Page.php:505
+#: includes/Admin/Page.php:510
 msgid "Save changes"
-msgstr ""
+msgstr "Salvar alterações"
 
 #. translators: %s: name of the feature.
-#: includes/Admin/Page.php:514
+#: includes/Admin/Page.php:519
 #, php-format
 msgid "Guide for %s"
-msgstr ""
+msgstr "Guia de %s"
 
-#: includes/Admin/Page.php:527
+#: includes/Admin/Page.php:532
 msgid "Activation required"
-msgstr ""
+msgstr "Ativação necessária"
 
-#: includes/Admin/Page.php:527 includes/Admin/Page.php:618
+#: includes/Admin/Page.php:532 includes/Admin/Page.php:623
 msgid "Activate Pro to use this feature"
-msgstr ""
+msgstr "Ative o Pro para usar este recurso"
 
-#: includes/Admin/Page.php:586
+#: includes/Admin/Page.php:591
 msgid "Learn by doing"
-msgstr ""
+msgstr "Aprenda na prática"
 
-#: includes/Admin/Page.php:587
+#: includes/Admin/Page.php:592
 msgid ""
 "Choose a recent document to explore the controls. The guide will never "
 "publish or change the page content."
 msgstr ""
+"Escolha um documento recente para explorar os controles. O guia não publica "
+"a página nem altera seu conteúdo."
 
-#: includes/Admin/Page.php:588
+#: includes/Admin/Page.php:593
 msgid "Preparing the list of documents…"
-msgstr ""
+msgstr "Preparando a lista de documentos…"
 
-#: includes/Admin/Page.php:590
+#: includes/Admin/Page.php:595
 msgid "Unable to load documents."
-msgstr ""
+msgstr "Não foi possível carregar os documentos."
 
-#: includes/Admin/Page.php:591 includes/Assets.php:138
+#: includes/Admin/Page.php:596 includes/Assets.php:139
 msgid "Try again"
-msgstr ""
+msgstr "Tentar novamente"
 
-#: includes/Admin/Page.php:594
+#: includes/Admin/Page.php:599
 msgid ""
 "No editable Elementor document was found. Open a page with Elementor, then "
 "return here to start a tour."
 msgstr ""
+"Nenhum documento editável do Elementor foi encontrado. Abra uma página com o "
+"Elementor e volte aqui para iniciar um tour."
 
-#: includes/Admin/Page.php:595
+#: includes/Admin/Page.php:600
 msgid "Open a page in Elementor"
-msgstr ""
+msgstr "Abrir uma página no Elementor"
 
-#: includes/Admin/Page.php:598
+#: includes/Admin/Page.php:603
 msgid "Choose an Elementor document"
-msgstr ""
+msgstr "Escolha um documento do Elementor"
 
-#: includes/Admin/Page.php:599
+#: includes/Admin/Page.php:604
 msgid "Start FEP tour"
-msgstr ""
+msgstr "Iniciar tour do FEP"
 
-#: includes/Admin/Page.php:601
+#: includes/Admin/Page.php:606
 msgid "Start Pro tour"
-msgstr ""
+msgstr "Iniciar tour do Pro"
 
-#: includes/Admin/Page.php:620
+#: includes/Admin/Page.php:625
 msgid "Disabled on this site"
-msgstr ""
+msgstr "Desativado neste site"
 
-#: includes/Admin/Page.php:622 includes/Assets.php:133
+#: includes/Admin/Page.php:627 includes/Assets.php:134
 msgid "Show me"
-msgstr ""
+msgstr "Ver demonstração"
 
-#: includes/Admin/Page.php:638
+#: includes/Admin/Page.php:643
 msgid "Inspect current options"
 msgstr "Inspecionar opções atuais"
 
-#: includes/Admin/Page.php:639
+#: includes/Admin/Page.php:644
 msgid ""
 "Review your browser, site and FEP settings. Check the report before sharing "
 "it with support. Your licence key is excluded."
 msgstr ""
+"Confira as configurações do navegador, do site e do FEP. Revise o relatório "
+"antes de enviá-lo ao suporte. A chave de licença não é incluída."
 
-#: includes/Admin/Page.php:646
+#: includes/Admin/Page.php:651
 msgid "Check options"
 msgstr "Verificar opções"
 
-#: includes/Admin/Page.php:653
+#: includes/Admin/Page.php:658
 msgid "Copy"
 msgstr "Copiar"
 
-#: includes/Admin/Page.php:657
+#: includes/Admin/Page.php:662
 msgid "Save to .txt"
 msgstr "Salvar como .txt"
 
-#: includes/Admin/Page.php:669
+#: includes/Admin/Page.php:674
 msgid "Reset panel layout"
 msgstr "Redefinir layout do painel"
 
-#: includes/Admin/Page.php:670
+#: includes/Admin/Page.php:675
 msgid "Clears position and size from this browser’s local storage only."
 msgstr ""
 "Limpa apenas a posição e o tamanho do armazenamento local deste navegador."
 
-#: includes/Admin/Page.php:675
+#: includes/Admin/Page.php:680
 msgid "Reset position / size"
 msgstr "Redefinir posição / tamanho"
 
-#: includes/Admin/Page.php:683 includes/Admin/Page.php:689
+#: includes/Admin/Page.php:688 includes/Admin/Page.php:694
 msgid "Reset FEP preferences"
 msgstr "Redefinir preferências FEP"
 
-#: includes/Admin/Page.php:684
+#: includes/Admin/Page.php:689
 msgid ""
 "Removes only FEP keys from Elementor user preferences. Other Elementor "
 "settings stay intact."
@@ -425,55 +438,55 @@ msgstr ""
 "Remove apenas as chaves FEP das preferências de usuário do Elementor. As "
 "demais configurações do Elementor permanecem intactas."
 
-#: includes/Assets.php:97
-msgid "Saving failed. Your editor is still open. Try again."
-msgstr ""
-
 #: includes/Assets.php:98
-msgid "Allow pop-ups to open this page."
-msgstr ""
+msgid "Saving failed. Your editor is still open. Try again."
+msgstr "Não foi possível salvar. O editor continua aberto. Tente novamente."
 
 #: includes/Assets.php:99
-msgid "Move panel"
-msgstr ""
+msgid "Allow pop-ups to open this page."
+msgstr "Permita pop-ups para abrir esta página."
 
 #: includes/Assets.php:100
-msgid "Resize panel"
-msgstr ""
+msgid "Move panel"
+msgstr "Mover painel"
 
 #: includes/Assets.php:101
+msgid "Resize panel"
+msgstr "Redimensionar painel"
+
+#: includes/Assets.php:102
 msgid "Reorder category"
-msgstr ""
+msgstr "Reordenar categoria"
 
-#: includes/Assets.php:103
+#: includes/Assets.php:104
 msgid "Preferences"
-msgstr ""
+msgstr "Preferências"
 
-#: includes/Assets.php:104 includes/Assets.php:117
+#: includes/Assets.php:105 includes/Assets.php:118
 msgid "Discover FEP Pro"
-msgstr ""
+msgstr "Conheça o FEP Pro"
 
-#: includes/Assets.php:105
+#: includes/Assets.php:106
 msgid "Client View, Widget Manager and Second Screen"
 msgstr "Visão do cliente, gerenciador de widgets e segunda tela"
 
-#: includes/Assets.php:106
+#: includes/Assets.php:107
 msgid "Opens in a new tab"
 msgstr "Abre em uma nova aba"
 
-#: includes/Assets.php:107 includes/Modules.php:24
+#: includes/Assets.php:108 includes/Modules.php:24
 msgid "Focus mode"
 msgstr "Modo de foco"
 
-#: includes/Assets.php:108
+#: includes/Assets.php:109
 msgid "Tools"
 msgstr "Ferramentas"
 
-#: includes/Assets.php:109
+#: includes/Assets.php:110
 msgid "Open Tools"
 msgstr "Abrir ferramentas"
 
-#: includes/Assets.php:110
+#: includes/Assets.php:111
 msgid ""
 "Restore the default panel size and position. Your page and saved workspaces "
 "stay unchanged."
@@ -481,37 +494,39 @@ msgstr ""
 "Restaure o tamanho e a posição padrão do painel. Sua página e os espaços "
 "salvos continuam iguais."
 
-#: includes/Assets.php:111
+#: includes/Assets.php:112
 msgid "Select Reset in Tools, then confirm or cancel."
 msgstr "Em Ferramentas, selecione Redefinir e confirme ou cancele."
 
-#: includes/Assets.php:112
-msgid "Open these preferences"
-msgstr ""
-
 #: includes/Assets.php:113
-msgid "Try this tool"
-msgstr ""
+msgid "Open these preferences"
+msgstr "Abrir estas preferências"
 
 #: includes/Assets.php:114
-msgid "Resume here from the FEP menu."
-msgstr ""
+msgid "Try this tool"
+msgstr "Experimentar esta ferramenta"
 
 #: includes/Assets.php:115
-msgid "Guided tours"
-msgstr ""
+msgid "Resume here from the FEP menu."
+msgstr "Retome o tour deste ponto pelo menu do FEP."
 
 #: includes/Assets.php:116
-msgid "Get to know FEP"
-msgstr ""
+msgid "Guided tours"
+msgstr "Tours guiados"
 
-#: includes/Assets.php:118
+#: includes/Assets.php:117
+msgid "Get to know FEP"
+msgstr "Conheça o FEP"
+
+#: includes/Assets.php:119
 msgid ""
 "Make the panel fit your workflow. Take a quick tour of the controls in your "
 "editor."
 msgstr ""
+"Adapte o painel à sua forma de trabalhar. Faça um tour rápido pelos "
+"controles do editor."
 
-#: includes/Assets.php:120
+#: includes/Assets.php:121
 msgid ""
 "Start with Client View. Choose the widgets your clients need, then try their "
 "editor before handing over the site."
@@ -519,144 +534,149 @@ msgstr ""
 "Comece pelo Client View. Escolha os widgets de que seus clientes precisam e "
 "teste o editor deles antes de entregar o site."
 
-#: includes/Assets.php:121
+#: includes/Assets.php:122
 msgid ""
 "Save your favourite layouts, curate the widget list and preview your work on "
 "another screen."
 msgstr ""
-
-#: includes/Assets.php:122
-msgid "Fold and restore"
-msgstr ""
+"Salve seus layouts favoritos, escolha os widgets da lista e visualize seu "
+"trabalho em outra tela."
 
 #: includes/Assets.php:123
+msgid "Fold and restore"
+msgstr "Recolher e restaurar"
+
+#: includes/Assets.php:124
 msgid ""
 "Use the arrow on the panel header to fold the panel. Click the title to "
 "expand it again."
 msgstr ""
 "Recolha o painel com a seta no cabeçalho. Clique no título para expandi-lo."
 
-#: includes/Assets.php:124
-msgid "Start tour"
-msgstr ""
-
 #: includes/Assets.php:125
-msgid "Resume"
-msgstr ""
+msgid "Start tour"
+msgstr "Iniciar tour"
 
 #: includes/Assets.php:126
-msgid "Skip"
-msgstr ""
+msgid "Resume"
+msgstr "Retomar"
 
 #: includes/Assets.php:127
-msgid "Next"
-msgstr ""
+msgid "Skip"
+msgstr "Pular"
 
 #: includes/Assets.php:128
-msgid "Back"
-msgstr ""
+msgid "Next"
+msgstr "Avançar"
 
 #: includes/Assets.php:129
-msgid "Finish"
-msgstr ""
+msgid "Back"
+msgstr "Voltar"
 
 #: includes/Assets.php:130
-msgid "Remind me later"
-msgstr ""
+msgid "Finish"
+msgstr "Concluir"
 
 #: includes/Assets.php:131
-msgid "Pause tour"
-msgstr ""
+msgid "Remind me later"
+msgstr "Lembrar mais tarde"
 
-#: includes/Assets.php:134
-msgid "Active"
-msgstr ""
+#: includes/Assets.php:132
+msgid "Pause tour"
+msgstr "Pausar tour"
 
 #: includes/Assets.php:135
-msgid "Inactive"
-msgstr ""
+msgid "Active"
+msgstr "Ativo"
 
 #: includes/Assets.php:136
-msgid "Editor tools"
-msgstr ""
+msgid "Inactive"
+msgstr "Inativo"
 
 #: includes/Assets.php:137
-msgid "Open"
-msgstr ""
+msgid "Editor tools"
+msgstr "Ferramentas do editor"
 
-#: includes/Assets.php:139
-msgid "Progress could not be saved."
-msgstr ""
+#: includes/Assets.php:138
+msgid "Open"
+msgstr "Abrir"
 
 #: includes/Assets.php:140
-msgid "Tour complete. Replay it anytime from the FEP menu."
-msgstr ""
+msgid "Progress could not be saved."
+msgstr "Não foi possível salvar o progresso."
 
 #: includes/Assets.php:141
-msgid "Open the widgets panel to see this control."
+msgid "Tour complete. Replay it anytime from the FEP menu."
 msgstr ""
+"Tour concluído. Você pode refazê-lo a qualquer momento pelo menu do FEP."
 
 #: includes/Assets.php:142
-msgid "Shortcut"
-msgstr ""
+msgid "Open the widgets panel to see this control."
+msgstr "Abra o painel de widgets para ver este controle."
 
 #: includes/Assets.php:143
-msgid "Free"
-msgstr ""
+msgid "Shortcut"
+msgstr "Atalho"
 
 #: includes/Assets.php:144
+msgid "Free"
+msgstr "Gratuito"
+
+#: includes/Assets.php:145
 msgid "Pro"
-msgstr ""
+msgstr "Pro"
 
 #. translators: 1: current step, 2: total steps.
-#: includes/Assets.php:146
+#: includes/Assets.php:147
 #, php-format
 msgid "Step %1$d of %2$d"
-msgstr ""
+msgstr "Etapa %1$d de %2$d"
 
-#: includes/Assets.php:147
+#: includes/Assets.php:148
 msgid "Exit"
 msgstr "Sair"
 
-#: includes/Assets.php:148
+#: includes/Assets.php:149
 msgid "Reset Panel"
 msgstr "Redefinir painel"
 
-#: includes/Assets.php:149
+#: includes/Assets.php:150
 msgid "Reset panel position and size?"
 msgstr "Redefinir a posição e o tamanho do painel?"
 
-#: includes/Assets.php:150
+#: includes/Assets.php:151
 msgid "Reset"
 msgstr "Redefinir"
 
-#: includes/Assets.php:152
-msgid "Expand panel"
-msgstr ""
-
 #: includes/Assets.php:153
+msgid "Expand panel"
+msgstr "Expandir painel"
+
+#: includes/Assets.php:154
 msgid "Collapse Vertical"
 msgstr "Recolher verticalmente"
 
-#: includes/Assets.php:154
+#: includes/Assets.php:155
 msgid "Collapse categories"
 msgstr "Recolher categorias"
 
-#: includes/Assets.php:155
+#: includes/Assets.php:156
 msgid "Expand categories"
 msgstr "Expandir categorias"
 
-#: includes/Assets.php:156
+#: includes/Assets.php:157
 msgid "FEP Settings"
 msgstr "Configurações FEP"
 
 #: includes/Modules.php:18
 msgid "Move and resize"
-msgstr ""
+msgstr "Mover e redimensionar"
 
 #: includes/Modules.php:19
 msgid "Drag the title bar to float the panel. Drag a corner to resize it."
 msgstr ""
+"Arraste a barra de título para deixar o painel flutuante. Arraste um canto "
+"para redimensioná-lo."
 
 #: includes/Modules.php:20
 msgid ""
@@ -680,59 +700,70 @@ msgstr ""
 
 #: includes/Modules.php:30
 msgid "Widget categories"
-msgstr ""
+msgstr "Categorias de widgets"
 
 #: includes/Modules.php:31
 msgid "Drag a category heading to reorder your tools."
-msgstr ""
+msgstr "Arraste o título de uma categoria para reordenar suas ferramentas."
 
 #: includes/Modules.php:32
 msgid ""
 "Use the button beside the search field to fold all categories or open them "
 "again."
 msgstr ""
+"Use o botão ao lado do campo de pesquisa para recolher ou expandir todas as "
+"categorias."
 
 #: includes/Modules.php:36
 msgid "Appearance"
-msgstr ""
+msgstr "Aparência"
 
 #: includes/Modules.php:37
 msgid "Choose an accent and a compact widget grid in your preferences."
 msgstr ""
+"Nas preferências, escolha uma cor de destaque e ative a grade compacta de "
+"widgets."
 
 #: includes/Modules.php:38
 msgid ""
 "Switch between light and dark in Elementor. Your accent works with either "
 "theme."
 msgstr ""
+"Alterne entre os modos claro e escuro no Elementor. Sua cor de destaque "
+"funciona em ambos."
 
 #: includes/Modules.php:42
 msgid "Responsive editing"
-msgstr ""
+msgstr "Edição responsiva"
 
 #: includes/Modules.php:43
 msgid "Control how hidden elements look in each device preview."
 msgstr ""
+"Defina como os elementos ocultos aparecem na prévia de cada dispositivo."
 
 #: includes/Modules.php:44
 msgid ""
 "Select a breakpoint in Elementor, then try the visibility options. They "
 "affect the editor only."
 msgstr ""
+"Selecione um ponto de interrupção no Elementor e experimente as opções de "
+"visibilidade. Elas afetam apenas o editor."
 
 #: includes/Modules.php:48
 msgid "Exit and save"
-msgstr ""
+msgstr "Sair e salvar"
 
 #: includes/Modules.php:49
 msgid "Choose a destination and whether to save before leaving."
-msgstr ""
+msgstr "Escolha o destino e decida se deseja salvar antes de sair."
 
 #: includes/Modules.php:50
 msgid ""
 "Open FEP preferences to select a new tab or the current one. A failed save "
 "keeps the editor open."
 msgstr ""
+"Abra as preferências do FEP para escolher entre a aba atual e uma nova aba. "
+"Se não for possível salvar, o editor continuará aberto."
 
 #. translators: 1: plugin name, 2: settings link
 #: includes/Notices.php:25
@@ -762,99 +793,109 @@ msgstr "“%1$s” requer que “%2$s” esteja instalado e ativado."
 msgid "\"%1$s\" requires \"%2$s\" version %3$s or greater."
 msgstr "“%1$s” requer “%2$s” versão %3$s ou superior."
 
-#: includes/Settings/Controls.php:34
+#: includes/Settings/Controls.php:35
 msgid "FEP - Panel Settings"
 msgstr "FEP - Configurações do painel"
 
-#: includes/Settings/Controls.php:37
+#: includes/Settings/Controls.php:38
 msgid "Draggable Panel"
 msgstr "Painel arrastável"
 
-#: includes/Settings/Controls.php:38
+#: includes/Settings/Controls.php:39
 msgid ""
 "Drag the title to a top corner to dock the panel. Focus the title and press "
 "Enter to detach it. Press Esc to cancel a drag."
 msgstr ""
-
-#: includes/Settings/Controls.php:43 includes/Settings/Controls.php:55
-#: includes/Settings/Controls.php:67 includes/Settings/Controls.php:90
-#: includes/Settings/Controls.php:99 includes/Settings/Controls.php:108
-#: includes/Settings/Controls.php:121 includes/Settings/Controls.php:141
-#: includes/Settings/Controls.php:150 includes/Settings/Controls.php:175
-#: includes/Settings/Controls.php:187 includes/Settings/Controls.php:199
-#: includes/Settings/Controls.php:211
-msgid "On"
-msgstr "Sim"
+"Arraste o título até um dos cantos superiores para fixar o painel. Com o "
+"foco no título, pressione Enter para soltá-lo. Pressione Esc para cancelar o "
+"movimento."
 
 #: includes/Settings/Controls.php:44 includes/Settings/Controls.php:56
 #: includes/Settings/Controls.php:68 includes/Settings/Controls.php:91
-#: includes/Settings/Controls.php:100 includes/Settings/Controls.php:109
-#: includes/Settings/Controls.php:122 includes/Settings/Controls.php:142
-#: includes/Settings/Controls.php:151 includes/Settings/Controls.php:176
-#: includes/Settings/Controls.php:188 includes/Settings/Controls.php:200
-#: includes/Settings/Controls.php:212
+#: includes/Settings/Controls.php:101 includes/Settings/Controls.php:110
+#: includes/Settings/Controls.php:123 includes/Settings/Controls.php:143
+#: includes/Settings/Controls.php:152 includes/Settings/Controls.php:177
+#: includes/Settings/Controls.php:189 includes/Settings/Controls.php:201
+#: includes/Settings/Controls.php:213
+msgid "On"
+msgstr "Sim"
+
+#: includes/Settings/Controls.php:45 includes/Settings/Controls.php:57
+#: includes/Settings/Controls.php:69 includes/Settings/Controls.php:92
+#: includes/Settings/Controls.php:102 includes/Settings/Controls.php:111
+#: includes/Settings/Controls.php:124 includes/Settings/Controls.php:144
+#: includes/Settings/Controls.php:153 includes/Settings/Controls.php:178
+#: includes/Settings/Controls.php:190 includes/Settings/Controls.php:202
+#: includes/Settings/Controls.php:214
 msgid "Off"
 msgstr "Não"
 
-#: includes/Settings/Controls.php:49
+#: includes/Settings/Controls.php:50
 msgid "Compact Widget Grid"
 msgstr "Grade compacta de widgets"
 
-#: includes/Settings/Controls.php:50
+#: includes/Settings/Controls.php:51
 msgid "Fit more widgets in each row as the panel gets wider."
-msgstr ""
-
-#: includes/Settings/Controls.php:61
-msgid "Show category toggle"
-msgstr ""
+msgstr "Quanto mais largo o painel, mais widgets cabem em cada linha."
 
 #: includes/Settings/Controls.php:62
+msgid "Show category toggle"
+msgstr "Mostrar botão para recolher e expandir categorias"
+
+#: includes/Settings/Controls.php:63
 msgid ""
 "Use the button next to search to open or close all groups. Drag a heading or "
 "press Alt + Up or Down to move it."
 msgstr ""
+"Use o botão ao lado da pesquisa para abrir ou fechar todos os grupos. Para "
+"mover um grupo, arraste o título ou pressione Alt + seta para cima ou para "
+"baixo."
 
-#: includes/Settings/Controls.php:73
+#: includes/Settings/Controls.php:74
 msgid "Editor Skin"
 msgstr "Tema do editor"
 
-#: includes/Settings/Controls.php:74
+#: includes/Settings/Controls.php:75
 msgid "Change accent colors. Elementor keeps your light or dark theme."
 msgstr ""
+"Altere as cores de destaque. O Elementor mantém o tema claro ou escuro que "
+"você escolheu."
 
-#: includes/Settings/Controls.php:80
+#: includes/Settings/Controls.php:81
 msgid "Default"
 msgstr "Padrão"
 
-#: includes/Settings/Controls.php:81
-msgid "Pink"
-msgstr ""
-
 #: includes/Settings/Controls.php:82
-msgid "Orange"
-msgstr ""
+msgid "Pink"
+msgstr "Rosa"
 
 #: includes/Settings/Controls.php:83
+msgid "Orange"
+msgstr "Laranja"
+
+#: includes/Settings/Controls.php:84
 msgid "Flexible Panel Editor"
-msgstr ""
+msgstr "Flexible Panel Editor"
 
-#: includes/Settings/Controls.php:88
+#: includes/Settings/Controls.php:89
 msgid "Show fold button"
-msgstr ""
+msgstr "Mostrar botão de recolher o painel"
 
-#: includes/Settings/Controls.php:96
+#: includes/Settings/Controls.php:98
 msgid "Mirror the panel scrollbar"
-msgstr ""
+msgstr "Inverter o lado da barra de rolagem do painel"
 
-#: includes/Settings/Controls.php:97
+#: includes/Settings/Controls.php:99
 msgid "When the panel is on the right, move its scrollbar to the left."
 msgstr ""
+"Quando o painel estiver à direita, mova a barra de rolagem para o lado "
+"esquerdo do painel."
 
-#: includes/Settings/Controls.php:105
+#: includes/Settings/Controls.php:107
 msgid "Automatic RTL preview"
 msgstr "Prévia RTL automática"
 
-#: includes/Settings/Controls.php:106
+#: includes/Settings/Controls.php:108
 msgid ""
 "Move the panel to the right to preview the page from right to left. Move it "
 "back to restore the original direction."
@@ -862,67 +903,71 @@ msgstr ""
 "Mova o painel para a direita para visualizar a página da direita para a "
 "esquerda. Mova-o de volta para restaurar a direção original."
 
-#: includes/Settings/Controls.php:116
+#: includes/Settings/Controls.php:118
 msgid "FEP - Exit Button"
 msgstr "FEP - Botão de saída"
 
-#: includes/Settings/Controls.php:119
+#: includes/Settings/Controls.php:121
 msgid "Show Exit Icon"
 msgstr "Mostrar ícone de saída"
 
-#: includes/Settings/Controls.php:127
+#: includes/Settings/Controls.php:129
 msgid "Exit Destination"
 msgstr "Destino de saída"
 
-#: includes/Settings/Controls.php:130
+#: includes/Settings/Controls.php:132
 msgid "View Page"
 msgstr "Ver página"
 
-#: includes/Settings/Controls.php:131
+#: includes/Settings/Controls.php:133
 msgid "Edit Page (WP)"
 msgstr "Editar página (WP)"
 
-#: includes/Settings/Controls.php:132
+#: includes/Settings/Controls.php:134
 msgid "Post / Page List"
 msgstr "Lista de posts / páginas"
 
-#: includes/Settings/Controls.php:133
+#: includes/Settings/Controls.php:135
 msgid "Admin Dashboard"
 msgstr "Painel administrativo"
 
-#: includes/Settings/Controls.php:134
+#: includes/Settings/Controls.php:136
 msgid "Elementor Library"
 msgstr "Biblioteca do Elementor"
 
-#: includes/Settings/Controls.php:139
+#: includes/Settings/Controls.php:141
 msgid "Open in New Tab"
 msgstr "Abrir em nova aba"
 
-#: includes/Settings/Controls.php:147
+#: includes/Settings/Controls.php:149
 msgid "Save Before Exit"
 msgstr "Salvar antes de sair"
 
-#: includes/Settings/Controls.php:148
+#: includes/Settings/Controls.php:150
 msgid ""
 "Save the current document before leaving. Drafts remain drafts. If saving "
 "fails, the editor stays open."
 msgstr ""
+"Salve o documento atual antes de sair. Os rascunhos continuam como "
+"rascunhos. Se não for possível salvar, o editor continuará aberto."
 
-#: includes/Settings/Controls.php:158
+#: includes/Settings/Controls.php:160
 msgid "FEP - Responsive Options"
 msgstr "FEP - Opções responsivas"
 
-#: includes/Settings/Controls.php:162
+#: includes/Settings/Controls.php:164
 msgid ""
 "Choose how to display elements hidden on the current device. These options "
 "only affect the editor preview."
 msgstr ""
+"Escolha como exibir os elementos ocultos no dispositivo atual. Estas opções "
+"afetam apenas a prévia no editor."
 
-#: includes/Settings/Controls.php:169
+#: includes/Settings/Controls.php:171
 msgid "Hide Responsive Elements"
 msgstr "Ocultar elementos responsivos"
 
-#: includes/Settings/Controls.php:170
+#: includes/Settings/Controls.php:172
 msgid ""
 "Completely hides elements that are set to hide in the current responsive "
 "mode."
@@ -930,30 +975,32 @@ msgstr ""
 "Oculta completamente elementos configurados para esconder no modo responsivo "
 "atual."
 
-#: includes/Settings/Controls.php:181
+#: includes/Settings/Controls.php:183
 msgid "Edit inside hidden containers"
-msgstr ""
+msgstr "Editar dentro de contêineres ocultos"
 
-#: includes/Settings/Controls.php:182
+#: includes/Settings/Controls.php:184
 msgid ""
 "Select elements inside hidden sections and containers directly on the canvas."
 msgstr ""
+"Selecione diretamente na tela os elementos de seções e contêineres ocultos."
 
-#: includes/Settings/Controls.php:193
+#: includes/Settings/Controls.php:195
 msgid "Disable Responsive Overlays"
 msgstr "Desativar sobreposições responsivas"
 
-#: includes/Settings/Controls.php:194
+#: includes/Settings/Controls.php:196
 msgid "Remove the grayed-out overlay from responsive-hidden elements."
 msgstr "Remove a sobreposição acinzentada dos elementos ocultos no responsivo."
 
-#: includes/Settings/Controls.php:205
+#: includes/Settings/Controls.php:207
 msgid "Alternative Responsive Indicator"
 msgstr "Indicador responsivo alternativo"
 
-#: includes/Settings/Controls.php:206
+#: includes/Settings/Controls.php:208
 msgid "Highlight hidden elements with coloured handles and a dashed outline."
 msgstr ""
+"Destaque os elementos ocultos com alças coloridas e um contorno tracejado."
 
 #~ msgid ""
 #~ "With Client View, show your writers just headings, text and images. Save "

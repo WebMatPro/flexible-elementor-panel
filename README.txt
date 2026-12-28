@@ -2,7 +2,7 @@
 Contributors: webmatpro
 Donate link: https://www.paypal.me/webmatpro
 Tags: elementor, elementor addon, elementor editor, elementor panel, editor
-Requires at least: 5.9
+Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 3.0.0
@@ -43,7 +43,7 @@ Flexible Editor Panel for Elementor is an independent plugin by WebMat. For clar
 
 = Do I need Elementor Pro? =
 
-No. The free version of Elementor is enough. FEP Free requires WordPress 5.9 or later, Elementor 3.21 or later and PHP 7.4 or later.
+No. The free version of Elementor is enough. FEP Free requires WordPress 6.0 or later, Elementor 3.21 or later and PHP 7.4 or later.
 
 = How do I get the panel back? =
 
@@ -89,7 +89,9 @@ We’re also happy to introduce **FEP Pro**, an optional, more advanced edition 
 * Fixed a white strip beside the panel in RTL preview when an image carousel overflowed its container.
 * Added illustrated guides, interactive tours and a dashboard for managing tools across the site.
 * Improved layout persistence and protected recent edits from delayed editor updates.
-* Migrated preferences per user while keeping earlier settings available.
+* Migrated preferences per user while preserving settings from Elementor and other plugins.
+* Restored the fold button, accent colour and right docking when upgrading from earlier versions. Resetting the panel also clears its old position.
+* Fixed the WordPress exit link after switching documents in Elementor.
 * Added accent colours and kept light and dark mode under Elementor’s control.
 * Fixed duplicate toolbar controls and improved administrator diagnostics.
 * Kept support for PHP 7.4 and Elementor 3.21.
@@ -462,7 +464,9 @@ Requires PHP 7.4 or later and Elementor 3.21 or later. Open the purple FEP menu 
 - La bande blanche qui apparaissait à côté du panneau lorsqu’un carrousel débordait en mode RTL a disparu.
 - Des guides illustrés et des visites interactives accompagnent le nouveau tableau de bord. Les administrateurs peuvent y activer chaque outil pour l’ensemble du site.
 - FEP mémorise mieux la disposition et empêche une mise à jour tardive de l’éditeur d’écraser des changements récents.
-- Chaque utilisateur retrouve ses préférences après la migration. Les anciens réglages restent accessibles.
+- La migration reprend les préférences de chaque utilisateur et préserve les réglages d’Elementor et des autres extensions.
+- Après la mise à jour, le bouton de pliage, la couleur d’accent et l’ancrage à droite respectent vos réglages. La réinitialisation efface aussi l’ancienne position du panneau.
+- Après un changement de document dans Elementor, le lien de sortie vers WordPress ouvre le document actif.
 - Choisissez une couleur d’accent. Elementor conserve la gestion des modes clair et sombre.
 - Les boutons en double ont disparu de la barre d’outils et les diagnostics sont plus précis pour les administrateurs.
 - La compatibilité avec PHP 7.4 et Elementor 3.21 est maintenue.
@@ -476,7 +480,9 @@ Requires PHP 7.4 or later and Elementor 3.21 or later. Open the purple FEP menu 
 - Wenn ein Bilderkarussell über seinen Container hinausragt, erscheint in der RTL-Vorschau kein weißer Streifen mehr neben dem Panel.
 - Das neue Dashboard bietet bebilderte Anleitungen und interaktive Touren. Administratoren können die Werkzeuge für die gesamte Website einzeln aktivieren.
 - FEP speichert das Layout zuverlässiger und schützt neue Änderungen vor verspäteten Aktualisierungen des Editors.
-- Die Einstellungen werden für jedes Benutzerkonto einzeln übernommen. Frühere Einstellungen bleiben verfügbar.
+- Die Einstellungen werden für jedes Benutzerkonto einzeln übernommen. Die Einstellungen von Elementor und anderen Plugins bleiben erhalten.
+- Nach dem Update bleiben die Schaltfläche zum Einklappen, die Akzentfarbe und die Position am rechten Rand wie eingestellt. Beim Zurücksetzen wird auch die alte Panelposition gelöscht.
+- Nach einem Dokumentwechsel in Elementor öffnet der Link zu WordPress das aktuelle Dokument.
 - Sie können eine Akzentfarbe wählen. Den hellen und dunklen Modus steuert weiterhin Elementor.
 - Doppelte Schaltflächen in der Werkzeugleiste wurden entfernt und die Diagnose für Administratoren verbessert.
 - PHP 7.4 und Elementor 3.21 werden weiterhin unterstützt.
@@ -490,7 +496,9 @@ Requires PHP 7.4 or later and Elementor 3.21 or later. Open the purple FEP menu 
 - Se ha eliminado la franja blanca que aparecía junto al panel en la vista RTL cuando un carrusel de imágenes desbordaba su contenedor.
 - El nuevo escritorio incluye guías ilustradas y recorridos interactivos. Los administradores pueden activar cada herramienta para todo el sitio.
 - FEP guarda mejor la disposición del panel y evita que las actualizaciones tardías del editor sobrescriban los últimos cambios.
-- Las preferencias se migran por usuario y se conservan los ajustes anteriores.
+- Las preferencias se migran por usuario y se conservan los ajustes de Elementor y de los demás plugins.
+- Tras la actualización se respetan los ajustes del botón de plegado, el color de acento y el anclaje a la derecha. Al restablecer el panel también se borra su posición anterior.
+- Tras cambiar de documento en Elementor, el enlace de salida a WordPress abre el documento activo.
 - Elige un color de acento. Elementor sigue controlando los modos claro y oscuro.
 - Se han eliminado los controles duplicados de la barra de herramientas y se han mejorado los diagnósticos para administradores.
 - Se mantiene la compatibilidad con PHP 7.4 y Elementor 3.21.
@@ -504,7 +512,9 @@ Requires PHP 7.4 or later and Elementor 3.21 or later. Open the purple FEP menu 
 - Nell’anteprima RTL non compare più la striscia bianca accanto al pannello quando un carosello di immagini supera i bordi del contenitore.
 - La nuova bacheca include guide illustrate e tour interattivi. Gli amministratori possono attivare i singoli strumenti per tutto il sito.
 - FEP memorizza meglio la disposizione del pannello ed evita che gli aggiornamenti tardivi dell’editor sovrascrivano le modifiche recenti.
-- Le preferenze vengono migrate per ogni utente e le impostazioni precedenti restano disponibili.
+- La migrazione delle preferenze di ogni utente conserva le impostazioni di Elementor e degli altri plugin.
+- Dopo l’aggiornamento vengono mantenute le impostazioni del pulsante di compressione, del colore di accento e dell’ancoraggio a destra. Il ripristino elimina anche la vecchia posizione del pannello.
+- Quando cambi documento in Elementor, il link di uscita verso WordPress apre il documento attivo.
 - Puoi scegliere un colore di accento. Elementor continua a controllare le modalità chiara e scura.
 - Sono stati rimossi i comandi duplicati nella barra degli strumenti e sono migliorate le funzioni di diagnostica per gli amministratori.
 - Resta disponibile il supporto per PHP 7.4 ed Elementor 3.21.
