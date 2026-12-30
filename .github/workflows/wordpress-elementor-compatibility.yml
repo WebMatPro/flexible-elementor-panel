@@ -75,6 +75,9 @@ jobs:
           fi
           wp config create --dbname=wordpress --dbuser=root --dbpass=root --dbhost=127.0.0.1
           wp core install --url=http://localhost --title="FEP compatibility test" --admin_user=admin --admin_password=test-password --admin_email=ci@example.test
+          if [ "$WP_VERSION" != "latest" ]; then
+            test "$(wp core version)" = "$WP_VERSION"
+          fi
 
       - name: Install Elementor
         working-directory: ${{ runner.temp }}/wp
@@ -99,8 +102,16 @@ jobs:
             if (! class_exists("FEP\\Plugin")) {
               WP_CLI::error("The FEP\\Plugin class did not load.");
             }
+            if (! did_action("fep/init")) {
+              WP_CLI::error("Flexible Editor Panel did not complete its boot sequence. Check its dependency requirements.");
+            }
+            if (version_compare(ELEMENTOR_VERSION, getenv("EXPECTED_ELEMENTOR_VERSION"), "!=")) {
+              WP_CLI::error("The installed Elementor version does not match the requested matrix version.");
+            }
             WP_CLI::success("WordPress, Elementor and Flexible Editor Panel loaded successfully.");
           '
+        env:
+          EXPECTED_ELEMENTOR_VERSION: ${{ matrix.elementor }}
 
       - name: Install Elementor Pro when a private ZIP URL is configured
         if: ${{ env.HAS_ELEMENTOR_PRO_ZIP == 'true' }}
@@ -108,7 +119,10 @@ jobs:
         env:
           ELEMENTOR_PRO_ZIP_URL: ${{ secrets.ELEMENTOR_PRO_ZIP_URL }}
         run: |
-          curl --fail --location --silent --show-error "$ELEMENTOR_PRO_ZIP_URL" --output "$RUNNER_TEMP/elementor-pro.zip"
+          if ! curl --fail --location --silent --show-error "$ELEMENTOR_PRO_ZIP_URL" --output "$RUNNER_TEMP/elementor-pro.zip" 2>/dev/null; then
+            echo "Could not download the configured Elementor Pro archive."
+            exit 1
+          fi
           wp plugin install "$RUNNER_TEMP/elementor-pro.zip" --activate
           rm -f "$RUNNER_TEMP/elementor-pro.zip"
 
