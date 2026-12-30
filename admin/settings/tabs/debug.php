@@ -1,6 +1,8 @@
 <?php
 namespace FEP\Admin\Settings\Tabs;
 
+use FEP\Inc\Settings\FEP_Controls;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -105,7 +107,7 @@ class FEP_Debug_Tab {
 			$html .= esc_html( $label ) . ' <b>' . esc_html( $value ) . '</b><br>';
 		}
 
-		$html .= '<br>' . esc_html__( 'Note: These values are saved automatically by your browser after moving or resizing the editor panel.', 'flexible-editor-panel' ) . '<br><br>';
+		$html .= '<br>' . esc_html__( 'Note: These value save automatically from your navigator after move and resize the editor panel', 'flexible-editor-panel' ) . '<br><br>';
 		$html .= '<center>/********* END DEBUG LOCAL STORAGE *********</center><br><br>';
 
 		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- All dynamic values are escaped above.
@@ -122,8 +124,8 @@ class FEP_Debug_Tab {
 		$user_id     = get_current_user_id();
 		$preferences = get_user_meta( $user_id, 'elementor_preferences', true );
 
-		if ( is_array( $preferences ) && class_exists( '\\FEP\\Inc\\Settings\\FEP_Controls' ) ) {
-			$controls_list = \\FEP\\Inc\\Settings\\FEP_Controls::get_controls_list();
+		if ( is_array( $preferences ) ) {
+			$controls_list = FEP_Controls::get_controls_list();
 
 			foreach ( $controls_list as $sections ) {
 				foreach ( $sections as $section ) {
