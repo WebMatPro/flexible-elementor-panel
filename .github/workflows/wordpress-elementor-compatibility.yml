@@ -1,0 +1,138 @@
+name: WordPress and Elementor compatibility
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+      - "test/wordpress-elementor-compatibility"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wordpress-elementor:
+    name: WP ${{ matrix.wordpress }} / PHP ${{ matrix.php }} / Elementor ${{ matrix.elementor }}
+    runs-on: ubuntu-latest
+    env:
+      HAS_ELEMENTOR_PRO_ZIP: ${{ secrets.ELEMENTOR_PRO_ZIP_URL != '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - wordpress: "6.0"
+            php: "7.4"
+            elementor: "3.21.0"
+          - wordpress: "6.5"
+            php: "8.1"
+            elementor: "3.25.10"
+          - wordpress: "latest"
+            php: "8.3"
+            elementor: "4.4.4"
+
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: wordpress
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout plugin
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+
+      - name: Install WP-CLI
+        run: |
+          curl --fail --location --silent --show-error https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar --output "$RUNNER_TEMP/wp-cli.phar"
+          chmod +x "$RUNNER_TEMP/wp-cli.phar"
+          sudo mv "$RUNNER_TEMP/wp-cli.phar" /usr/local/bin/wp
+          wp --info
+
+      - name: Install WordPress
+        env:
+          WP_VERSION: ${{ matrix.wordpress }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/wp"
+          cd "$RUNNER_TEMP/wp"
+          if [ "$WP_VERSION" = "latest" ]; then
+            wp core download --locale=en_US
+          else
+            wp core download --version="$WP_VERSION" --locale=en_US
+          fi
+          wp config create --dbname=wordpress --dbuser=root --dbpass=root --dbhost=127.0.0.1
+          wp core install --url=http://localhost --title="FEP compatibility test" --admin_user=admin --admin_password=test-password --admin_email=ci@example.test
+          if [ "$WP_VERSION" != "latest" ]; then
+            test "$(wp core version)" = "$WP_VERSION"
+          fi
+
+      - name: Install Elementor
+        working-directory: ${{ runner.temp }}/wp
+        run: wp plugin install elementor --version="${{ matrix.elementor }}" --activate
+
+      - name: Install plugin under test
+        run: |
+          mkdir -p "$RUNNER_TEMP/wp/wp-content/plugins/flexible-elementor-panel"
+          tar --exclude=.git -cf - . | tar -xf - -C "$RUNNER_TEMP/wp/wp-content/plugins/flexible-elementor-panel"
+
+      - name: Activate plugin and verify runtime
+        working-directory: ${{ runner.temp }}/wp
+        run: |
+          wp plugin activate flexible-elementor-panel
+          wp eval '
+            if (! in_array("flexible-elementor-panel/flexible-elementor-panel.php", (array) get_option("active_plugins", array()), true)) {
+              WP_CLI::error("The plugin is not active.");
+            }
+            if (! did_action("elementor/loaded")) {
+              WP_CLI::error("Elementor did not load.");
+            }
+            if (! class_exists("FEP\\Plugin")) {
+              WP_CLI::error("The FEP\\Plugin class did not load.");
+            }
+            if (! did_action("fep/init")) {
+              WP_CLI::error("Flexible Editor Panel did not complete its boot sequence. Check its dependency requirements.");
+            }
+            if (version_compare(ELEMENTOR_VERSION, getenv("EXPECTED_ELEMENTOR_VERSION"), "!=")) {
+              WP_CLI::error("The installed Elementor version does not match the requested matrix version.");
+            }
+            WP_CLI::success("WordPress, Elementor and Flexible Editor Panel loaded successfully.");
+          '
+        env:
+          EXPECTED_ELEMENTOR_VERSION: ${{ matrix.elementor }}
+
+      - name: Install Elementor Pro when a private ZIP URL is configured
+        if: ${{ env.HAS_ELEMENTOR_PRO_ZIP == 'true' }}
+        working-directory: ${{ runner.temp }}/wp
+        env:
+          ELEMENTOR_PRO_ZIP_URL: ${{ secrets.ELEMENTOR_PRO_ZIP_URL }}
+        run: |
+          if ! curl --fail --location --silent --show-error "$ELEMENTOR_PRO_ZIP_URL" --output "$RUNNER_TEMP/elementor-pro.zip" 2>/dev/null; then
+            echo "Could not download the configured Elementor Pro archive."
+            exit 1
+          fi
+          wp plugin install "$RUNNER_TEMP/elementor-pro.zip" --activate
+          rm -f "$RUNNER_TEMP/elementor-pro.zip"
+
+      - name: Verify Elementor Pro when installed
+        if: ${{ env.HAS_ELEMENTOR_PRO_ZIP == 'true' }}
+        working-directory: ${{ runner.temp }}/wp
+        run: |
+          wp eval '
+            if (! defined("ELEMENTOR_PRO_VERSION")) {
+              WP_CLI::error("Elementor Pro ZIP was installed but its version constant is missing.");
+            }
+            WP_CLI::success("Elementor Pro " . ELEMENTOR_PRO_VERSION . " loaded successfully.");
+          '
