@@ -3,7 +3,12 @@ import { asSnapshot, constrainLayout, isPanelOnRight, limits, moveLayout, resize
 import { setPreviewRtl } from './preview-direction.js';
 
 function attr(node, name, value) {
-    if (node && node.getAttribute(name) !== String(value)) node.setAttribute(name, value);
+    if (!node) return;
+    if (value == null) {
+        node.removeAttribute(name);
+    } else if (node.getAttribute(name) !== String(value)) {
+        node.setAttribute(name, value);
+    }
 }
 
 function pixels(node, name, value) {
@@ -13,7 +18,7 @@ function pixels(node, name, value) {
 
 export function createPanel(storage, categories) {
     let saved = storage.read('panel');
-    let panel, observer, gesture, frame, title, grip, previous;
+    let panel, observer, gesture, frame, title, grip, previous, titleAttributes;
     let collapsed = false;
     let onRight = false;
     let fold, headerObserver;
@@ -85,8 +90,12 @@ export function createPanel(storage, categories) {
         panel.classList.toggle('fep-draggable', draggable);
         centerTitle(draggable);
         const expand = window.fep?.expand_vertical || 'Expand panel';
-        attr(title, 'tabindex', collapsed || draggable ? 0 : -1);
-        attr(title, 'title', collapsed ? expand : draggable ? window.fep?.move_panel || 'Move panel' : '');
+        const interactive = collapsed || draggable;
+        const titleLabel = collapsed ? expand : window.fep?.move_panel || 'Move panel';
+        attr(title, 'tabindex', interactive ? 0 : titleAttributes?.tabindex);
+        attr(title, 'role', interactive ? 'button' : titleAttributes?.role);
+        attr(title, 'aria-label', interactive ? titleLabel : titleAttributes?.['aria-label']);
+        attr(title, 'title', interactive ? titleLabel : titleAttributes?.title);
         const { min, max } = limits(screen, !dockedSide);
         attr(grip, 'aria-valuenow', width);
         attr(grip, 'aria-valuemin', min);
@@ -296,10 +305,12 @@ export function createPanel(storage, categories) {
             title.removeEventListener('click', expand);
             observer?.unobserve(title);
             title.style.removeProperty('--fep-title-padding');
-            title.removeAttribute('tabindex');
-            title.removeAttribute('title');
+            for (const [name, value] of Object.entries(titleAttributes || {})) attr(title, name, value);
         }
         title = next;
+        titleAttributes = title ? Object.fromEntries(
+            ['role', 'aria-label', 'tabindex', 'title'].map(name => [name, title.getAttribute(name)])
+        ) : null;
         if (title) observer?.observe(title, { box: 'border-box' });
         title?.addEventListener('pointerdown', start);
         title?.addEventListener('keydown', keyboard);
