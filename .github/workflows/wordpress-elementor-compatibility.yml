@@ -90,14 +90,14 @@ jobs:
         run: |
           wp plugin activate flexible-elementor-panel
           wp eval '
-            if (! is_plugin_active("flexible-elementor-panel/flexible-elementor-panel.php")) {
+            if (! in_array("flexible-elementor-panel/flexible-elementor-panel.php", (array) get_option("active_plugins", array()), true)) {
               WP_CLI::error("The plugin is not active.");
             }
             if (! did_action("elementor/loaded")) {
               WP_CLI::error("Elementor did not load.");
             }
-            if (! class_exists("FEP\\\\Plugin")) {
-              WP_CLI::error("The FEP\\\\Plugin class did not load.");
+            if (! class_exists("FEP\\Plugin")) {
+              WP_CLI::error("The FEP\\Plugin class did not load.");
             }
             WP_CLI::success("WordPress, Elementor and Flexible Editor Panel loaded successfully.");
           '
