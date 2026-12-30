@@ -419,6 +419,6 @@ test('keyboard-operable panel title exposes button semantics and restores Elemen
 });
 
 test('reset confirmation is announced as a modal dialog', () => {
-    const source = readFileSync(new URL('../../src/js/functions/actions.js', import.meta.url), 'utf8');
+    const source = readFileSync(new URL('./functions/actions.js', import.meta.url), 'utf8');
     assert.match(source, /role="dialog" aria-modal="true" aria-labelledby="fep-reset-question"/);
 });
