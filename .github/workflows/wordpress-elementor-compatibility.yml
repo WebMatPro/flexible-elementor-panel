@@ -1,0 +1,116 @@
+name: WordPress and Elementor compatibility
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+      - "test/wordpress-elementor-compatibility"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wordpress-elementor:
+    name: WP ${{ matrix.wordpress }} / PHP ${{ matrix.php }} / Elementor ${{ matrix.elementor }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - wordpress: "6.0"
+            php: "7.4"
+            elementor: "3.21.0"
+          - wordpress: "6.5"
+            php: "8.1"
+            elementor: "3.25.10"
+          - wordpress: "latest"
+            php: "8.3"
+            elementor: "4.4.4"
+
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: wordpress
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout plugin
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: wp-cli
+          coverage: none
+
+      - name: Install WordPress
+        env:
+          WP_VERSION: ${{ matrix.wordpress }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/wp"
+          cd "$RUNNER_TEMP/wp"
+          if [ "$WP_VERSION" = "latest" ]; then
+            wp core download --locale=en_US
+          else
+            wp core download --version="$WP_VERSION" --locale=en_US
+          fi
+          wp config create --dbname=wordpress --dbuser=root --dbpass=root --dbhost=127.0.0.1
+          wp core install --url=http://localhost --title="FEP compatibility test" --admin_user=admin --admin_password=test-password --admin_email=ci@example.test
+
+      - name: Install Elementor
+        working-directory: ${{ runner.temp }}/wp
+        run: wp plugin install elementor --version="${{ matrix.elementor }}" --activate
+
+      - name: Install plugin under test
+        run: |
+          mkdir -p "$RUNNER_TEMP/wp/wp-content/plugins/flexible-elementor-panel"
+          tar --exclude=.git -cf - . | tar -xf - -C "$RUNNER_TEMP/wp/wp-content/plugins/flexible-elementor-panel"
+
+      - name: Activate plugin and verify runtime
+        working-directory: ${{ runner.temp }}/wp
+        run: |
+          wp plugin activate flexible-elementor-panel
+          wp eval '
+            if (! is_plugin_active("flexible-elementor-panel/flexible-elementor-panel.php")) {
+              WP_CLI::error("The plugin is not active.");
+            }
+            if (! did_action("elementor/loaded")) {
+              WP_CLI::error("Elementor did not load.");
+            }
+            if (! class_exists("FEP\\Plugin")) {
+              WP_CLI::error("The FEP\\Plugin class did not load.");
+            }
+            WP_CLI::success("WordPress, Elementor and Flexible Editor Panel loaded successfully.");
+          '
+
+      - name: Install Elementor Pro when a private ZIP URL is configured
+        if: ${{ secrets.ELEMENTOR_PRO_ZIP_URL != '' }}
+        working-directory: ${{ runner.temp }}/wp
+        env:
+          ELEMENTOR_PRO_ZIP_URL: ${{ secrets.ELEMENTOR_PRO_ZIP_URL }}
+        run: |
+          curl --fail --location --silent --show-error "$ELEMENTOR_PRO_ZIP_URL" --output "$RUNNER_TEMP/elementor-pro.zip"
+          wp plugin install "$RUNNER_TEMP/elementor-pro.zip" --activate
+          rm -f "$RUNNER_TEMP/elementor-pro.zip"
+
+      - name: Verify Elementor Pro when installed
+        if: ${{ secrets.ELEMENTOR_PRO_ZIP_URL != '' }}
+        working-directory: ${{ runner.temp }}/wp
+        run: |
+          wp eval '
+            if (! defined("ELEMENTOR_PRO_VERSION")) {
+              WP_CLI::error("Elementor Pro ZIP was installed but its version constant is missing.");
+            }
+            WP_CLI::success("Elementor Pro " . ELEMENTOR_PRO_VERSION . " loaded successfully.");
+          '
