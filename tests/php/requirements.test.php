@@ -27,7 +27,7 @@ function esc_html($value) {
 
 require_once dirname(__DIR__, 2) . '/includes/Requirements.php';
 
-$actual = FEP\\Requirements::check();
+$actual = \FEP\Requirements::check();
 if ($actual !== $expected) {
     fwrite(STDERR, "FAIL: Elementor {$elementor_version} support gate returned " . var_export($actual, true) . "\n");
     exit(1);
@@ -35,7 +35,7 @@ if ($actual !== $expected) {
 
 $notice = $expected ? null : 'notice_minimum_elementor_version';
 $callbacks = $GLOBALS['fep_test_hooks']['admin_notices'] ?? [];
-if ($notice !== null && !in_array([FEP\\Requirements::class, $notice], $callbacks, true)) {
+if ($notice !== null && !in_array([\FEP\Requirements::class, $notice], $callbacks, true)) {
     fwrite(STDERR, "FAIL: unsupported Elementor version did not register its admin notice\n");
     exit(1);
 }
