@@ -409,3 +409,16 @@ test('Focus enters Elementor preview and respects native panel reopening', () =>
     assert.equal(mode, 'preview');
     assert.equal(focus.active(), false);
 });
+
+
+test('keyboard-operable panel title exposes button semantics and restores Elementor attributes', () => {
+    const source = readFileSync(new URL('./functions/panel.js', import.meta.url), 'utf8');
+    assert.match(source, /attr\(title, 'role', interactive \? 'button'/);
+    assert.match(source, /attr\(title, 'aria-label', interactive \? titleLabel/);
+    assert.match(source, /Object\.entries\(titleAttributes \|\| \{\}\)/);
+});
+
+test('reset confirmation is announced as a modal dialog', () => {
+    const source = readFileSync(new URL('../../src/js/functions/actions.js', import.meta.url), 'utf8');
+    assert.match(source, /role="dialog" aria-modal="true" aria-labelledby="fep-reset-question"/);
+});
