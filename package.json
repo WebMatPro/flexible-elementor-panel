@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:watch": "node scripts/build.mjs --watch",
+    "test": "node --test src/js/editor.test.mjs",
     "i18n": "node scripts/generate-translations.mjs",
     "i18n:pot": "wp i18n make-pot . languages/flexible-elementor-panel.pot --domain=flexible-elementor-panel --exclude=node_modules,vendor,src,scripts"
   },

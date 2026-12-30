@@ -1,0 +1,69 @@
+name: Quality checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  javascript:
+    name: JavaScript tests and build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-package-lock --no-audit --no-fund
+      - name: Run JavaScript tests
+        run: npm test
+      - name: Build editor assets
+        run: npm run build
+
+  php:
+    name: PHP ${{ matrix.php }} and Elementor ${{ matrix.elementor }} checks
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: '7.4'
+            elementor: '3.20.9'
+            expected: 'false'
+          - php: '7.4'
+            elementor: '3.21.0'
+            expected: 'true'
+          - php: '7.4'
+            elementor: '4.4.4'
+            expected: 'true'
+          - php: '8.3'
+            elementor: '3.20.9'
+            expected: 'false'
+          - php: '8.3'
+            elementor: '3.21.0'
+            expected: 'true'
+          - php: '8.3'
+            elementor: '4.4.4'
+            expected: 'true'
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Check PHP syntax
+        run: find . -type f -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
+      - name: Test Elementor preference migration and reset
+        run: php tests/php/settings-repository.test.php
+      - name: Test Elementor version requirement
+        env:
+          FEP_TEST_ELEMENTOR_VERSION: ${{ matrix.elementor }}
+          FEP_EXPECT_SUPPORTED: ${{ matrix.expected }}
+        run: php tests/php/requirements.test.php

@@ -15,7 +15,7 @@ export function confirmReset(event) {
         .find(item => item.getClientRects().length);
     if (!anchor) return;
     const labels = window.fep || {};
-    const tip = $('<div class="fep-reset-confirm" role="dialog" aria-labelledby="fep-reset-question">' +
+    const tip = $('<div class="fep-reset-confirm" role="dialog" aria-modal="true" aria-labelledby="fep-reset-question">' +
         '<span class="fep-reset-confirm__text" id="fep-reset-question"></span>' +
         '<span class="fep-reset-confirm__actions"><button type="button" class="fep-reset-confirm__cancel"></button>' +
         '<button type="button" class="fep-reset-confirm__ok"></button></span></div>');
