@@ -15,6 +15,8 @@ jobs:
   wordpress-elementor:
     name: WP ${{ matrix.wordpress }} / PHP ${{ matrix.php }} / Elementor ${{ matrix.elementor }}
     runs-on: ubuntu-latest
+    env:
+      HAS_ELEMENTOR_PRO_ZIP: ${{ secrets.ELEMENTOR_PRO_ZIP_URL != '' }}
     strategy:
       fail-fast: false
       matrix:
@@ -51,8 +53,14 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          tools: wp-cli
           coverage: none
+
+      - name: Install WP-CLI
+        run: |
+          curl --fail --location --silent --show-error https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar --output "$RUNNER_TEMP/wp-cli.phar"
+          chmod +x "$RUNNER_TEMP/wp-cli.phar"
+          sudo mv "$RUNNER_TEMP/wp-cli.phar" /usr/local/bin/wp
+          wp --info
 
       - name: Install WordPress
         env:
@@ -88,14 +96,14 @@ jobs:
             if (! did_action("elementor/loaded")) {
               WP_CLI::error("Elementor did not load.");
             }
-            if (! class_exists("FEP\\Plugin")) {
-              WP_CLI::error("The FEP\\Plugin class did not load.");
+            if (! class_exists("FEP\\\\Plugin")) {
+              WP_CLI::error("The FEP\\\\Plugin class did not load.");
             }
             WP_CLI::success("WordPress, Elementor and Flexible Editor Panel loaded successfully.");
           '
 
       - name: Install Elementor Pro when a private ZIP URL is configured
-        if: ${{ secrets.ELEMENTOR_PRO_ZIP_URL != '' }}
+        if: ${{ env.HAS_ELEMENTOR_PRO_ZIP == 'true' }}
         working-directory: ${{ runner.temp }}/wp
         env:
           ELEMENTOR_PRO_ZIP_URL: ${{ secrets.ELEMENTOR_PRO_ZIP_URL }}
@@ -105,7 +113,7 @@ jobs:
           rm -f "$RUNNER_TEMP/elementor-pro.zip"
 
       - name: Verify Elementor Pro when installed
-        if: ${{ secrets.ELEMENTOR_PRO_ZIP_URL != '' }}
+        if: ${{ env.HAS_ELEMENTOR_PRO_ZIP == 'true' }}
         working-directory: ${{ runner.temp }}/wp
         run: |
           wp eval '
